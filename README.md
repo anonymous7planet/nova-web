@@ -1,224 +1,374 @@
-# nova-web
+<div align="center">
 
-**React + TypeScript 표준 프로젝트**입니다.
-[nova-api](https://github.com/anonymous7planet/nova-api)(Spring Cloud MSA)와 연동하는 웹 프론트이며,
-새 React 프로젝트를 시작할 때 이 저장소를 복사해서 씁니다.
+# 🪐 nova-web
 
-> 백엔드 개발자를 위해 낯선 용어는 **Spring에서 비슷한 것**에 빗대어 설명합니다.
+**React + TypeScript 표준 프로젝트**
 
----
+[nova-api](https://github.com/anonymous7planet/nova-api)와 연동하는 웹 프론트 · 새 프로젝트의 시작 템플릿
 
-## 목차
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Node](https://img.shields.io/badge/Node-24_LTS-5FA04E?logo=nodedotjs&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-1. [기술 구성](#1-기술-구성)
-2. [시작하기](#2-시작하기)
-3. [명령어](#3-명령어)
-4. [폴더 구조](#4-폴더-구조)
-5. [환경 변수](#5-환경-변수)
-6. [nova-api 연동](#6-nova-api-연동)
-7. [다국어 (i18n)](#7-다국어-i18n)
-8. [공통 유틸·훅·UI](#8-공통-유틸훅ui)
-9. [테스트](#9-테스트)
-10. [코드 규칙·Git](#10-코드-규칙git)
-11. [IntelliJ 설정](#11-intellij-설정)
-12. [새 프로젝트로 가져가기](#12-새-프로젝트로-가져가기)
+</div>
 
-자세한 문서: [`docs/api-integration.md`](docs/api-integration.md) · [`docs/conventions.md`](docs/conventions.md)
+> [!TIP]
+> 백엔드 개발자를 위해 낯선 용어는 **☕ Spring에서 비슷한 것**에 빗대어 설명합니다.
 
 ---
 
-## 1. 기술 구성
+## 📑 목차
 
-| 분야             | 기술                     | Spring 비유         |
-| ---------------- | ------------------------ | ------------------- |
-| 언어             | TypeScript 7             | Java                |
-| UI               | React 19                 | 화면(View)          |
-| 빌드             | Vite 8                   | Gradle + `bootRun`  |
-| 패키지           | npm                      | Maven               |
-| 라우팅           | React Router 8           | `@RequestMapping`   |
-| API 호출         | axios                    | `RestClient`        |
-| 서버 데이터 캐시 | TanStack Query 5         | `@Cacheable`        |
-| 전역 상태        | Zustand 5                | 싱글톤 `@Component` |
-| 폼·검증          | React Hook Form + Zod    | `@Valid` + DTO      |
-| 다국어           | i18next                  | `MessageSource`     |
-| 날짜             | dayjs                    | `java.time`         |
-| 스타일           | Tailwind CSS 4           | (없음)              |
-| UI 컴포넌트      | shadcn/ui 방식           | (없음)              |
-| 알림             | sonner                   | (없음)              |
-| 린트             | oxlint                   | Checkstyle          |
-| 포맷             | Prettier                 | IntelliJ 포매터     |
-| 테스트           | Vitest + Testing Library | JUnit 5             |
-| 가짜 API         | MSW                      | WireMock            |
-| 커밋 검사        | Husky + commitlint       | (없음)              |
+- 🚀 [빠른 시작](#-빠른-시작) — 로컬에서 실행하기
+- 🧰 [기술 구성](#-기술-구성) — 쓰는 라이브러리
+- ⌨️ [명령어](#️-명령어) — `npm run ...`
+- 📁 [폴더 구조](#-폴더-구조) — 어디에 뭘 두나
+- ⚙️ [환경 변수](#️-환경-변수) — `.env` 파일
+- 🔌 [nova-api 연동](#-nova-api-연동) — API 호출·토큰
+- 🌐 [다국어](#-다국어-i18n) — ko·en·ja·zh
+- 🧩 [공통 유틸·훅·UI](#-공통-유틸훅ui) — 가져다 쓰는 코드
+- 🧪 [테스트](#-테스트) — Vitest·MSW
+- 📝 [코드 규칙·Git](#-코드-규칙git) — 커밋 형식
+- 💡 [IntelliJ 설정](#-intellij-설정) — 편집기 설정
+- 📦 [새 프로젝트로 가져가기](#-새-프로젝트로-가져가기) — 템플릿 사용법
 
-**왜 ESLint가 아니라 oxlint인가요?**
-Vite 공식 템플릿의 기본값이 TypeScript 7 + oxlint입니다.
-ESLint의 TypeScript 플러그인은 아직 TypeScript 6.0까지만 지원합니다.
-oxlint는 ESLint 규칙(react-hooks, import 등)을 그대로 지원하고 훨씬 빠릅니다.
+📚 자세한 문서: [연동 상세](docs/api-integration.md) · [코드 규칙](docs/conventions.md)
 
 ---
 
-## 2. 시작하기
+## 🚀 빠른 시작
 
-### 준비물
+> [!NOTE]
+> Windows + IntelliJ 기준입니다.
 
-| 항목    | 버전              |
-| ------- | ----------------- |
-| Node.js | 24 LTS (`.nvmrc`) |
-| npm     | Node에 포함       |
+### 🗺️ 한눈에 보기
 
-Windows에서는 [nvm-windows](https://github.com/coreybutler/nvm-windows)로 Node 버전을 관리하면 편합니다.
+| 언제                       | 할 일                               |
+| -------------------------- | ----------------------------------- |
+| 🆕 처음 한 번              | ① → ② → ③ → ④                       |
+| 🔁 매번                    | ⑤ 백엔드 → ⑥ `npm run dev` → ⑦ 접속 |
+| 📥 `package.json`이 바뀌면 | ③ `npm install` 다시                |
 
-### 실행 순서
+### ① Node.js 설치 · 🆕 처음 한 번
 
-1. 의존성 설치 (Maven의 `dependency:resolve`와 비슷)
+<https://nodejs.org> 에서 **24 LTS**를 설치하고 확인합니다.
 
-   ```bash
-   npm install
-   ```
-
-2. `X-Nova-Secret` 값 넣기
-   `.env.development.local` 파일을 만들고 백엔드 담당자에게 받은 값을 넣습니다. (git에 올라가지 않음)
-
-   ```bash
-   VITE_NOVA_SECRET=받은값
-   ```
-
-3. nova-api 게이트웨이(8080)를 실행합니다.
-   방법: nova-api `README.md` / `CLAUDE.md` 4장
-
-4. 개발 서버 실행
-
-   ```bash
-   npm run dev
-   ```
-
-5. 브라우저에서 <http://localhost:3000> 접속
-
-> 개발 서버는 `/api/**` 요청을 게이트웨이(`http://localhost:8080`)로 넘겨줍니다(프록시).
-> 브라우저 입장에서는 같은 주소라 CORS 문제가 없습니다.
-
----
-
-## 3. 명령어
-
-| 명령어                  | 하는 일                                 |
-| ----------------------- | --------------------------------------- |
-| `npm run dev`           | 개발 서버 (저장하면 화면 자동 갱신)     |
-| `npm run build`         | 타입 검사 + 운영 빌드 (`dist/`)         |
-| `npm run preview`       | 빌드 결과 미리 보기                     |
-| `npm run typecheck`     | 타입 검사만                             |
-| `npm run lint`          | 린트 검사                               |
-| `npm run lint:fix`      | 린트 자동 수정                          |
-| `npm run format`        | 코드 정렬 (Prettier)                    |
-| `npm run format:check`  | 정렬 검사만                             |
-| `npm test`              | 테스트 (감시 모드)                      |
-| `npm run test:run`      | 테스트 한 번 실행                       |
-| `npm run test:coverage` | 테스트 + 커버리지 (`coverage/`)         |
-| `npm run verify`        | PR 전 전체 검사 (타입·린트·포맷·테스트) |
-
-CI(`.github/workflows/ci.yml`)는 `verify` 항목과 `build`를 실행합니다.
-
----
-
-## 4. 폴더 구조
-
-**기능(feature) 단위**로 나눕니다. 화면은 기능을 조립하고, 기능은 공통 코드를 씁니다.
-
-```
-src/
-├─ main.tsx          # 시작점 (Spring의 main)
-├─ index.css         # 전역 스타일·디자인 토큰
-├─ app/              # 앱 조립
-│  ├─ router.tsx     # 화면 주소 목록
-│  ├─ RootLayout.tsx # 공통 틀(상단 바)·전역 이벤트
-│  ├─ queryClient.ts # 서버 데이터 캐시 정책
-│  └─ providers/     # Provider 묶음
-├─ pages/            # 화면 (주소 하나 = 파일 하나)
-├─ features/         # 기능 단위
-│  └─ auth/          # 로그인·로그아웃 (예시)
-│     ├─ api/        # API 호출 함수
-│     ├─ components/ # 기능 전용 컴포넌트
-│     ├─ hooks/      # 기능 전용 훅
-│     ├─ model/      # 타입·상태
-│     └─ index.ts    # 공개 API (밖에서는 이것만 import)
-├─ shared/           # 어디서나 쓰는 공통 코드
-│  ├─ api/           # axios·오류 처리·응답 타입
-│  ├─ auth/          # 토큰 보관·재발급·기기 ID
-│  ├─ config/        # 환경 변수
-│  ├─ hooks/         # 공통 훅
-│  ├─ i18n/          # 다국어 설정·번역 파일
-│  ├─ lib/           # 이벤트 버스 등
-│  ├─ ui/            # 공통 UI 컴포넌트
-│  └─ utils/         # 공통 유틸 함수
-└─ test/             # 테스트 설정·가짜 API
+```bash
+node -v
 ```
 
-### 의존 방향 (한쪽으로만)
+`v24.x.x`가 나오면 성공 ✅
 
-```
-pages → features → shared
-  app → pages, features, shared
+### ② 프로젝트 받기 · 🆕 처음 한 번
+
+```bash
+git clone https://github.com/anonymous7planet/nova-web.git
 ```
 
-- `shared`는 `features`·`pages`를 import하지 않습니다.
-- 기능끼리는 서로의 `index.ts`만 import합니다.
+IntelliJ에서 **File → Open** → `nova-web` 폴더
+
+### ③ 의존성 설치 · 🆕 처음 한 번
+
+IntelliJ 아래 **Terminal** 탭에서 실행합니다.
+
+```bash
+npm install
+```
+
+|  ⏱️ 시간   | 💾 용량  |
+| :--------: | :------: |
+| 30초 ~ 2분 | 약 320MB |
+
+> [!TIP]
+> ☕ Maven이 의존성 jar를 내려받는 것과 같습니다.
+> 다만 `~/.m2` 한 곳이 아니라 프로젝트마다 `node_modules` 폴더에 저장됩니다.
+
+<details>
+<summary>💬 더 알아 두면 좋은 것</summary>
+
+- `node_modules`는 git에 올라가지 않습니다. 지워도 `npm install`로 다시 만들 수 있습니다.
+- `package-lock.json`과 **똑같은 버전**으로 설치하려면 `npm ci`를 씁니다. (CI 방식)
+- 설치가 느리면 백신 실시간 검사가 원인인 경우가 많습니다. 프로젝트 폴더를 검사 예외로 넣으세요.
+
+</details>
+
+### ④ 환경 값 넣기 · 🆕 처음 한 번
+
+프로젝트 맨 위에 `.env.development.local` 파일을 만들고 한 줄을 넣습니다.
+
+```bash
+VITE_NOVA_SECRET=백엔드에서_받은_값
+```
+
+> [!IMPORTANT]
+> nova-api 설정 저장소(`nova-api-config`)의 `nova.security.client-header-value`와 같은 값입니다.
+> 이 파일은 git에 올라가지 않습니다.
+
+### ⑤ 백엔드 실행 · 🔁 매번
+
+1. 🐳 Docker로 MySQL·Redis·Kafka 실행
+2. ☕ IntelliJ에서 nova-api 서비스를 순서대로 실행
+   1. config
+   2. discovery
+   3. system
+   4. notification
+   5. auth
+   6. **gateway (8080)**
+
+자세한 방법: nova-api `CLAUDE.md` 4장
+
+### ⑥ 개발 서버 실행 · 🔁 매번
+
+```bash
+npm run dev
+```
+
+또는 `package.json`을 열고 `"dev"` 왼쪽 ▶ 클릭
+
+### ⑦ 브라우저 접속
+
+👉 <http://localhost:3000> → 로그인 화면이 나오면 성공 🎉
+
+### 🔀 요청 흐름
+
+```mermaid
+flowchart TD
+  B[🖥️ 브라우저<br/>:3000] -->|/api 요청| V[⚡ Vite 개발 서버]
+  V -->|넘겨줌| G[🚪 게이트웨이<br/>:8080]
+  G --> S[☕ 서비스들]
+```
+
+개발 서버가 `/api/**` 요청을 게이트웨이로 넘겨줍니다(프록시).
+브라우저 입장에서는 같은 주소라 **CORS 설정이 필요 없습니다.**
+
+### 🆘 자주 생기는 문제
+
+<details>
+<summary>❌ 로그인하면 "네트워크 연결을 확인해 주세요"</summary>
+
+게이트웨이(8080)가 꺼져 있습니다. → ⑤ 확인
+
+</details>
+
+<details>
+<summary>❌ 403 <code>COMMON-403-00</code></summary>
+
+`X-Nova-Secret` 값이 없거나 틀립니다. → ④ 확인 후 `npm run dev` 다시 실행
+
+</details>
+
+<details>
+<summary>❌ 3000 포트를 이미 사용 중</summary>
+
+`.env.development.local`에 한 줄 추가:
+
+```bash
+VITE_DEV_PORT=3001
+```
+
+</details>
+
+<details>
+<summary>❌ <code>npm</code>을 찾을 수 없음</summary>
+
+Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 시작
+
+</details>
+
+<details>
+<summary>❌ <code>.env</code> 값을 바꿨는데 반영이 안 됨</summary>
+
+`.env*` 파일은 시작할 때만 읽습니다. → 개발 서버를 껐다가 다시 실행
+
+</details>
 
 ---
 
-## 5. 환경 변수
+## 🧰 기술 구성
 
-Spring의 `application-{profile}.yml`과 같습니다.
+| 기술                         | ☕ Spring 비유    |
+| ---------------------------- | ----------------- |
+| 🧱 **React 19** (UI)         | 화면(View)        |
+| 🔷 **TypeScript 7**          | Java              |
+| ⚡ **Vite 8** (빌드)         | Gradle            |
+| 📦 **npm** (패키지)          | Maven             |
+| 🧭 **React Router 8**        | `@RequestMapping` |
+| 📡 **axios** (API 호출)      | `RestClient`      |
+| 🗄️ **TanStack Query 5**      | `@Cacheable`      |
+| 🧠 **Zustand 5** (전역 상태) | 싱글톤 빈         |
+| 📝 **Hook Form + Zod**       | `@Valid`          |
+| 🌐 **i18next** (다국어)      | `MessageSource`   |
+| 📅 **dayjs** (날짜)          | `java.time`       |
+| 🔍 **oxlint** (린트)         | Checkstyle        |
+| ✨ **Prettier** (포맷)       | 코드 포매터       |
+| 🧪 **Vitest** (테스트)       | JUnit 5           |
+| 🎭 **MSW** (가짜 API)        | WireMock          |
+
+그 밖에: 🎨 Tailwind CSS 4 (스타일) · 🧩 shadcn/ui (UI 부품) · 🔔 sonner (알림) · 🪝 Husky + commitlint (커밋 검사)
+
+<details>
+<summary>🤔 왜 ESLint가 아니라 oxlint인가요?</summary>
+
+- Vite 공식 템플릿의 기본값이 **TypeScript 7 + oxlint**입니다.
+- ESLint의 TypeScript 플러그인은 아직 TypeScript 6.0까지만 지원합니다.
+- oxlint는 ESLint 규칙(react-hooks, import 등)을 그대로 지원하고 훨씬 빠릅니다.
+
+</details>
+
+---
+
+## ⌨️ 명령어
+
+### 자주 쓰는 것
+
+| 명령어              | 하는 일                       |
+| ------------------- | ----------------------------- |
+| ▶️ `npm run dev`    | 개발 서버 실행                |
+| ✅ `npm run verify` | PR 전 전체 검사               |
+| 🧪 `npm test`       | 테스트 (저장하면 자동 재실행) |
+| 🏗️ `npm run build`  | 운영 빌드 → `dist/`           |
+
+<details>
+<summary>📋 전체 명령어 보기</summary>
+
+| 명령어                  | 하는 일             |
+| ----------------------- | ------------------- |
+| `npm run preview`       | 빌드 결과 미리 보기 |
+| `npm run typecheck`     | 타입 검사만         |
+| `npm run lint`          | 린트 검사           |
+| `npm run lint:fix`      | 린트 자동 수정      |
+| `npm run format`        | 코드 정렬           |
+| `npm run format:check`  | 정렬 검사만         |
+| `npm run test:run`      | 테스트 한 번 실행   |
+| `npm run test:coverage` | 테스트 + 커버리지   |
+
+`verify` = 타입 검사 + 린트 + 포맷 검사 + 테스트
+
+</details>
+
+> [!NOTE]
+> CI(`.github/workflows/ci.yml`)는 `verify`와 `build`를 실행합니다.
+
+---
+
+## 📁 폴더 구조
+
+**기능(feature) 단위**로 나눕니다. (모두 `src/` 아래)
+
+| 폴더·파일      | 역할                         |
+| -------------- | ---------------------------- |
+| 🚪 `main.tsx`  | 시작점 (Spring의 main)       |
+| 🎨 `index.css` | 전역 스타일·색상             |
+| 🧩 `app/`      | 앱 조립 (라우터·레이아웃)    |
+| 📄 `pages/`    | 화면 (주소 하나 = 파일 하나) |
+| ⭐ `features/` | 기능 단위 (예: `auth`)       |
+| 🧰 `shared/`   | 어디서나 쓰는 공통 코드      |
+| 🧪 `test/`     | 테스트 설정·가짜 API         |
+
+<details>
+<summary>📂 <code>shared/</code> 안쪽 구조</summary>
+
+| 폴더      | 역할             |
+| --------- | ---------------- |
+| `api/`    | axios·오류 처리  |
+| `auth/`   | 토큰 보관·재발급 |
+| `config/` | 환경 변수        |
+| `hooks/`  | 공통 훅          |
+| `i18n/`   | 다국어           |
+| `lib/`    | 이벤트 버스      |
+| `ui/`     | 공통 UI          |
+| `utils/`  | 공통 유틸        |
+
+</details>
+
+<details>
+<summary>📂 기능 폴더 안쪽 구조 (<code>features/auth</code>)</summary>
+
+```
+auth/
+├─ api/         API 호출 함수
+├─ components/  기능 전용 컴포넌트
+├─ hooks/       기능 전용 훅
+├─ model/       타입·상태
+└─ index.ts     공개 API (밖에서는 이것만 import)
+```
+
+</details>
+
+### ➡️ 의존 방향 (한쪽으로만)
+
+```mermaid
+flowchart TD
+  app --> pages --> features --> shared
+```
+
+> [!WARNING]
+> `shared`는 `features`·`pages`를 import하지 않습니다.
+> 기능끼리는 서로의 `index.ts`만 import합니다.
+
+---
+
+## ⚙️ 환경 변수
+
+☕ Spring의 `application-{profile}.yml`과 같습니다.
 
 | 파일               | 언제 읽나       | 커밋 |
-| ------------------ | --------------- | ---- |
-| `.env`             | 항상            | ⭕   |
-| `.env.development` | `npm run dev`   | ⭕   |
-| `.env.production`  | `npm run build` | ⭕   |
-| `.env.test`        | `npm test`      | ⭕   |
-| `.env.*.local`     | 내 PC 전용 값   | ❌   |
+| ------------------ | --------------- | :--: |
+| `.env`             | 항상            |  ✅  |
+| `.env.development` | `npm run dev`   |  ✅  |
+| `.env.production`  | `npm run build` |  ✅  |
+| `.env.test`        | `npm test`      |  ✅  |
+| `.env.*.local`     | 내 PC 전용      |  ❌  |
 
-| 변수                    | 설명                       |
-| ----------------------- | -------------------------- |
-| `VITE_APP_NAME`         | 앱 이름 (탭 제목)          |
-| `VITE_API_BASE_URL`     | API 주소. 비우면 같은 주소 |
-| `VITE_NOVA_SECRET`      | `X-Nova-Secret` 헤더 값    |
-| `VITE_API_TIMEOUT`      | 요청 제한 시간(ms)         |
-| `VITE_DEFAULT_LANGUAGE` | 기본 언어                  |
-| `VITE_DEV_PORT`         | 개발 서버 포트             |
-| `VITE_DEV_PROXY_TARGET` | 프록시 대상(게이트웨이)    |
+<details>
+<summary>📋 변수 목록</summary>
 
-- `VITE_`로 시작하는 값만 브라우저 코드에서 읽을 수 있습니다.
-- **브라우저에 내려가는 값이므로 비밀 값을 넣으면 안 됩니다.**
-  (`X-Nova-Secret`은 앱 구분용 이름표라 비밀이 아닙니다 — nova-api 문서 기준)
-- 코드에서는 `import.meta.env`를 직접 읽지 말고 `env` 객체를 씁니다.
+| 변수                    | 설명                        |
+| ----------------------- | --------------------------- |
+| `VITE_APP_NAME`         | 앱 이름 (탭 제목)           |
+| `VITE_API_BASE_URL`     | API 주소 (비우면 같은 주소) |
+| `VITE_NOVA_SECRET`      | `X-Nova-Secret` 헤더 값     |
+| `VITE_API_TIMEOUT`      | 요청 제한 시간(ms)          |
+| `VITE_DEFAULT_LANGUAGE` | 기본 언어                   |
+| `VITE_DEV_PORT`         | 개발 서버 포트              |
+| `VITE_DEV_PROXY_TARGET` | 프록시 대상 (게이트웨이)    |
+
+</details>
+
+> [!CAUTION]
+> `VITE_`로 시작하는 값은 **브라우저에 그대로 내려갑니다.** 비밀 값을 넣으면 안 됩니다.
+> (`X-Nova-Secret`은 앱 구분용 이름표라 비밀이 아닙니다 — nova-api 문서 기준)
+
+코드에서는 `import.meta.env` 대신 `env` 객체를 씁니다.
 
 ```ts
 import { env } from '@/shared/config/env';
 env.apiBaseUrl;
 ```
 
-새 변수 추가: `.env` → `src/vite-env.d.ts` → `src/shared/config/env.ts` 순서로 적습니다.
+**➕ 새 변수 추가:** `.env` → `src/vite-env.d.ts` → `src/shared/config/env.ts`
 
 ---
 
-## 6. nova-api 연동
+## 🔌 nova-api 연동
 
-근거 문서: nova-api [`docs/api-client-guide.md`](https://github.com/anonymous7planet/nova-api/blob/main/docs/api-client-guide.md)
+📖 근거 문서: nova-api [`docs/api-client-guide.md`](https://github.com/anonymous7planet/nova-api/blob/main/docs/api-client-guide.md)
 
-### 한눈에 보기
+### ✨ 자동으로 해 주는 것
 
-| 항목                      | 처리 위치                    |
-| ------------------------- | ---------------------------- |
-| 공통 헤더 자동 추가       | `shared/api/headers.ts`      |
-| 본문 `{ body }` 감싸기    | `shared/api/http.ts`         |
-| 응답 `data` 꺼내기        | `shared/api/http.ts`         |
-| 오류 → `NovaApiError`     | `shared/api/NovaApiError.ts` |
-| 토큰 만료 시 자동 재발급  | `shared/api/client.ts`       |
-| `displayType`별 화면 표시 | `shared/api/errorHandler.ts` |
-| 입력 오류 → 입력칸 연결   | `shared/api/formErrors.ts`   |
+|     | 기능                                              |
+| :-: | ------------------------------------------------- |
+| 🏷️  | 공통 헤더 추가 (`X-Nova-Secret`, `X-Device-Id` …) |
+| 📦  | 요청 본문을 `{ body }`로 감싸기                   |
+| 📤  | 응답에서 `data`만 꺼내기                          |
+| 🚨  | 오류를 `NovaApiError`로 바꾸기                    |
+| 🔄  | 토큰 만료 시 재발급 후 다시 요청                  |
+| 💬  | `displayType`대로 오류 표시                       |
+| 📝  | 서버 입력 오류를 입력칸에 연결                    |
 
-### API 호출 예
+### 📡 API 호출 예
 
 ```ts
 import { http } from '@/shared/api';
@@ -228,7 +378,7 @@ const list = await http.get<Notice[]>('/api/system/v1/notices', {
   params: { page: 1 },
 });
 
-// POST 본문은 자동으로 { "body": {...} } 로 감싸짐
+// POST 본문은 자동으로 { "body": {...} }
 await http.post<void>('/api/system/v1/notices', { title: '공지' });
 ```
 
@@ -241,42 +391,54 @@ const { data, isLoading } = useQuery({
 });
 ```
 
-### 토큰 보관 위치
+### 🔐 토큰 보관 위치
 
-| 토큰    | 위치         | 이유                                      |
-| ------- | ------------ | ----------------------------------------- |
-| access  | 메모리       | 스크립트 공격(XSS)으로 꺼내기 가장 어려움 |
-| refresh | localStorage | nova-api가 본문으로 주고받음              |
-| 기기 ID | localStorage | 브라우저마다 고정값                       |
+| 값               | 위치            |
+| ---------------- | --------------- |
+| 🎫 access token  | 🧠 메모리       |
+| 🔁 refresh token | 💾 localStorage |
+| 📱 기기 ID       | 💾 localStorage |
 
-- **refresh token을 httpOnly 쿠키에 두지 않은 이유:**
-  nova-api는 refresh token을 로그인 응답 **본문**으로 주고, 재발급·로그아웃 때 요청 **본문**으로 받습니다.
-  쿠키를 쓰지 않으므로 JavaScript가 값을 들고 있어야 합니다.
-- 나중에 nova-api가 쿠키 방식으로 바뀌면 `shared/auth/tokenStore.ts`만 고치면 됩니다.
+<details>
+<summary>🤔 refresh token을 httpOnly 쿠키에 두지 않은 이유</summary>
 
-### 토큰 자동 재발급 흐름
+- nova-api는 refresh token을 로그인 응답 **본문**으로 주고, 재발급·로그아웃 때 요청 **본문**으로 받습니다.
+- 쿠키를 쓰지 않으므로 JavaScript가 값을 들고 있어야 합니다.
+- 나중에 nova-api가 쿠키 방식으로 바뀌면 `shared/auth/tokenStore.ts` **한 파일만** 고치면 됩니다.
 
-1. API 요청 → `GATEWAY-401-04`(access 만료)
-2. refresh token으로 재발급 (`/api/auth/v1/token/refresh`)
-3. 새 access token으로 **원래 요청을 1번 다시 보냄**
-4. 재발급 실패(`AUTH-401-03~06`) → 토큰 삭제 → 로그인 화면
+</details>
 
-여러 요청이 동시에 만료돼도 재발급 요청은 **1번만** 보냅니다.
+### 🔄 토큰 자동 재발급
 
-자세한 흐름·오류 코드표: [`docs/api-integration.md`](docs/api-integration.md)
+```mermaid
+sequenceDiagram
+  participant W as 🖥️ 웹
+  participant G as 🚪 게이트웨이
+  W->>G: API 요청
+  G-->>W: ⏰ GATEWAY-401-04 (만료)
+  W->>G: 🔁 refresh token으로 재발급
+  G-->>W: 🎫 새 토큰
+  W->>G: 원래 요청 다시 보내기
+  G-->>W: ✅ 성공
+```
+
+- 여러 요청이 동시에 만료돼도 재발급은 **1번만** 합니다.
+- 재발급 실패(`AUTH-401-03~06`) → 토큰 삭제 → 🔒 로그인 화면
+
+📖 오류 코드 전체 표: [`docs/api-integration.md`](docs/api-integration.md)
 
 ---
 
-## 7. 다국어 (i18n)
+## 🌐 다국어 (i18n)
 
-지원 언어는 nova-api와 같은 4개입니다: **한국어(기본)·영어·일본어·중국어 간체**
+🇰🇷 한국어(기본) · 🇺🇸 영어 · 🇯🇵 일본어 · 🇨🇳 중국어 간체 — nova-api와 같은 4개
 
-| 항목           | 내용                                         |
-| -------------- | -------------------------------------------- |
-| 번역 파일      | `src/shared/i18n/locales/{언어}/{기능}.json` |
-| 언어 결정      | 저장된 선택 → 브라우저 언어 → 한국어         |
-| 서버 오류 문구 | `Accept-Language`로 같은 언어 요청           |
-| 날짜 표시      | 언어에 맞춰 자동 변경                        |
+| 항목              | 내용                                     |
+| ----------------- | ---------------------------------------- |
+| 📄 번역 파일      | `shared/i18n/locales/{언어}/{기능}.json` |
+| 🎯 언어 결정      | 저장된 선택 → 브라우저 언어 → 한국어     |
+| 💬 서버 오류 문구 | 같은 언어로 받음 (`Accept-Language`)     |
+| 📅 날짜 표시      | 언어에 맞춰 자동 변경                    |
 
 ```tsx
 const { t } = useTranslation(); // common
@@ -287,47 +449,74 @@ const { t: tAuth } = useTranslation('auth');
 tAuth('login.title'); // 로그인
 ```
 
-### 새 문구 추가
+### ➕ 새 문구 추가
 
 1. `ko/*.json`에 키 추가
 2. `en`·`ja`·`zh`에도 같은 키 추가
-3. 테스트(`i18n.test.ts`)가 **키 누락을 자동으로 잡아냅니다**
 
-### 새 기능(네임스페이스) 추가
+> [!TIP]
+> 한 언어라도 키가 빠지면 테스트(`i18n.test.ts`)가 **자동으로 실패**합니다.
+
+<details>
+<summary>➕ 새 기능(네임스페이스) 추가</summary>
 
 1. 4개 언어에 `locales/{언어}/{기능}.json` 생성
 2. `src/shared/i18n/index.ts`의 `resources`와 `ns`에 등록
 
+</details>
+
 ---
 
-## 8. 공통 유틸·훅·UI
+## 🧩 공통 유틸·훅·UI
 
-모든 함수에 **사용 예시가 있는 주석(TSDoc)**이 달려 있습니다.
-IntelliJ에서 함수 이름에 마우스를 올리면 바로 보입니다.
+> [!TIP]
+> 모든 함수에 **사용 예시가 있는 주석(TSDoc)**이 있습니다.
+> IntelliJ에서 함수 이름에 마우스를 올리면 바로 보입니다.
 
-### 유틸 (`@/shared/utils`)
-
-| 파일         | 주요 함수                                                                      |
-| ------------ | ------------------------------------------------------------------------------ |
-| `string`     | `isBlank` `truncate` `maskEmail` `maskName` `maskPhone` `formatPhone`          |
-| `number`     | `formatNumber` `formatCurrency` `formatPercent` `toNumber` `formatBytes`       |
-| `date`       | `formatDate` `formatDateTime` `fromNow` `diffDays` `getAge` `toServerDateTime` |
-| `validation` | `isEmail` `isMobilePhone` `isStrongPassword` `rules`(zod)                      |
-| `storage`    | `localStore` `sessionStore` (JSON·만료 시간 지원)                              |
-| `object`     | `isEmpty` `pick` `omit` `compact` `deepClone`                                  |
-| `array`      | `groupBy` `chunk` `uniq` `uniqBy` `sortBy` `range`                             |
-| `async`      | `sleep` `debounce` `throttle` `retry`                                          |
-| `url`        | `buildQueryString` `parseQueryString` `joinPath`                               |
-| `file`       | `downloadBlob` `getFileExtension` `getFileNameFromDisposition`                 |
-| `code`       | `defineCodes` (nova-api `BaseEnum` 대응)                                       |
-| `device`     | `getOsType` `isMobileDevice` `generateId`                                      |
-| `cn`         | Tailwind 클래스 합치기                                                         |
+### 🛠️ 유틸 `@/shared/utils`
 
 ```ts
 import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 ```
 
-#### 코드 Enum (`defineCodes`)
+| 파일            | 하는 일              |
+| --------------- | -------------------- |
+| 🔤 `string`     | 빈 값·자르기·가리기  |
+| 🔢 `number`     | 쉼표·통화·퍼센트     |
+| 📅 `date`       | 날짜 형식·"5분 전"   |
+| ✅ `validation` | 이메일·폰·비번 검사  |
+| 💾 `storage`    | 브라우저 저장소      |
+| 🧱 `object`     | 빈 값·pick·omit      |
+| 📚 `array`      | 묶기·나누기·정렬     |
+| ⏱️ `async`      | 지연·debounce·재시도 |
+| 🔗 `url`        | 쿼리 문자열          |
+| 📎 `file`       | 다운로드·확장자      |
+| 🏷️ `code`       | 코드 Enum            |
+| 📱 `device`     | OS 확인·UUID         |
+| 🎨 `cn`         | 클래스 합치기        |
+
+<details>
+<summary>📋 함수 이름 전체 보기</summary>
+
+| 파일         | 함수                                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `string`     | `isBlank` `isNotBlank` `defaultIfBlank` `truncate` `maskEmail` `maskName` `maskPhone` `formatPhone` `capitalize` |
+| `number`     | `formatNumber` `formatCurrency` `formatPercent` `clamp` `toNumber` `formatBytes`                                 |
+| `date`       | `formatDate` `formatDateTime` `fromNow` `diffDays` `getAge` `isValidDate` `toServerDateTime`                     |
+| `validation` | `isEmail` `isMobilePhone` `isStrongPassword` `isUrl` `rules`                                                     |
+| `storage`    | `localStore` `sessionStore` `createStorage`                                                                      |
+| `object`     | `isEmpty` `pick` `omit` `compact` `deepClone` `typedKeys`                                                        |
+| `array`      | `groupBy` `chunk` `uniq` `uniqBy` `sortBy` `range`                                                               |
+| `async`      | `sleep` `debounce` `throttle` `retry`                                                                            |
+| `url`        | `buildQueryString` `parseQueryString` `joinPath`                                                                 |
+| `file`       | `downloadBlob` `getFileExtension` `isAllowedExtension` `getFileNameFromDisposition`                              |
+| `code`       | `defineCodes`                                                                                                    |
+| `device`     | `getOsType` `isMobileDevice` `generateId`                                                                        |
+
+</details>
+
+<details>
+<summary>🏷️ 코드 Enum 사용법 (<code>defineCodes</code>)</summary>
 
 nova-api의 `GenderCode` 같은 Enum은 코드 값(`"M"`)으로 주고받습니다.
 
@@ -342,146 +531,164 @@ GenderCode.fromCode('M')?.labelKey; // 번역 키
 GenderCode.options(t); // 셀렉트 옵션
 ```
 
-### 훅 (`@/shared/hooks`)
+</details>
 
-| 훅                   | 용도                              |
-| -------------------- | --------------------------------- |
-| `useDebounce`        | 검색어 입력이 멈췄을 때만 값 변경 |
-| `useToggle`          | 열기·닫기 상태                    |
-| `useLocalStorage`    | 새로고침해도 남는 상태            |
-| `useMediaQuery`      | 화면 크기 조건                    |
-| `useCopyToClipboard` | 클립보드 복사                     |
-| `useFormatter`       | 현재 언어로 숫자·날짜 표시        |
+### 🪝 훅 `@/shared/hooks`
 
-### UI (`@/shared/ui`)
+| 훅                      | 용도                       |
+| ----------------------- | -------------------------- |
+| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경 |
+| 🔘 `useToggle`          | 열기·닫기 상태             |
+| 💾 `useLocalStorage`    | 새로고침해도 남는 상태     |
+| 📐 `useMediaQuery`      | 화면 크기 조건             |
+| 📋 `useCopyToClipboard` | 클립보드 복사              |
+| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜      |
 
-| 컴포넌트               | 용도                                |
-| ---------------------- | ----------------------------------- |
-| `Button`               | 버튼 (`variant`, `size`, `loading`) |
-| `Input`                | 입력칸 (`invalid`)                  |
-| `FormField`            | 라벨 + 입력칸 + 오류 문구           |
-| `Spinner`              | 로딩 표시                           |
-| `PageLoading`          | 화면 전체 로딩 표시                 |
-| `LanguageSelect`       | 언어 선택                           |
-| `dialog.alert/confirm` | 경고창·확인창 (어디서나 호출)       |
+### 🎨 UI `@/shared/ui`
+
+| 컴포넌트            | 용도             |
+| ------------------- | ---------------- |
+| 🔘 `Button`         | 버튼             |
+| ✏️ `Input`          | 입력칸           |
+| 🏷️ `FormField`      | 라벨+입력칸+오류 |
+| 🌀 `Spinner`        | 로딩 표시        |
+| ⏳ `PageLoading`    | 화면 전체 로딩   |
+| 🌐 `LanguageSelect` | 언어 선택        |
+| 💬 `dialog`         | 경고창·확인창    |
 
 ```ts
 if (await dialog.confirm({ message: '삭제할까요?' })) { ... }
 ```
 
-#### 공통 UI 컴포넌트 추가
+<details>
+<summary>➕ 공통 UI 컴포넌트 추가 (shadcn/ui)</summary>
 
-[shadcn/ui](https://ui.shadcn.com) 방식을 씁니다.
-라이브러리를 설치하는 대신, **컴포넌트 코드를 프로젝트에 복사해 직접 관리**합니다.
-설정(`components.json`)이 되어 있어 아래 명령으로 추가할 수 있습니다.
+[shadcn/ui](https://ui.shadcn.com)는 라이브러리를 설치하는 대신 **컴포넌트 코드를 프로젝트에 복사해 직접 관리**하는 방식입니다.
+설정(`components.json`)이 되어 있어 명령 한 줄로 추가됩니다.
 
 ```bash
 npx shadcn@latest add dialog
 ```
 
-→ `src/shared/ui/`에 파일이 생깁니다. 필요하면 자유롭게 고칩니다.
+→ `src/shared/ui/`에 파일이 생깁니다. 자유롭게 고쳐 쓰면 됩니다.
+
+</details>
 
 ---
 
-## 9. 테스트
+## 🧪 테스트
 
-| 도구            | 역할                  | Spring 비유 |
-| --------------- | --------------------- | ----------- |
-| Vitest          | 테스트 실행           | JUnit 5     |
-| Testing Library | 화면 그리고 클릭·입력 | MockMvc     |
-| MSW             | 가짜 API 서버         | WireMock    |
+| 도구            | 역할           | ☕ 비유  |
+| --------------- | -------------- | -------- |
+| Vitest          | 테스트 실행    | JUnit 5  |
+| Testing Library | 화면 클릭·입력 | MockMvc  |
+| MSW             | 가짜 API 서버  | WireMock |
 
-- 테스트 파일은 대상 파일 옆에 `*.test.ts(x)`로 둡니다.
-- 가짜 API 기본 응답: `src/test/msw/handlers.ts`
-- 테스트마다 다른 응답: 테스트 안에서 `server.use(...)`
+- 📍 테스트 파일은 대상 파일 옆에 `*.test.ts(x)`
+- 🎭 가짜 API 기본 응답: `src/test/msw/handlers.ts`
+- 🔀 테스트마다 다른 응답: `server.use(...)`
 
 ```ts
 server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길동' }))));
 ```
 
-IntelliJ에서 실행하는 방법은 [11장](#11-intellij-설정)을 보세요.
+👉 IntelliJ에서 실행하는 방법: [IntelliJ 설정](#-intellij-설정)
 
 ---
 
-## 10. 코드 규칙·Git
+## 📝 코드 규칙·Git
 
-자세한 규칙: [`docs/conventions.md`](docs/conventions.md)
+📖 자세한 규칙: [`docs/conventions.md`](docs/conventions.md)
 
-### 커밋 메시지 (nova-api와 같은 형식)
+### 💬 커밋 메시지 (nova-api와 같은 형식)
 
 ```
 [Type] 한국어 요약
 
 - 변경 내용
-- 변경 내용
 ```
 
-| Type     | 의미      |
-| -------- | --------- |
-| Feat     | 기능 추가 |
-| Fix      | 버그 수정 |
-| Refactor | 구조 개선 |
-| Docs     | 문서      |
-| Test     | 테스트    |
-| Chore    | 설정·빌드 |
+| Type          | 의미      |
+| ------------- | --------- |
+| ✨ `Feat`     | 기능 추가 |
+| 🐛 `Fix`      | 버그 수정 |
+| ♻️ `Refactor` | 구조 개선 |
+| 📝 `Docs`     | 문서      |
+| 🧪 `Test`     | 테스트    |
+| 🔧 `Chore`    | 설정·빌드 |
 
-- 형식이 틀리면 커밋이 거부됩니다 (`commitlint`).
-- 커밋 전에 바뀐 파일을 자동으로 린트·정렬합니다 (`lint-staged`).
-- `main`에 직접 커밋하지 않고 **브랜치 → PR**로 진행합니다.
+> [!NOTE]
+> 🪝 커밋할 때 자동으로 검사합니다.
+>
+> - 형식이 틀리면 커밋 거부 (`commitlint`)
+> - 바뀐 파일 자동 린트·정렬 (`lint-staged`)
+
+> [!IMPORTANT]
+> `main`에 직접 커밋하지 않고 **🌿 브랜치 → 🔀 PR**로 진행합니다.
 
 ---
 
-## 11. IntelliJ 설정
+## 💡 IntelliJ 설정
 
-IntelliJ IDEA **Ultimate**는 JavaScript·TypeScript를 기본 지원합니다.
-(Community는 지원하지 않습니다. VS Code나 WebStorm을 쓰세요)
+> [!WARNING]
+> JavaScript·TypeScript는 IntelliJ IDEA **Ultimate**에서만 지원합니다.
+> Community 버전이면 VS Code나 WebStorm을 쓰세요.
 
-### 처음 한 번
+### ⚙️ 처음 한 번
 
-1. **File → Open** 으로 `nova-web` 폴더를 엽니다.
-2. **Settings → Languages & Frameworks → Node.js**
-   Node interpreter를 24 버전으로 선택합니다.
-3. **Settings → Languages & Frameworks → JavaScript → Prettier**
-   - `Automatic Prettier configuration` 선택
-   - `Run on save` 체크
-4. **Settings → Plugins** 에서 `Oxc` 플러그인 설치 (린트 경고를 편집기에 표시)
-5. **Settings → Editor → Code Style**
-   `Enable EditorConfig support` 체크 (기본 켜짐)
+| 순서 | 메뉴                                                          | 설정                            |
+| :--: | ------------------------------------------------------------- | ------------------------------- |
+|  1   | File → Open                                                   | `nova-web` 폴더 열기            |
+|  2   | Settings → Languages & Frameworks → **Node.js**               | Node 24 선택                    |
+|  3   | Settings → Languages & Frameworks → JavaScript → **Prettier** | `Automatic` + `Run on save`     |
+|  4   | Settings → **Plugins**                                        | `Oxc` 설치 (린트 표시)          |
+|  5   | Settings → Editor → **Code Style**                            | `EditorConfig` 켜기 (기본 켜짐) |
 
-### 테스트 실행
+### ▶️ 테스트 실행
 
-| 방법        | 순서                                            |
-| ----------- | ----------------------------------------------- |
-| 파일 하나   | 테스트 파일 열기 → `describe` 왼쪽 ▶ 클릭 → Run |
-| 테스트 하나 | `it(...)` 왼쪽 ▶ 클릭                           |
-| 전체        | `package.json` 열기 → `test:run` 왼쪽 ▶ 클릭    |
-| 터미널      | `npm run test:run`                              |
+| 범위           | 방법                               |
+| -------------- | ---------------------------------- |
+| 📄 파일 하나   | `describe` 왼쪽 ▶ → Run            |
+| 🎯 테스트 하나 | `it(...)` 왼쪽 ▶                   |
+| 📦 전체        | `package.json`의 `test:run` 왼쪽 ▶ |
+| ⌨️ 터미널      | `npm run test:run`                 |
 
-- IntelliJ가 Vitest를 자동으로 인식합니다 (JUnit처럼 초록·빨강 결과 트리).
-- 실패하면 결과 창에서 **기대값(Expected)과 실제값(Received)**을 비교해 봅니다.
+> [!TIP]
+> IntelliJ가 Vitest를 자동 인식해서 **JUnit처럼 🟢🔴 결과 트리**로 보여 줍니다.
+> 실패하면 기대값(Expected)과 실제값(Received)을 비교해 보세요.
 
-### 디버깅
+### 🐞 디버깅
 
 - 개발 서버: `package.json`의 `dev` 왼쪽 ▶ → **Debug**
-- 테스트: ▶ 대신 🐞 **Debug** 선택 → 중단점(breakpoint)에서 멈춥니다.
+- 테스트: ▶ 대신 🐞 **Debug** → 중단점(breakpoint)에서 멈춤
 
 ---
 
-## 12. 새 프로젝트로 가져가기
+## 📦 새 프로젝트로 가져가기
 
-1. 이 저장소를 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)
-2. `package.json`의 `name`, `description` 변경
-3. `.env`의 `VITE_APP_NAME` 변경
-4. `src/index.css`의 `--color-primary`를 브랜드 색으로 변경
-5. 예시 화면 정리: `src/pages/HomePage.tsx`
-6. `public/favicon.svg` 교체
-7. `npm install` → `npm run verify` 로 확인
+- [ ] 📋 저장소 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)
+- [ ] 🏷️ `package.json`의 `name`, `description` 변경
+- [ ] 🪧 `.env`의 `VITE_APP_NAME` 변경
+- [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로
+- [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
+- [ ] 🖼️ `public/favicon.svg` 교체
+- [ ] ✅ `npm install` → `npm run verify`
 
-### 지워도 되는 것 / 남겨 둘 것
+### 🔒 남겨 둘 것 / ✏️ 바꿀 것
 
-| 남겨 둘 것 (공통 뼈대)                      | 프로젝트마다 바꿀 것          |
-| ------------------------------------------- | ----------------------------- |
-| `src/shared/**`                             | `src/pages/**`                |
-| `src/app/**`                                | `src/features/**` (auth 제외) |
-| `src/features/auth` (nova-api 인증 사용 시) | 번역 문구                     |
-| 설정 파일 (`vite`, `tsconfig`, lint 등)     | 색상·로고                     |
+| 🔒 남겨 둘 것      | ✏️ 바꿀 것       |
+| ------------------ | ---------------- |
+| `shared/**`        | `pages/**`       |
+| `app/**`           | `features/**` ※1 |
+| `features/auth` ※2 | 번역 문구        |
+| 설정 파일          | 색상·로고        |
+
+※1 auth 제외 · ※2 nova-api 인증을 쓸 때 (경로는 모두 `src/` 아래)
+
+---
+
+<div align="center">
+
+Made with ☕ + ⚛️ for **Anonymous Planet** 🪐
+
+</div>
