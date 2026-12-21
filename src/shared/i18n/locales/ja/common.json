@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Nova",
+    "description": "React + TypeScript 標準プロジェクト"
+  },
+  "nav": {
+    "home": "ホーム",
+    "login": "ログイン",
+    "logout": "ログアウト"
+  },
+  "button": {
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "close": "閉じる",
+    "retry": "再試行",
+    "goHome": "ホームへ"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "error": {
+    "title": "問題が発生しました",
+    "network": "ネットワーク接続を確認してください。",
+    "timeout": "応答に時間がかかっています。しばらくしてから再度お試しください。",
+    "unknown": "不明なエラーが発生しました。",
+    "sessionExpired": "ログインの有効期限が切れました。再度ログインしてください。",
+    "notFound": "ページが見つかりません。",
+    "traceId": "お問い合わせ番号: {{traceId}}"
+  },
+  "validation": {
+    "required": "必須項目です。",
+    "email": "メールアドレスの形式が正しくありません。",
+    "password": "パスワードは英字・数字・記号を含む8文字以上で入力してください。",
+    "mobilePhone": "携帯電話番号の形式が正しくありません。"
+  },
+  "code": {
+    "gender": {
+      "M": "男性",
+      "F": "女性",
+      "O": "その他"
+    }
+  },
+  "home": {
+    "welcome": "{{name}}さん、ようこそ",
+    "guest": "ログインが必要です。"
+  }
+}
