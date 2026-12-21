@@ -8,7 +8,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: oklch(0.55 0.2 265);
+  /*
+   * 브랜드 색 — 아래 한 줄만 바꾸면 버튼·링크·입력창 강조색이 모두 바뀐다.
+   * 후보 (흰 글자 대비 4.5 이상이라 버튼 글씨가 잘 보인다)
+   *   A 바이올렛 #7c3aed · B 라벤더 #6d5bd0 (현재) · C 딥 퍼플 #5b21b6 · D 그레이프 #9333ea
+   */
+  --color-primary: #6d5bd0;
   --color-primary-foreground: oklch(0.99 0 0);
   --font-sans:
     'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', 'Noto Sans JP',
