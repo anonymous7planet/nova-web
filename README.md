@@ -626,6 +626,65 @@ server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길�
 > [!IMPORTANT]
 > `main`에 직접 커밋하지 않고 **🌿 브랜치 → 🔀 PR**로 진행합니다.
 
+### 🛡️ main 브랜치 보호 규칙
+
+`main`에 들어오는 변경을 검사하는 **출입 규칙**입니다. (☕ Spring Security가 URL마다 접근 규칙을 거는 것과 비슷)
+
+| 규칙                   | 효과                           |
+| ---------------------- | ------------------------------ |
+| 🚫 직접 push 금지      | PR로만 바꿀 수 있음            |
+| ✅ CI 통과 필수        | `verify`가 실패하면 머지 막힘  |
+| 🔒 강제 push·삭제 금지 | 기록 덮어쓰기·브랜치 삭제 방지 |
+
+> [!WARNING]
+> **비공개(private) 저장소**는 GitHub **Free** 계정에서 규칙이 실제로 적용되지 않습니다.
+> **GitHub Pro**로 올리거나 저장소를 **공개(public)**로 바꿔야 동작합니다.
+
+<details>
+<summary>⚙️ 설정 순서 보기 (Rulesets)</summary>
+
+1. 저장소 → **Settings** → 왼쪽 **Rules → Rulesets**
+2. **New ruleset → New branch ruleset**
+3. 이름 `main 보호`, Enforcement status `Active`
+4. **Target branches → Add target → Include default branch**
+5. **Rules**에서 체크:
+
+| 항목                                  | 값                        |
+| ------------------------------------- | ------------------------- |
+| Restrict deletions                    | ✅                        |
+| Block force pushes                    | ✅                        |
+| Require a pull request before merging | approvals **`0`**         |
+| Require status checks to pass         | **Add checks** → `verify` |
+| Require branches to be up to date     | ✅                        |
+
+6. 맨 아래 **Create**
+
+</details>
+
+<details>
+<summary>🤔 승인(approvals) 수를 0으로 하는 이유</summary>
+
+- PR을 만든 사람은 **자기 PR을 승인할 수 없습니다.**
+- 혼자 개발할 때 `1`로 하면 아무도 머지하지 못합니다.
+- 팀원이 생기면 `1` 이상으로 올립니다.
+
+</details>
+
+<details>
+<summary>✨ 함께 켜 두면 좋은 설정</summary>
+
+**Settings → General → Pull Requests**
+
+| 항목                                  | 이유                                  |
+| ------------------------------------- | ------------------------------------- |
+| ✅ Automatically delete head branches | 머지 후 작업 브랜치 자동 삭제         |
+| ✅ Allow squash merging               | 커밋 여러 개를 1개로 합쳐 기록이 깔끔 |
+
+</details>
+
+> [!TIP]
+> **잘 걸렸는지 확인:** `main`에 직접 push → `GH013: Repository rule violations` 오류가 나면 성공입니다.
+
 ---
 
 ## 💡 IntelliJ 설정
