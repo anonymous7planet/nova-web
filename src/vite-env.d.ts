@@ -16,5 +16,13 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
+/**
+ * 실행할 때 넣는 환경 값. `index.html` 이 `/env.js` 를 먼저 읽어 채운다.
+ * Docker 컨테이너는 시작할 때 `VITE_*` 환경 변수로 이 값을 만든다 (`docker/40-nova-runtime-env.sh`).
+ */
+interface Window {
+  __NOVA_ENV__?: Readonly<Record<string, string>>;
+}
+
 /** 앱 버전 (vite.config.ts 의 define 으로 package.json version 이 들어간다) */
 declare const __APP_VERSION__: string;

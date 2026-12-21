@@ -46,12 +46,14 @@ npm run dev            # 개발 서버 (3000, /api → 8080 프록시)
 npm run verify         # 타입 + 린트 + 포맷 + 테스트
 npm run build          # 운영 빌드
 npm run test:run -- src/shared/utils/string.test.ts   # 파일 하나
+docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
 ```
 
 ## 4. 구조와 규칙
 
 - 폴더 구조·의존 방향: README 4장 (`app → pages → features → shared`, 역방향·순환 금지)
 - 코드 규칙: `docs/conventions.md`
+- 배포(Docker + nginx): `docs/deployment.md`. 환경 값은 실행할 때 `env.js`로 넣습니다 (`src/shared/config/env.ts`)
 - nova-api 연동 규칙: `docs/api-integration.md`
   - 근거는 nova-api `docs/api-client-guide.md`입니다. 서버 규칙이 바뀌면 그 문서를 먼저 확인합니다.
   - 공통 타입(`NovaResponse` 등)은 nova-api `nova-core`와 1:1로 맞춥니다.
