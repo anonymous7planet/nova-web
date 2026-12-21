@@ -8,11 +8,15 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import './index.css';
 import '@/shared/i18n';
+import { env } from '@/shared/config/env';
 import { AppProviders } from './app/providers/AppProviders';
 import { router } from './app/router';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root 요소를 찾을 수 없습니다. index.html 을 확인하세요.');
+
+// 앱 이름은 실행할 때 바뀔 수 있어서(env.js) 탭 제목을 다시 맞춘다
+document.title = env.appName;
 
 createRoot(root).render(
   <StrictMode>

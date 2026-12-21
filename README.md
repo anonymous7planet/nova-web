@@ -26,6 +26,7 @@
 - ⌨️ [명령어](#️-명령어) — `npm run ...`
 - 📁 [폴더 구조](#-폴더-구조) — 어디에 뭘 두나
 - ⚙️ [환경 변수](#️-환경-변수) — `.env` 파일
+- 🐳 [Docker 배포](#-docker-배포) — 이미지·nginx
 - 🔌 [nova-api 연동](#-nova-api-연동) — API 호출·토큰
 - 🌐 [다국어](#-다국어-i18n) — ko·en·ja·zh
 - 🧩 [공통 유틸·훅·UI](#-공통-유틸훅ui) — 가져다 쓰는 코드
@@ -34,7 +35,7 @@
 - 💡 [IntelliJ 설정](#-intellij-설정) — 편집기 설정
 - 📦 [새 프로젝트로 가져가기](#-새-프로젝트로-가져가기) — 템플릿 사용법
 
-📚 자세한 문서: [연동 상세](docs/api-integration.md) · [코드 규칙](docs/conventions.md)
+📚 자세한 문서: [연동 상세](docs/api-integration.md) · [코드 규칙](docs/conventions.md) · [배포 상세](docs/deployment.md)
 
 ---
 
@@ -255,7 +256,7 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 
 ## 📁 폴더 구조
 
-**기능(feature) 단위**로 나눕니다. (모두 `src/` 아래)
+**기능(feature) 단위**로 나눕니다. (표는 `src/` 아래, 배포 설정은 맨 위 `docker/`)
 
 | 폴더·파일      | 역할                         |
 | -------------- | ---------------------------- |
@@ -266,6 +267,9 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 | ⭐ `features/` | 기능 단위 (예: `auth`)       |
 | 🧰 `shared/`   | 어디서나 쓰는 공통 코드      |
 | 🧪 `test/`     | 테스트 설정·가짜 API         |
+| 🐳 `docker/`   | nginx 설정·시작 스크립트 ※   |
+
+※ 저장소 맨 위 폴더 (`Dockerfile`, `docker-compose.yml`과 함께)
 
 <details>
 <summary>📂 <code>shared/</code> 안쪽 구조</summary>
@@ -349,6 +353,92 @@ env.apiBaseUrl;
 ```
 
 **➕ 새 변수 추가:** `.env` → `src/vite-env.d.ts` → `src/shared/config/env.ts`
+
+> [!NOTE]
+> Docker로 띄울 때는 같은 이름의 환경 변수로 **실행할 때** 값을 바꿀 수 있습니다. → [🐳 Docker 배포](#-docker-배포)
+
+---
+
+## 🐳 Docker 배포
+
+이미지 **하나**를 만들어 두고, 환경 값만 바꿔서 개발·운영에 그대로 띄웁니다.
+☕ nova-api가 같은 jar에 `env/.env.${TARGET_ENV}`만 바꿔 띄우는 것과 같습니다.
+
+### 🧱 이미지 구성 (2단계 빌드)
+
+| 단계    | 하는 일                              |
+| ------- | ------------------------------------ |
+| 1️⃣ 빌드 | `node:24-alpine`에서 `npm run build` |
+| 2️⃣ 실행 | nginx 이미지에 `dist/`만 담아 제공   |
+
+최종 이미지는 약 **90MB**이고, root가 아닌 `nginx` 사용자로 실행됩니다.
+
+### ▶️ 실행 순서
+
+1. nova-api를 Docker로 먼저 띄웁니다. (`nova-network` 네트워크가 생김)
+2. `.env.docker.local` 파일을 만들고 값을 적습니다. (git 제외)
+
+   ```
+   VITE_NOVA_SECRET=백엔드에서_받은_값
+   ```
+
+3. 빌드하고 실행합니다.
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. <http://localhost:3000> 에 접속합니다.
+
+### 🔀 요청 흐름
+
+```mermaid
+flowchart TD
+  B[🌐 브라우저] -->|화면·파일| N[🐳 nova-web<br/>nginx :8080]
+  B -->|/api/...| N
+  N -->|/api 프록시| G[🚪 nova-gateway-server :8080]
+```
+
+### 🔧 실행할 때 바꿀 수 있는 값
+
+- `VITE_*` — 앱 설정. 기본값은 `.env` 값
+- `NOVA_API_UPSTREAM` — `/api`를 넘길 곳
+  기본값 `http://nova-gateway-server:8080`
+- `NGINX_CLIENT_MAX_BODY_SIZE` — 업로드 최대 크기. 기본값 `20m`
+- `WEB_PORT` — 내 PC에서 열 포트. 기본값 `3000`
+  명령 앞에 씁니다: `WEB_PORT=3001 docker compose up -d`
+
+<details>
+<summary>🧐 실행할 때 값이 들어가는 원리</summary>
+
+1. 컨테이너가 시작할 때 `docker/40-nova-runtime-env.sh`가 `VITE_*` 환경 변수를 모아 `env.js`를 만듭니다.
+2. `index.html`이 앱보다 먼저 `/env.js`를 읽습니다. → `window.__NOVA_ENV__`
+3. `src/shared/config/env.ts`가 빌드 값 위에 이 값을 덮어씁니다. (실행 값이 이김)
+
+`npm run dev`에서는 `public/env.js`가 비어 있어서 `.env` 값을 그대로 씁니다.
+
+</details>
+
+<details>
+<summary>⚙️ nginx가 해 주는 것</summary>
+
+| 기능                 | 내용                                                         |
+| -------------------- | ------------------------------------------------------------ |
+| 🔀 API 프록시        | `/api/**` → 게이트웨이 (CORS 불필요)                         |
+| 🔁 새로고침 대응     | `/login` 같은 주소도 `index.html`로 응답                     |
+| 📦 캐시              | `assets/` 1년 · `index.html` 매번 확인 · `env.js` 저장 안 함 |
+| 🗜️ 압축              | JS·CSS gzip                                                  |
+| 🛡️ 보안 헤더         | `X-Frame-Options`, `nosniff` 등                              |
+| ❤️ 상태 확인         | `/healthz` → `ok` (Docker HEALTHCHECK)                       |
+| 🔍 게이트웨이 재탐색 | 게이트웨이가 늦게 떠도 nginx 재시작 불필요                   |
+
+</details>
+
+> [!CAUTION]
+> `VITE_*` 값은 `/env.js`로 **누구나 볼 수 있습니다.** 비밀 값을 넣지 않습니다.
+> 시작 로그에는 값이 아니라 개수만 나옵니다.
+
+📚 자세한 내용(직접 `docker run`, 운영 배포, 문제 해결): [docs/deployment.md](docs/deployment.md)
 
 ---
 
@@ -731,6 +821,7 @@ server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길�
 - [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로
 - [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
 - [ ] 🖼️ `public/favicon.svg` 교체
+- [ ] 🐳 `docker-compose.yml`의 이름·네트워크, `Dockerfile`의 `NOVA_API_UPSTREAM` 확인
 - [ ] ✅ `npm install` → `npm run verify`
 
 ### 🔒 남겨 둘 것 / ✏️ 바꿀 것
