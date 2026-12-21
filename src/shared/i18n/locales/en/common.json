@@ -6,7 +6,8 @@
   "nav": {
     "home": "Home",
     "login": "Log in",
-    "logout": "Log out"
+    "logout": "Log out",
+    "signup": "Sign up"
   },
   "button": {
     "confirm": "OK",
@@ -32,18 +33,100 @@
   "validation": {
     "required": "This field is required.",
     "email": "Please enter a valid email address.",
-    "password": "Password must be at least 8 characters and include letters, numbers and symbols.",
-    "mobilePhone": "Please enter a valid mobile number."
+    "password": "Password must be 8–25 characters and include uppercase, lowercase, a number and a symbol (!@#$%^&*).",
+    "mobilePhone": "Please enter a valid mobile number.",
+    "select": "Please make a selection."
   },
   "code": {
     "gender": {
       "M": "Male",
       "F": "Female",
       "O": "Other"
+    },
+    "yesNo": {
+      "Y": "Yes",
+      "N": "No"
+    },
+    "mbti": {
+      "ISTJ": "ISTJ",
+      "ISFJ": "ISFJ",
+      "INFJ": "INFJ",
+      "INTJ": "INTJ",
+      "ISTP": "ISTP",
+      "ISFP": "ISFP",
+      "INFP": "INFP",
+      "INTP": "INTP",
+      "ESTP": "ESTP",
+      "ESFP": "ESFP",
+      "ENFP": "ENFP",
+      "ENTP": "ENTP",
+      "ESTJ": "ESTJ",
+      "ESFJ": "ESFJ",
+      "ENFJ": "ENFJ",
+      "ENTJ": "ENTJ",
+      "NONE": "Don't know"
+    },
+    "bloodType": {
+      "A_POS": "A Rh+",
+      "A_NEG": "A Rh-",
+      "B_POS": "B Rh+",
+      "B_NEG": "B Rh-",
+      "O_POS": "O Rh+",
+      "O_NEG": "O Rh-",
+      "AB_POS": "AB Rh+",
+      "AB_NEG": "AB Rh-"
+    },
+    "educationLevel": {
+      "ELEMENTARY": "Elementary school",
+      "MIDDLE": "Middle school",
+      "HIGH": "High school",
+      "COLLEGE": "College (2-year)",
+      "UNIVERSITY": "University (4-year)",
+      "MASTER": "Master's degree",
+      "DOCTOR": "Doctorate",
+      "ETC": "Other"
+    },
+    "jobCategory": {
+      "OFFICE": "Office worker",
+      "PROFESSIONAL": "Professional",
+      "PUBLIC": "Public sector",
+      "BUSINESS": "Business owner",
+      "FREELANCER": "Freelancer",
+      "STUDENT": "Student",
+      "ETC": "Other"
+    },
+    "religion": {
+      "NONE": "None",
+      "CHRISTIAN": "Christian",
+      "BUDDHIST": "Buddhist",
+      "CATHOLIC": "Catholic",
+      "ETC": "Other"
+    },
+    "city": {
+      "SEOUL": "Seoul",
+      "BUSAN": "Busan",
+      "DAEGU": "Daegu",
+      "INCHEON": "Incheon",
+      "GWANGJU": "Gwangju",
+      "DAEJEON": "Daejeon",
+      "ULSAN": "Ulsan",
+      "SEJONG": "Sejong",
+      "GYEONGGI": "Gyeonggi-do",
+      "GANGWON": "Gangwon",
+      "CHUNGBUK": "Chungcheongbuk-do",
+      "CHUNGNAM": "Chungcheongnam-do",
+      "JEONBUK": "Jeonbuk",
+      "JEONNAM": "Jeollanam-do",
+      "GYEONGBUK": "Gyeongsangbuk-do",
+      "GYEONGNAM": "Gyeongsangnam-do",
+      "JEJU": "Jeju"
     }
   },
   "home": {
     "welcome": "Welcome, {{name}}",
     "guest": "Please log in."
+  },
+  "select": {
+    "placeholder": "Select"
   }
 }

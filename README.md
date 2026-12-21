@@ -640,6 +640,9 @@ GenderCode.options(t); // 셀렉트 옵션
 | ------------------- | ---------------- |
 | 🔘 `Button`         | 버튼             |
 | ✏️ `Input`          | 입력칸           |
+| 🔽 `Select`         | 선택 상자        |
+| ☑️ `Checkbox`       | 체크박스         |
+| 🔘 `RadioGroup`     | 하나 고르기      |
 | 🏷️ `FormField`      | 라벨+입력칸+오류 |
 | 🌀 `Spinner`        | 로딩 표시        |
 | ⏳ `PageLoading`    | 화면 전체 로딩   |

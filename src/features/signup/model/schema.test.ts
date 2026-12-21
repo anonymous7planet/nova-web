@@ -1,0 +1,194 @@
+import dayjs from 'dayjs';
+import {
+  findStepIndex,
+  SIGNUP_DEFAULT_VALUES,
+  SIGNUP_STEPS,
+  signupSchema,
+  toSignupField,
+  toSignupRequest,
+  type SignupFormValues,
+} from './schema';
+
+/** 규칙을 모두 통과하는 폼 값 */
+export const VALID_VALUES: SignupFormValues = {
+  ...SIGNUP_DEFAULT_VALUES,
+  email: 'new@nova.com',
+  password: 'Nova1234!',
+  passwordConfirm: 'Nova1234!',
+  name: '홍길동',
+  phoneNumber: '010-1234-5678',
+  ci: 'dev-ci-1',
+  city: '서울특별시',
+  district: '강남구',
+  birthDate: '1990-01-01',
+  gender: 'M',
+  height: '175.5',
+  mbti: 'ISTJ',
+  bloodType: 'A+',
+  educationLevel: 'UNIVERSITY',
+  elementarySchool: '가초등학교',
+  middleSchool: '나중학교',
+  highSchool: '다고등학교',
+  jobCategory: 'OFFICE',
+  jobDetail: '개발자',
+  religion: 'NONE',
+  isSmoker: 'N',
+  isDrinker: 'Y',
+  drinkingAmount: '1.5',
+  drinkingType: '맥주',
+  isTermsAgreed: true,
+  isPrivacyAgreed: true,
+  isLocationAgreed: true,
+};
+
+/** 규칙 검사 후 오류가 난 칸과 문구 */
+function issuesOf(values: Partial<SignupFormValues>) {
+  const result = signupSchema.safeParse({ ...VALID_VALUES, ...values });
+  return result.success
+    ? {}
+    : Object.fromEntries(result.error.issues.map((i) => [i.path[0], i.message]));
+}
+
+describe('signupSchema', () => {
+  it('올바른 값은 통과한다', () => {
+    expect(signupSchema.safeParse(VALID_VALUES).success).toBe(true);
+  });
+
+  it('비밀번호가 서로 다르면 확인 칸에 오류', () => {
+    expect(issuesOf({ passwordConfirm: 'Nova1234@' })).toEqual({
+      passwordConfirm: 'auth:signup.validation.passwordMismatch',
+    });
+  });
+
+  it('다른 칸에 오류가 있어도 비밀번호 불일치를 함께 알려 준다', () => {
+    expect(issuesOf({ email: 'not-email', passwordConfirm: 'other' })).toEqual({
+      email: 'validation.email',
+      passwordConfirm: 'auth:signup.validation.passwordMismatch',
+    });
+  });
+
+  it('비밀번호는 nova-api 규칙을 따른다 (대문자 필수)', () => {
+    expect(issuesOf({ password: 'nova1234!', passwordConfirm: 'nova1234!' })).toEqual({
+      password: 'validation.password',
+    });
+  });
+
+  it('본인인증을 하지 않으면 오류', () => {
+    expect(issuesOf({ ci: '' })).toEqual({ ci: 'auth:signup.validation.identity' });
+  });
+
+  it('목록에 없는 코드는 고르지 않은 것으로 본다', () => {
+    expect(issuesOf({ city: '서울', mbti: '', bloodType: 'C+' })).toEqual({
+      city: 'validation.select',
+      mbti: 'validation.select',
+      bloodType: 'validation.select',
+    });
+  });
+
+  it.each(['49.9', '250.1', 'abc'])('키 %s 는 범위 오류', (height) => {
+    expect(issuesOf({ height })).toEqual({ height: 'auth:signup.validation.height' });
+  });
+
+  it.each(['50', '250', '180.5'])('키 %s 는 통과', (height) => {
+    expect(issuesOf({ height })).toEqual({});
+  });
+
+  it('생년월일은 오늘 이전이어야 한다', () => {
+    const today = dayjs().format('YYYY-MM-DD');
+    expect(issuesOf({ birthDate: today })).toEqual({
+      birthDate: 'auth:signup.validation.birthDate',
+    });
+    expect(issuesOf({ birthDate: '1990-02-30' })).toEqual({
+      birthDate: 'auth:signup.validation.birthDate',
+    });
+  });
+
+  it('흡연량은 0 이상의 정수, 주량은 0 이상의 숫자', () => {
+    expect(issuesOf({ smokingAmount: '1.5', drinkingAmount: '-1' })).toEqual({
+      smokingAmount: 'auth:signup.validation.amount',
+      drinkingAmount: 'auth:signup.validation.amount',
+    });
+    expect(issuesOf({ smokingAmount: '10', drinkingAmount: '0.5' })).toEqual({});
+  });
+
+  it('필수 약관을 체크하지 않으면 오류, 마케팅은 선택', () => {
+    expect(issuesOf({ isPrivacyAgreed: false, isMarketingAgreed: false })).toEqual({
+      isPrivacyAgreed: 'auth:signup.validation.agreement',
+    });
+  });
+});
+
+describe('SIGNUP_STEPS', () => {
+  it('세 단계의 칸을 합치면 폼의 모든 칸과 같다 (빠뜨린 칸이 없다)', () => {
+    const stepFields = SIGNUP_STEPS.flatMap((step) => step.fields).toSorted();
+    expect(stepFields).toEqual(Object.keys(SIGNUP_DEFAULT_VALUES).toSorted());
+  });
+
+  it.each([
+    ['email', 0],
+    ['mbti', 1],
+    ['isTermsAgreed', 2],
+    ['unknown', -1],
+  ])('findStepIndex(%s) → %i', (field, expected) => {
+    expect(findStepIndex(field)).toBe(expected);
+  });
+
+  it('서버의 passwordMatch 오류는 비밀번호 확인 칸으로 바꾼다', () => {
+    expect(toSignupField('passwordMatch')).toBe('passwordConfirm');
+    expect(toSignupField('email')).toBe('email');
+  });
+});
+
+describe('toSignupRequest', () => {
+  it('폼 값을 nova-api 요청 형식으로 바꾼다', () => {
+    expect(toSignupRequest(VALID_VALUES)).toEqual({
+      email: 'new@nova.com',
+      password: 'Nova1234!',
+      passwordConfirm: 'Nova1234!',
+      name: '홍길동',
+      phoneNumber: '01012345678',
+      ci: 'dev-ci-1',
+      city: '서울특별시',
+      district: '강남구',
+      birthDate: '1990-01-01',
+      gender: 'M',
+      mbti: 'ISTJ',
+      bloodType: 'A+',
+      height: 175.5,
+      educationLevel: 'UNIVERSITY',
+      elementarySchool: '가초등학교',
+      middleSchool: '나중학교',
+      highSchool: '다고등학교',
+      university: null,
+      major: null,
+      jobCategory: 'OFFICE',
+      jobDetail: '개발자',
+      religion: 'NONE',
+      isSmoker: 'N',
+      smokingAmount: null,
+      smokeType: null,
+      isDrinker: 'Y',
+      drinkingAmount: 1.5,
+      drinkingType: '맥주',
+      isTermsAgreed: 'Y',
+      isPrivacyAgreed: 'Y',
+      isLocationAgreed: 'Y',
+      isMarketingAgreed: 'N',
+    });
+  });
+
+  it('"아니오" 를 고르면 남아 있던 상세 값은 보내지 않는다', () => {
+    const request = toSignupRequest({
+      ...VALID_VALUES,
+      isDrinker: 'N',
+      drinkingAmount: '3',
+      drinkingType: '소주',
+    });
+    expect(request).toMatchObject({ drinkingAmount: null, drinkingType: null });
+  });
+
+  it('흡연을 "예" 로 고르고 양을 비우면 null 로 보낸다', () => {
+    const request = toSignupRequest({ ...VALID_VALUES, isSmoker: 'Y', smokeType: '전자담배' });
+    expect(request).toMatchObject({ isSmoker: 'Y', smokingAmount: null, smokeType: '전자담배' });
+  });
+});

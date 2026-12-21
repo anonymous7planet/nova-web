@@ -4,7 +4,7 @@
  * 로그인에 성공하면 `?redirect=` 에 적힌 원래 화면으로, 없으면 홈으로 이동한다.
  */
 import { useTranslation } from 'react-i18next';
-import { Navigate, useNavigate, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { LoginForm, useAuthStore } from '@/features/auth';
 
 /** 외부 사이트로 이동하는 것을 막기 위해 '/' 로 시작하는 내부 경로만 허용한다 */
@@ -25,6 +25,12 @@ export default function LoginPage() {
     <section className="mx-auto mt-8 w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
       <h1 className="mb-6 text-2xl font-bold">{t('login.title')}</h1>
       <LoginForm onSuccess={() => void navigate(redirect, { replace: true })} />
+      <p className="mt-6 text-center text-sm text-gray-600">
+        {t('signup.link.noAccount')}{' '}
+        <Link to="/signup" className="font-medium text-primary underline">
+          {t('signup.title')}
+        </Link>
+      </p>
     </section>
   );
 }

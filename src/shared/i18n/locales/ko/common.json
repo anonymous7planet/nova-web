@@ -6,7 +6,8 @@
   "nav": {
     "home": "홈",
     "login": "로그인",
-    "logout": "로그아웃"
+    "logout": "로그아웃",
+    "signup": "회원가입"
   },
   "button": {
     "confirm": "확인",
@@ -32,18 +33,100 @@
   "validation": {
     "required": "필수 입력 항목입니다.",
     "email": "이메일 형식이 올바르지 않습니다.",
-    "password": "비밀번호는 영문·숫자·특수문자를 포함해 8자 이상이어야 합니다.",
-    "mobilePhone": "휴대폰 번호 형식이 올바르지 않습니다."
+    "password": "비밀번호는 8~25자이며 영문 대문자·소문자·숫자·특수문자(!@#$%^&*)를 모두 포함해야 합니다.",
+    "mobilePhone": "휴대폰 번호 형식이 올바르지 않습니다.",
+    "select": "항목을 선택해 주세요."
   },
   "code": {
     "gender": {
       "M": "남성",
       "F": "여성",
       "O": "기타"
+    },
+    "yesNo": {
+      "Y": "예",
+      "N": "아니오"
+    },
+    "mbti": {
+      "ISTJ": "ISTJ",
+      "ISFJ": "ISFJ",
+      "INFJ": "INFJ",
+      "INTJ": "INTJ",
+      "ISTP": "ISTP",
+      "ISFP": "ISFP",
+      "INFP": "INFP",
+      "INTP": "INTP",
+      "ESTP": "ESTP",
+      "ESFP": "ESFP",
+      "ENFP": "ENFP",
+      "ENTP": "ENTP",
+      "ESTJ": "ESTJ",
+      "ESFJ": "ESFJ",
+      "ENFJ": "ENFJ",
+      "ENTJ": "ENTJ",
+      "NONE": "모름"
+    },
+    "bloodType": {
+      "A_POS": "A형 Rh+",
+      "A_NEG": "A형 Rh-",
+      "B_POS": "B형 Rh+",
+      "B_NEG": "B형 Rh-",
+      "O_POS": "O형 Rh+",
+      "O_NEG": "O형 Rh-",
+      "AB_POS": "AB형 Rh+",
+      "AB_NEG": "AB형 Rh-"
+    },
+    "educationLevel": {
+      "ELEMENTARY": "초등학교 졸업",
+      "MIDDLE": "중학교 졸업",
+      "HIGH": "고등학교 졸업",
+      "COLLEGE": "전문대 졸업",
+      "UNIVERSITY": "대학교 졸업",
+      "MASTER": "석사 졸업",
+      "DOCTOR": "박사 졸업",
+      "ETC": "기타"
+    },
+    "jobCategory": {
+      "OFFICE": "일반 직장인",
+      "PROFESSIONAL": "전문직",
+      "PUBLIC": "공무원/공공기관",
+      "BUSINESS": "사업가",
+      "FREELANCER": "프리랜서",
+      "STUDENT": "학생",
+      "ETC": "기타"
+    },
+    "religion": {
+      "NONE": "무교",
+      "CHRISTIAN": "기독교",
+      "BUDDHIST": "불교",
+      "CATHOLIC": "천주교",
+      "ETC": "기타"
+    },
+    "city": {
+      "SEOUL": "서울특별시",
+      "BUSAN": "부산광역시",
+      "DAEGU": "대구광역시",
+      "INCHEON": "인천광역시",
+      "GWANGJU": "광주광역시",
+      "DAEJEON": "대전광역시",
+      "ULSAN": "울산광역시",
+      "SEJONG": "세종특별자치시",
+      "GYEONGGI": "경기도",
+      "GANGWON": "강원특별자치도",
+      "CHUNGBUK": "충청북도",
+      "CHUNGNAM": "충청남도",
+      "JEONBUK": "전북특별자치도",
+      "JEONNAM": "전라남도",
+      "GYEONGBUK": "경상북도",
+      "GYEONGNAM": "경상남도",
+      "JEJU": "제주특별자치도"
     }
   },
   "home": {
     "welcome": "{{name}}님, 환영합니다",
     "guest": "로그인이 필요합니다."
+  },
+  "select": {
+    "placeholder": "선택하세요"
   }
 }

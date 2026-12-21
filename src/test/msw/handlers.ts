@@ -28,4 +28,6 @@ export const handlers = [
   ),
 
   http.post(API('/api/auth/v1/logout'), () => HttpResponse.json(ok(null))),
+
+  http.post(API('/api/auth/v1/signup'), () => HttpResponse.json(ok(null))),
 ];

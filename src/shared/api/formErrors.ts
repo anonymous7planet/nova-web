@@ -11,20 +11,34 @@
  *     if (!applyServerViolations(e, setError)) handleApiError(e);
  *   },
  * });
+ *
+ * @example
+ * // 서버 필드 이름이 폼과 다를 때 (예: 서버 `passwordMatch` → 폼 `passwordConfirm`)
+ * applyServerViolations(e, setError, {
+ *   mapField: (field) => (field === 'passwordMatch' ? 'passwordConfirm' : field),
+ * });
  */
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form';
 import { isNovaApiError } from './NovaApiError';
 
+export interface ApplyServerViolationsOptions {
+  /** 서버 필드 이름 → 폼 필드 이름 (같으면 생략) */
+  mapField?: (field: string) => string;
+  /** 첫 번째 오류 칸에 포커스할지 (기본 true). 화면에 없는 칸이면 false 로 둔다 */
+  shouldFocus?: boolean;
+}
+
 export function applyServerViolations<T extends FieldValues>(
   error: unknown,
   setError: UseFormSetError<T>,
+  { mapField = (field) => field, shouldFocus = true }: ApplyServerViolationsOptions = {},
 ): boolean {
   if (!isNovaApiError(error) || !error.hasViolations) return false;
   error.violations.forEach((violation, index) => {
     setError(
-      violation.field as Path<T>,
+      mapField(violation.field) as Path<T>,
       { type: 'server', message: violation.message },
-      { shouldFocus: index === 0 },
+      { shouldFocus: shouldFocus && index === 0 },
     );
   });
   return true;
