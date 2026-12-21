@@ -1,0 +1,176 @@
+# nova-api 연동 상세
+
+nova-api [`docs/api-client-guide.md`](https://github.com/anonymous7planet/nova-api/blob/main/docs/api-client-guide.md)를 프론트 코드에 어떻게 옮겼는지 정리한 문서입니다.
+서버 규칙이 바뀌면 그 문서를 먼저 확인하고 여기와 코드를 함께 고칩니다.
+
+---
+
+## 1. 요청이 나가는 길
+
+```
+화면 → http.get/post (shared/api/http.ts)
+     → apiClient 요청 인터셉터 (shared/api/client.ts)
+        · 공통 헤더 추가
+        · Authorization 추가
+     → 게이트웨이 (8080)
+     → 서비스 (auth, system …)
+```
+
+- 모든 요청은 **게이트웨이**로 보냅니다. 서비스(9000~)를 직접 부르지 않습니다.
+- 경로는 `/api/{서비스}/v1/...` 형식입니다. 예: `/api/auth/v1/login`
+
+## 2. 공통 헤더
+
+| 헤더              | 값          | 출처                      |
+| ----------------- | ----------- | ------------------------- |
+| `X-Nova-Secret`   | 앱 구분 값  | `VITE_NOVA_SECRET`        |
+| `X-Device-Id`     | 기기 UUID   | `shared/auth/deviceId.ts` |
+| `X-Device-Type`   | `WEB`       | 고정                      |
+| `X-Os-Type`       | Windows 등  | userAgent                 |
+| `X-App-Version`   | 앱 버전     | `package.json`            |
+| `Accept-Language` | ko·en·ja·zh | 현재 언어                 |
+| `Authorization`   | `Bearer …`  | 메모리 토큰               |
+
+- 로그인처럼 인증이 필요 없는 요청은 `{ skipAuth: true }`를 줍니다.
+
+## 3. 요청·응답 형식
+
+### 요청 본문
+
+```json
+{ "body": { "email": "user@example.com", "password": "********" } }
+```
+
+`http.post(url, data)`가 `data`를 자동으로 `{ body: data }`로 감쌉니다.
+파일 업로드(`FormData`)는 감싸지 않습니다.
+
+### 응답
+
+```json
+{
+  "success": false,
+  "data": null,
+  "traceId": "4bf9…",
+  "error": {
+    "code": "AUTH-400-03",
+    "message": "아이디 또는 비밀번호가 올바르지 않습니다.",
+    "displayType": "TOAST",
+    "violations": []
+  }
+}
+```
+
+| 결과 | `http.*` 동작         |
+| ---- | --------------------- |
+| 성공 | `data`만 돌려줌       |
+| 실패 | `NovaApiError`를 던짐 |
+
+`NovaApiError`가 가진 값:
+
+| 속성          | 설명                                |
+| ------------- | ----------------------------------- |
+| `code`        | 오류 코드. **화면 분기는 이것으로** |
+| `message`     | 사용자에게 보여 줄 문구             |
+| `displayType` | 보여 주는 방식                      |
+| `violations`  | 입력칸별 오류                       |
+| `status`      | HTTP 상태 (응답 없으면 0)           |
+| `traceId`     | 문의 번호                           |
+| `retryAfter`  | 429일 때 대기 초                    |
+
+## 4. 오류 표시 (`displayType`)
+
+TanStack Query로 보낸 요청이 실패하면 **자동으로** 아래처럼 보여 줍니다.
+
+| displayType  | 처리                                   |
+| ------------ | -------------------------------------- |
+| `TOAST`      | 토스트 + 문의 번호                     |
+| `ALERT`      | 경고창                                 |
+| `CONFIRM`    | 경고창 (결과가 필요하면 화면에서 처리) |
+| `PAGE`       | `/error` 화면으로 이동                 |
+| `LOG`·`NONE` | 표시 안 함                             |
+
+화면에서 직접 처리하고 싶으면:
+
+```ts
+useMutation({
+  mutationFn: ...,
+  meta: { skipGlobalErrorHandler: true },
+  onError: (e) => { ... },
+});
+```
+
+### 입력칸 오류 연결
+
+```ts
+onError: (e) => {
+  if (!applyServerViolations(e, setError)) handleApiError(e);
+},
+```
+
+서버가 `violations: [{ field: 'email', message: '…' }]`를 보내면 `email` 입력칸 아래에 표시됩니다.
+
+## 5. 오류 코드별 자동 처리
+
+| 코드                           | 상황                  | 자동 처리                                           |
+| ------------------------------ | --------------------- | --------------------------------------------------- |
+| `GATEWAY-401-04`               | access 만료           | 재발급 후 1번 재시도                                |
+| `GATEWAY-401-02` `-03`         | 토큰 오류·없음        | 토큰 삭제 → 로그인 화면                             |
+| `AUTH-401-03`~`06`             | 재발급 실패           | 토큰 삭제 → 로그인 화면                             |
+| `GATEWAY-403-04` `AUTH-403-04` | 이용 정지             | 토큰 삭제 → 로그인 화면                             |
+| `COMMON-429-00`                | 요청 과다             | **GET만** `Retry-After`초 뒤 1번 재시도 (10초 이하) |
+| `COMMON-504-00`                | 서비스 응답 시간 초과 | **재시도하지 않음** (서버에서 처리됐을 수 있음)     |
+| 5xx·네트워크                   | 서버·연결 오류        | 조회(useQuery)만 1번 재시도                         |
+
+코드 목록: `src/shared/api/errorCodes.ts`
+
+## 6. 로그인·토큰
+
+### 로그인
+
+```
+POST /api/auth/v1/login
+헤더: X-Device-Id (필수)
+본문: { "body": { "email", "password" } }
+응답 data: { email, name, gender, tokenInfo }
+```
+
+`tokenInfo`:
+
+| 필드                    | 설명                  |
+| ----------------------- | --------------------- |
+| `accessToken`           | API 호출용            |
+| `expiresIn`             | access 남은 시간(초)  |
+| `refreshToken`          | 재발급용              |
+| `refreshTokenExpiresIn` | refresh 남은 시간(초) |
+
+### 저장 위치
+
+| 값                    | 위치                          | 새로고침 후              |
+| --------------------- | ----------------------------- | ------------------------ |
+| access token          | 메모리                        | 사라짐 → 재발급으로 복원 |
+| refresh token         | localStorage (만료 시간 포함) | 유지                     |
+| 사용자 정보 (이름 등) | localStorage                  | 유지                     |
+| 기기 ID               | localStorage                  | 유지                     |
+
+### 앱을 열 때 (`useAuthBootstrap`)
+
+1. refresh token 없음 → 로그인 안 됨
+2. 있음 → 재발급 요청
+3. 성공 → 로그인됨 / 실패 → 토큰 삭제, 로그인 안 됨
+
+### 로그아웃
+
+| 종류      | API                                              | 인증   |
+| --------- | ------------------------------------------------ | ------ |
+| 현재 기기 | `POST /api/auth/v1/logout` (본문에 refreshToken) | 불필요 |
+| 모든 기기 | `POST /api/auth/v1/logout/all`                   | 필요   |
+
+현재 기기 로그아웃은 서버 요청이 실패해도 브라우저의 토큰은 지웁니다.
+
+## 7. nova-api 쪽에 확인이 필요한 점
+
+| 항목               | 내용                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| CORS `PATCH`       | 게이트웨이 CORS가 GET·POST·PUT·DELETE만 허용합니다. `http.patch`를 쓰려면 추가가 필요합니다                                            |
+| refresh token 주석 | `TokenController` 주석은 "cookie(HttpOnly)"라고 되어 있지만, 실제 구현은 본문으로 주고받습니다. 이 프로젝트는 **실제 구현**을 따릅니다 |
+| CORS 허용 출처     | 현재 모든 출처(`*`)를 허용합니다. 운영에서는 웹 주소만 허용하도록 좁히는 것을 권장합니다                                               |

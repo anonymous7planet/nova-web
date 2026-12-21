@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Nova",
+    "description": "React + TypeScript starter project"
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "logout": "Log out"
+  },
+  "button": {
+    "confirm": "OK",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close",
+    "retry": "Try again",
+    "goHome": "Go home"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "network": "Please check your network connection.",
+    "timeout": "The response is taking too long. Please try again later.",
+    "unknown": "An unknown error occurred.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "notFound": "Page not found.",
+    "traceId": "Reference: {{traceId}}"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Please enter a valid email address.",
+    "password": "Password must be at least 8 characters and include letters, numbers and symbols.",
+    "mobilePhone": "Please enter a valid mobile number."
+  },
+  "code": {
+    "gender": {
+      "M": "Male",
+      "F": "Female",
+      "O": "Other"
+    }
+  },
+  "home": {
+    "welcome": "Welcome, {{name}}",
+    "guest": "Please log in."
+  }
+}

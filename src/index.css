@@ -1,0 +1,25 @@
+/*
+ * 전역 스타일 — Tailwind CSS v4
+ *
+ * 색상·글꼴 같은 디자인 값(토큰)은 아래 @theme 에서 정한다.
+ * 여기서 정한 값은 `bg-primary`, `text-primary-foreground` 처럼 클래스로 바로 쓸 수 있다.
+ * 브랜드 색을 바꾸려면 --color-primary 만 바꾸면 된다.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: oklch(0.55 0.2 265);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --font-sans:
+    'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', 'Noto Sans JP',
+    'Noto Sans SC', sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}

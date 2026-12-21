@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Nova",
+    "description": "React + TypeScript 标准项目"
+  },
+  "nav": {
+    "home": "首页",
+    "login": "登录",
+    "logout": "退出登录"
+  },
+  "button": {
+    "confirm": "确定",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "close": "关闭",
+    "retry": "重试",
+    "goHome": "返回首页"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "error": {
+    "title": "出现问题",
+    "network": "请检查网络连接。",
+    "timeout": "响应时间过长，请稍后再试。",
+    "unknown": "发生未知错误。",
+    "sessionExpired": "登录已过期，请重新登录。",
+    "notFound": "找不到页面。",
+    "traceId": "查询编号：{{traceId}}"
+  },
+  "validation": {
+    "required": "此项为必填项。",
+    "email": "邮箱格式不正确。",
+    "password": "密码至少8位，且须包含字母、数字和特殊字符。",
+    "mobilePhone": "手机号码格式不正确。"
+  },
+  "code": {
+    "gender": {
+      "M": "男",
+      "F": "女",
+      "O": "其他"
+    }
+  },
+  "home": {
+    "welcome": "{{name}}，欢迎您",
+    "guest": "请先登录。"
+  }
+}
