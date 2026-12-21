@@ -1,5 +1,13 @@
-import i18n, { changeLanguage, getCurrentLanguage, LANGUAGE_STORAGE_KEY, resources } from '.';
-import { toSupportedLanguage } from './languages';
+import i18next from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n, {
+  changeLanguage,
+  createI18nOptions,
+  getCurrentLanguage,
+  LANGUAGE_STORAGE_KEY,
+  resources,
+} from '.';
+import { toSupportedLanguage, type Language } from './languages';
 
 /** 객체의 모든 키 경로를 모은다 ('button.save' 형식) */
 function keyPaths(obj: object, prefix = ''): string[] {
@@ -22,6 +30,11 @@ describe('i18n', () => {
     expect(toSupportedLanguage(value)).toBe(expected);
   });
 
+  it('toSupportedLanguage 에 대신 쓸 언어를 줄 수 있다', () => {
+    expect(toSupportedLanguage('fr-FR', 'en')).toBe('en');
+    expect(toSupportedLanguage('ja-JP', 'en')).toBe('ja');
+  });
+
   it('언어를 바꾸면 번역·html lang·저장값이 바뀐다', async () => {
     await changeLanguage('ja');
     expect(getCurrentLanguage()).toBe('ja');
@@ -32,6 +45,40 @@ describe('i18n', () => {
 
   it('변수 넣기', () => {
     expect(i18n.t('home.welcome', { name: '홍길동' })).toBe('홍길동님, 환영합니다');
+  });
+
+  // 기본 언어(VITE_DEFAULT_LANGUAGE)가 실제 언어 결정에 쓰이는지 새 i18next 인스턴스로 확인한다
+  describe('기본 언어 (createI18nOptions)', () => {
+    /** 브라우저 언어를 정하고, 저장된 언어 없이 i18next 를 새로 띄워 결정된 언어를 돌려준다 */
+    async function detect(browserLanguages: string[], defaultLanguage: Language) {
+      localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+      vi.spyOn(navigator, 'languages', 'get').mockReturnValue(browserLanguages);
+      const instance = i18next.createInstance();
+      await instance.use(LanguageDetector).init(createI18nOptions(defaultLanguage));
+      return instance;
+    }
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+    });
+
+    it('설정에 기본 언어가 들어간다', () => {
+      expect(createI18nOptions('en').fallbackLng).toBe('en');
+    });
+
+    it('브라우저 언어를 지원하지 않으면 기본 언어로 보여 준다', async () => {
+      const instance = await detect(['fr-FR', 'de'], 'en');
+
+      expect(instance.resolvedLanguage).toBe('en');
+      expect(instance.t('button.save')).toBe(resources.en.common.button.save);
+    });
+
+    it('브라우저 언어를 지원하면 기본 언어보다 브라우저 언어가 우선한다', async () => {
+      const instance = await detect(['ja-JP'], 'en');
+
+      expect(instance.resolvedLanguage).toBe('ja');
+    });
   });
 
   // 번역 누락 방지: 모든 언어가 한국어와 같은 키를 가져야 한다
