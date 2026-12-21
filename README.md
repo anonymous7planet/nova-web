@@ -778,31 +778,6 @@ server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길�
 > [!TIP]
 > **잘 걸렸는지 확인:** `main`에 직접 push → `GH013: Repository rule violations` 오류가 나면 성공입니다.
 
-### 🤖 의존성 자동 업데이트 (Dependabot)
-
-GitHub가 새 버전을 찾아 **업데이트 PR을 자동으로** 만듭니다.
-☕ `build.gradle`의 버전을 봇이 대신 올려 주는 것과 같습니다. 설정 파일: `.github/dependabot.yml`
-
-| 대상              | 언제          | PR 묶음                            |
-| ----------------- | ------------- | ---------------------------------- |
-| 📦 npm 패키지     | 매주 월 09:00 | 실행용·개발용 작은 업데이트 각 1개 |
-| ⚙️ GitHub Actions | 매달          | 전체 1개                           |
-
-- 🚨 **메이저 업데이트**(큰 변경)는 따로 PR이 생깁니다. 변경 내역을 읽고 머지합니다.
-- ⏳ 나온 지 **3일**(메이저는 7일) 안 된 버전은 기다렸다 올립니다.
-- ✅ PR마다 CI가 돌기 때문에, **통과한 것만 확인하고 머지**하면 됩니다.
-
-<details>
-<summary>🔐 보안 업데이트 켜기 (처음 한 번)</summary>
-
-위 설정은 "새 버전" 업데이트입니다. **보안 취약점** 알림과 수정 PR은 저장소 설정에서 따로 켭니다.
-
-1. 저장소 **Settings → Advanced Security** (또는 Code security)
-2. **Dependabot alerts** → Enable
-3. **Dependabot security updates** → Enable
-
-</details>
-
 ---
 
 ## 💡 IntelliJ 설정
@@ -849,7 +824,6 @@ GitHub가 새 버전을 찾아 **업데이트 PR을 자동으로** 만듭니다.
 - [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로
 - [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
 - [ ] 🖼️ `public/favicon.svg` 교체
-- [ ] 🤖 `.github/dependabot.yml`의 일정·시간대 확인
 - [ ] 🐳 `docker-compose.yml`의 이름·네트워크, `Dockerfile`의 `NOVA_API_UPSTREAM` 확인
 - [ ] ✅ `npm install` → `npm run verify`
 
