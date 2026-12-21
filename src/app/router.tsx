@@ -21,6 +21,7 @@ export const routes: RouteObject[] = [
     children: [
       // 누구나 볼 수 있는 화면
       { path: '/login', lazy: () => import('@/pages/LoginPage').then(toRoute) },
+      { path: '/signup', lazy: () => import('@/pages/SignupPage').then(toRoute) },
       { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
 
       // 로그인해야 볼 수 있는 화면

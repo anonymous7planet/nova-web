@@ -6,7 +6,8 @@
   "nav": {
     "home": "首页",
     "login": "登录",
-    "logout": "退出登录"
+    "logout": "退出登录",
+    "signup": "注册"
   },
   "button": {
     "confirm": "确定",
@@ -32,18 +33,100 @@
   "validation": {
     "required": "此项为必填项。",
     "email": "邮箱格式不正确。",
-    "password": "密码至少8位，且须包含字母、数字和特殊字符。",
-    "mobilePhone": "手机号码格式不正确。"
+    "password": "密码须为8~25位，并同时包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)。",
+    "mobilePhone": "手机号码格式不正确。",
+    "select": "请选择。"
   },
   "code": {
     "gender": {
       "M": "男",
       "F": "女",
       "O": "其他"
+    },
+    "yesNo": {
+      "Y": "是",
+      "N": "否"
+    },
+    "mbti": {
+      "ISTJ": "ISTJ",
+      "ISFJ": "ISFJ",
+      "INFJ": "INFJ",
+      "INTJ": "INTJ",
+      "ISTP": "ISTP",
+      "ISFP": "ISFP",
+      "INFP": "INFP",
+      "INTP": "INTP",
+      "ESTP": "ESTP",
+      "ESFP": "ESFP",
+      "ENFP": "ENFP",
+      "ENTP": "ENTP",
+      "ESTJ": "ESTJ",
+      "ESFJ": "ESFJ",
+      "ENFJ": "ENFJ",
+      "ENTJ": "ENTJ",
+      "NONE": "不清楚"
+    },
+    "bloodType": {
+      "A_POS": "A型 Rh+",
+      "A_NEG": "A型 Rh-",
+      "B_POS": "B型 Rh+",
+      "B_NEG": "B型 Rh-",
+      "O_POS": "O型 Rh+",
+      "O_NEG": "O型 Rh-",
+      "AB_POS": "AB型 Rh+",
+      "AB_NEG": "AB型 Rh-"
+    },
+    "educationLevel": {
+      "ELEMENTARY": "小学毕业",
+      "MIDDLE": "初中毕业",
+      "HIGH": "高中毕业",
+      "COLLEGE": "大专毕业",
+      "UNIVERSITY": "本科毕业",
+      "MASTER": "硕士毕业",
+      "DOCTOR": "博士毕业",
+      "ETC": "其他"
+    },
+    "jobCategory": {
+      "OFFICE": "普通上班族",
+      "PROFESSIONAL": "专业人士",
+      "PUBLIC": "公务员/公共机构",
+      "BUSINESS": "企业家",
+      "FREELANCER": "自由职业者",
+      "STUDENT": "学生",
+      "ETC": "其他"
+    },
+    "religion": {
+      "NONE": "无宗教",
+      "CHRISTIAN": "基督教",
+      "BUDDHIST": "佛教",
+      "CATHOLIC": "天主教",
+      "ETC": "其他"
+    },
+    "city": {
+      "SEOUL": "首尔特别市",
+      "BUSAN": "釜山广域市",
+      "DAEGU": "大邱广域市",
+      "INCHEON": "仁川广域市",
+      "GWANGJU": "光州广域市",
+      "DAEJEON": "大田广域市",
+      "ULSAN": "蔚山广域市",
+      "SEJONG": "世宗特别自治市",
+      "GYEONGGI": "京畿道",
+      "GANGWON": "江原特别自治道",
+      "CHUNGBUK": "忠清北道",
+      "CHUNGNAM": "忠清南道",
+      "JEONBUK": "全北特别自治道",
+      "JEONNAM": "全罗南道",
+      "GYEONGBUK": "庆尚北道",
+      "GYEONGNAM": "庆尚南道",
+      "JEJU": "济州特别自治道"
     }
   },
   "home": {
     "welcome": "{{name}}，欢迎您",
     "guest": "请先登录。"
+  },
+  "select": {
+    "placeholder": "请选择"
   }
 }

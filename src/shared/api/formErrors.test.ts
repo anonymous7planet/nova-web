@@ -33,6 +33,19 @@ describe('applyServerViolations', () => {
     );
   });
 
+  it('mapField 로 서버 필드 이름을 폼 필드 이름으로 바꾸고, shouldFocus 를 끌 수 있다', () => {
+    const setError = vi.fn();
+    applyServerViolations(apiError([{ field: 'passwordMatch', message: '불일치' }]), setError, {
+      mapField: (field) => (field === 'passwordMatch' ? 'passwordConfirm' : field),
+      shouldFocus: false,
+    });
+    expect(setError).toHaveBeenCalledWith(
+      'passwordConfirm',
+      { type: 'server', message: '불일치' },
+      { shouldFocus: false },
+    );
+  });
+
   it('violations 가 없거나 다른 오류면 false', () => {
     const setError = vi.fn();
     expect(applyServerViolations(apiError([]), setError)).toBe(false);

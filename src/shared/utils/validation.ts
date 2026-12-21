@@ -14,8 +14,12 @@ export const EMAIL_REGEX =
 /** 한국 휴대폰 번호 (010-1234-5678, 01012345678) */
 export const MOBILE_PHONE_REGEX = /^01[016789]-?\d{3,4}-?\d{4}$/;
 
-/** 비밀번호: 8~64자, 영문·숫자·특수문자 각 1개 이상 */
-export const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s]).{8,64}$/;
+/**
+ * 비밀번호: 8~25자, 영문 소문자·대문자·숫자·특수문자(!@#$%^&*)를 각 1개 이상
+ * nova-api `nova-core` 의 `RegexUtils.PASSWORD_REGEX` 와 같다 (서버와 다르면 가입이 400 으로 실패한다).
+ */
+export const PASSWORD_REGEX =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,25}$/;
 
 /** @example isEmail('user@nova.com') // true */
 export function isEmail(value: string): boolean {
@@ -27,7 +31,7 @@ export function isMobilePhone(value: string): boolean {
   return MOBILE_PHONE_REGEX.test(value);
 }
 
-/** @example isStrongPassword('abc12345!') // true */
+/** @example isStrongPassword('Abc12345!') // true */
 export function isStrongPassword(value: string): boolean {
   return PASSWORD_REGEX.test(value);
 }
