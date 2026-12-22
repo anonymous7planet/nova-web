@@ -8,7 +8,8 @@
     "login": "로그인",
     "logout": "로그아웃",
     "signup": "회원가입",
-    "me": "내 정보"
+    "me": "내 정보",
+    "settings": "설정"
   },
   "button": {
     "confirm": "확인",
@@ -146,5 +147,32 @@
     "logoutAllDesc": "다른 휴대폰·PC에 로그인된 것까지 모두 로그아웃합니다.",
     "logoutAllConfirmTitle": "모든 기기에서 로그아웃할까요?",
     "logoutAllConfirmMessage": "이 기기를 포함해 로그인된 모든 기기에서 로그아웃됩니다."
+  },
+  "settings": {
+    "title": "설정",
+    "language": "언어",
+    "notification": {
+      "title": "알림",
+      "enabled": "알림 받기",
+      "enabledDesc": "끄면 모든 알림을 받지 않습니다.",
+      "notice": "공지사항 알림",
+      "event": "이벤트·혜택 알림"
+    },
+    "appInfo": {
+      "title": "앱 정보",
+      "name": "앱 이름",
+      "version": "버전"
+    }
+  },
+  "profile": {
+    "title": "정보 변경",
+    "field": {
+      "name": "이름",
+      "phoneNumber": "휴대폰 번호",
+      "city": "시/도",
+      "district": "구/군"
+    },
+    "hint": "비워 둔 항목은 바뀌지 않습니다. 주소는 시/도와 구/군을 함께 입력하세요.",
+    "saved": "정보를 변경했습니다."
   }
 }

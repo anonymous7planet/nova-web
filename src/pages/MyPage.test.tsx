@@ -48,6 +48,11 @@ describe('MyPage', () => {
     expect(screen.getByText('남성')).toBeInTheDocument();
   });
 
+  it('정보 변경(/me/edit) 링크가 있다', () => {
+    renderMyPage();
+    expect(screen.getByRole('link', { name: '정보 변경' })).toHaveAttribute('href', '/me/edit');
+  });
+
   it('성별이 없으면 - 로 보여 준다', () => {
     useAuthStore.setState({ user: { email: 'a@b.com', name: '김', gender: null } });
     renderMyPage();

@@ -3,12 +3,14 @@
  *
  * - 기본 정보: 로그인할 때 받은 이메일·이름·성별을 보여 준다
  *   (nova-api에 "내 정보 조회" API가 생기면 useQuery로 바꾼다)
+ * - 정보 변경: `/me/edit` 로 이동
  * - 로그인 관리: 이 기기 로그아웃, 모든 기기 로그아웃(확인 창을 거친다)
  */
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { GenderCode, useAuthStore, useLogout, useLogoutAll } from '@/features/auth';
 import { Button } from '@/shared/ui/Button';
+import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 
 export default function MyPage() {
@@ -56,6 +58,12 @@ export default function MyPage() {
           <dt className="text-gray-500">{t('me.gender')}</dt>
           <dd>{gender ? t(gender.labelKey) : '-'}</dd>
         </dl>
+        <Link
+          to="/me/edit"
+          className={buttonVariants({ variant: 'outline', className: 'mt-4 w-full' })}
+        >
+          {t('profile.title')}
+        </Link>
       </div>
 
       {/* 로그인 관리 */}

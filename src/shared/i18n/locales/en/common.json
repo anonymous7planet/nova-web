@@ -8,7 +8,8 @@
     "login": "Log in",
     "logout": "Log out",
     "signup": "Sign up",
-    "me": "My page"
+    "me": "My page",
+    "settings": "Settings"
   },
   "button": {
     "confirm": "OK",
@@ -146,5 +147,32 @@
     "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
     "logoutAllConfirmTitle": "Log out of all devices?",
     "logoutAllConfirmMessage": "You will be logged out on every device, including this one."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "notification": {
+      "title": "Notifications",
+      "enabled": "Receive notifications",
+      "enabledDesc": "Turn off to stop all notifications.",
+      "notice": "Announcements",
+      "event": "Events & offers"
+    },
+    "appInfo": {
+      "title": "App info",
+      "name": "App name",
+      "version": "Version"
+    }
+  },
+  "profile": {
+    "title": "Edit profile",
+    "field": {
+      "name": "Name",
+      "phoneNumber": "Mobile number",
+      "city": "City/Province",
+      "district": "District"
+    },
+    "hint": "Fields left blank will not change. Enter city and district together.",
+    "saved": "Your profile has been updated."
   }
 }

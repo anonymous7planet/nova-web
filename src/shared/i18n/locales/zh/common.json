@@ -8,7 +8,8 @@
     "login": "登录",
     "logout": "退出登录",
     "signup": "注册",
-    "me": "我的信息"
+    "me": "我的信息",
+    "settings": "设置"
   },
   "button": {
     "confirm": "确定",
@@ -146,5 +147,32 @@
     "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
     "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
     "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "notification": {
+      "title": "通知",
+      "enabled": "接收通知",
+      "enabledDesc": "关闭后将不再接收任何通知。",
+      "notice": "公告通知",
+      "event": "活动·优惠通知"
+    },
+    "appInfo": {
+      "title": "应用信息",
+      "name": "应用名称",
+      "version": "版本"
+    }
+  },
+  "profile": {
+    "title": "修改信息",
+    "field": {
+      "name": "姓名",
+      "phoneNumber": "手机号码",
+      "city": "市/道",
+      "district": "区/郡"
+    },
+    "hint": "留空的项目不会被修改。地址请同时填写市/道和区/郡。",
+    "saved": "信息已修改。"
   }
 }
