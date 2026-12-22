@@ -27,7 +27,10 @@ export const routes: RouteObject[] = [
       // 로그인해야 볼 수 있는 화면
       {
         element: <RequireAuth />,
-        children: [{ index: true, lazy: () => import('@/pages/HomePage').then(toRoute) }],
+        children: [
+          { index: true, lazy: () => import('@/pages/HomePage').then(toRoute) },
+          { path: '/me', lazy: () => import('@/pages/MyPage').then(toRoute) },
+        ],
       },
 
       { path: '*', lazy: () => import('@/pages/NotFoundPage').then(toRoute) },

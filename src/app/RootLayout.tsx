@@ -3,7 +3,7 @@
  *
  * - 앱 시작 시 로그인 상태 복원 (`useAuthBootstrap`)
  * - 전역 이벤트 처리: 세션 만료 → 로그인 화면, PAGE 오류 → 오류 화면
- * - 상단 바(앱 이름·언어 선택·로그인/로그아웃)
+ * - 상단 바(앱 이름·언어 선택·내 정보 링크·로그인/로그아웃)
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ export function RootLayout() {
   const navigate = useNavigate();
   const status = useAuthBootstrap();
   const logout = useLogout();
+  const user = useAuthStore((s) => s.user);
 
   useEffect(() => {
     const offExpired = eventBus.on('auth:sessionExpired', () => {
@@ -43,16 +44,24 @@ export function RootLayout() {
           <div className="flex items-center gap-2">
             <LanguageSelect />
             {status === 'authenticated' ? (
-              <Button
-                size="sm"
-                variant="outline"
-                loading={logout.isPending}
-                onClick={() =>
-                  logout.mutate(undefined, { onSettled: () => void navigate('/login') })
-                }
-              >
-                {t('nav.logout')}
-              </Button>
+              <>
+                <Link
+                  to="/me"
+                  className="max-w-24 truncate text-sm font-medium text-gray-700 hover:text-primary"
+                >
+                  {user?.name ?? t('nav.me')}
+                </Link>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  loading={logout.isPending}
+                  onClick={() =>
+                    logout.mutate(undefined, { onSettled: () => void navigate('/login') })
+                  }
+                >
+                  {t('nav.logout')}
+                </Button>
+              </>
             ) : (
               status === 'unauthenticated' && (
                 <Button size="sm" onClick={() => void navigate('/login')}>

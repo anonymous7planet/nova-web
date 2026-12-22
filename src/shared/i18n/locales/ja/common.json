@@ -7,7 +7,8 @@
     "home": "ホーム",
     "login": "ログイン",
     "logout": "ログアウト",
-    "signup": "会員登録"
+    "signup": "会員登録",
+    "me": "マイページ"
   },
   "button": {
     "confirm": "確認",
@@ -124,9 +125,26 @@
   },
   "home": {
     "welcome": "{{name}}さん、ようこそ",
-    "guest": "ログインが必要です。"
+    "guest": "ログインが必要です。",
+    "subtitle": "今日も良い一日を。",
+    "today": "今日",
+    "shortcut": "ショートカット",
+    "meDesc": "アカウント情報とログインを管理します。"
   },
   "select": {
     "placeholder": "選択してください"
+  },
+  "me": {
+    "title": "マイページ",
+    "profile": "基本情報",
+    "email": "メールアドレス",
+    "name": "氏名",
+    "gender": "性別",
+    "security": "ログイン管理",
+    "logoutDesc": "この端末だけからログアウトします。",
+    "logoutAll": "すべての端末からログアウト",
+    "logoutAllDesc": "他のスマートフォン・PCのログインもすべて解除します。",
+    "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
+    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。"
   }
 }

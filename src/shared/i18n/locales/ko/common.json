@@ -7,7 +7,8 @@
     "home": "홈",
     "login": "로그인",
     "logout": "로그아웃",
-    "signup": "회원가입"
+    "signup": "회원가입",
+    "me": "내 정보"
   },
   "button": {
     "confirm": "확인",
@@ -124,9 +125,26 @@
   },
   "home": {
     "welcome": "{{name}}님, 환영합니다",
-    "guest": "로그인이 필요합니다."
+    "guest": "로그인이 필요합니다.",
+    "subtitle": "오늘도 좋은 하루 보내세요.",
+    "today": "오늘",
+    "shortcut": "바로가기",
+    "meDesc": "계정 정보와 로그인을 관리합니다."
   },
   "select": {
     "placeholder": "선택하세요"
+  },
+  "me": {
+    "title": "내 정보",
+    "profile": "기본 정보",
+    "email": "이메일",
+    "name": "이름",
+    "gender": "성별",
+    "security": "로그인 관리",
+    "logoutDesc": "이 기기에서만 로그아웃합니다.",
+    "logoutAll": "모든 기기에서 로그아웃",
+    "logoutAllDesc": "다른 휴대폰·PC에 로그인된 것까지 모두 로그아웃합니다.",
+    "logoutAllConfirmTitle": "모든 기기에서 로그아웃할까요?",
+    "logoutAllConfirmMessage": "이 기기를 포함해 로그인된 모든 기기에서 로그아웃됩니다."
   }
 }

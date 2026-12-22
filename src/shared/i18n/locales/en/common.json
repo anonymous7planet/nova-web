@@ -7,7 +7,8 @@
     "home": "Home",
     "login": "Log in",
     "logout": "Log out",
-    "signup": "Sign up"
+    "signup": "Sign up",
+    "me": "My page"
   },
   "button": {
     "confirm": "OK",
@@ -124,9 +125,26 @@
   },
   "home": {
     "welcome": "Welcome, {{name}}",
-    "guest": "Please log in."
+    "guest": "Please log in.",
+    "subtitle": "Have a great day.",
+    "today": "Today",
+    "shortcut": "Shortcuts",
+    "meDesc": "Manage your account and sign-ins."
   },
   "select": {
     "placeholder": "Select"
+  },
+  "me": {
+    "title": "My page",
+    "profile": "Profile",
+    "email": "Email",
+    "name": "Name",
+    "gender": "Gender",
+    "security": "Sign-in",
+    "logoutDesc": "Log out of this device only.",
+    "logoutAll": "Log out of all devices",
+    "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
+    "logoutAllConfirmTitle": "Log out of all devices?",
+    "logoutAllConfirmMessage": "You will be logged out on every device, including this one."
   }
 }

@@ -7,7 +7,8 @@
     "home": "首页",
     "login": "登录",
     "logout": "退出登录",
-    "signup": "注册"
+    "signup": "注册",
+    "me": "我的信息"
   },
   "button": {
     "confirm": "确定",
@@ -124,9 +125,26 @@
   },
   "home": {
     "welcome": "{{name}}，欢迎您",
-    "guest": "请先登录。"
+    "guest": "请先登录。",
+    "subtitle": "祝您今天愉快。",
+    "today": "今天",
+    "shortcut": "快捷方式",
+    "meDesc": "管理账号信息和登录状态。"
   },
   "select": {
     "placeholder": "请选择"
+  },
+  "me": {
+    "title": "我的信息",
+    "profile": "基本信息",
+    "email": "邮箱",
+    "name": "姓名",
+    "gender": "性别",
+    "security": "登录管理",
+    "logoutDesc": "仅从此设备退出登录。",
+    "logoutAll": "从所有设备退出登录",
+    "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
+    "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
+    "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。"
   }
 }
