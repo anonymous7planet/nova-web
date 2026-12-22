@@ -1,9 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
-import { http as mock, HttpResponse } from 'msw';
-import { API } from '@/test/msw/handlers';
-import { ok } from '@/test/msw/fixtures';
-import { server } from '@/test/msw/server';
 import { renderWithProviders } from '@/test/render';
+import { profileImageApi } from './api/profileImageApi';
 import { ProfileImageUploader } from './components/ProfileImageUploader';
 import { moveToFront, PROFILE_IMAGE_RULE, validateProfileImages } from './model/profileImage';
 
@@ -61,13 +58,8 @@ describe('ProfileImageUploader', () => {
   });
 
   it('"대표로" 를 누른 사진이 첫 장으로 올라가고, 그 순서대로 보낸다', async () => {
-    let names: string[] = [];
-    server.use(
-      mock.put(API('/api/auth/v1/members/me/profile-images'), async ({ request }) => {
-        names = (await request.formData()).getAll('files').map((file) => (file as File).name);
-        return HttpResponse.json(ok(null));
-      }),
-    );
+    // 보낸 파일 순서를 API 함수에서 확인한다 (multipart 전송 자체는 http.test.ts 에서 검사)
+    const replace = vi.spyOn(profileImageApi, 'replace').mockResolvedValue([]);
     const onUploaded = vi.fn();
     const { user } = renderWithProviders(<ProfileImageUploader onUploaded={onUploaded} />);
 
@@ -77,7 +69,12 @@ describe('ProfileImageUploader', () => {
     await user.click(screen.getByRole('button', { name: '사진 3장 올리기' }));
 
     await waitFor(() => expect(onUploaded).toHaveBeenCalled());
-    expect(names).toEqual(['c.jpg', 'a.jpg', 'b.jpg']);
+    expect(replace.mock.calls[0]?.[0].map((file) => file.name)).toEqual([
+      'c.jpg',
+      'a.jpg',
+      'b.jpg',
+    ]);
+    replace.mockRestore();
   });
 
   it('5장을 고르면 추가 버튼이 사라지고, 삭제하면 다시 보인다', async () => {
