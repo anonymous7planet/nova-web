@@ -13,17 +13,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { authApi } from '../api/authApi';
 import { useAuthStore } from '../model/authStore';
+import { signInWithResponse } from '../model/signInWithResponse';
 import type { LoginRequest } from '../model/types';
 
 export function useLogin() {
-  const signIn = useAuthStore((s) => s.signIn);
-
   return useMutation({
     mutationFn: (request: LoginRequest) => authApi.login(request),
-    onSuccess: ({ tokenInfo, ...user }) => {
-      tokenStore.setTokens(tokenInfo);
-      signIn(user);
-    },
+    onSuccess: signInWithResponse,
     // 입력 오류(violations)는 화면에서 입력칸에 연결하므로 공통 처리기를 건너뛴다
     meta: { skipGlobalErrorHandler: true },
   });

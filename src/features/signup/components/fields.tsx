@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { FormField } from '@/shared/ui/FormField';
 import { Input } from '@/shared/ui/Input';
 import { RadioGroup } from '@/shared/ui/RadioGroup';
+import { useEnumCodes } from '@/shared/hooks/useEnumCodes';
 import { Select, type SelectOption } from '@/shared/ui/Select';
 import type { SignupField, SignupFormValues } from '../model/schema';
 
@@ -116,4 +117,19 @@ export function RadioField<N extends SignupField>({
       />
     </FormField>
   );
+}
+
+/**
+ * 서버 코드 목록(GET /api/system/v1/codes/enums/{이름})으로 채우는 선택 칸.
+ * 목록을 받는 동안에는 선택할 수 없다.
+ *
+ * @example
+ * <ServerCodeSelectField name="bodyType" enumName="bodyType" required />
+ */
+export function ServerCodeSelectField<N extends SignupField>({
+  enumName,
+  ...props
+}: BaseFieldProps<N> & { enumName: string }) {
+  const { options } = useEnumCodes(enumName);
+  return <SelectField {...props} options={options} />;
 }

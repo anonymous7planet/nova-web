@@ -15,6 +15,12 @@ export const ErrorCode = {
   GATEWAY_USER_SUSPENDED: 'GATEWAY-403-04',
   /** 이용 정지 회원 (auth) → 안내 후 로그아웃 */
   AUTH_USER_SUSPENDED: 'AUTH-403-04',
+  /** 로그인 실패 (이메일 또는 비밀번호가 틀림). 가입 여부는 알려 주지 않는다 */
+  LOGIN_FAILED: 'AUTH-400-03',
+  /** 탈퇴한 회원 (비밀번호가 맞을 때만 알려 준다) */
+  USER_WITHDRAWN: 'AUTH-410-01',
+  /** 로그인 시도 횟수 초과로 계정 잠김 → 비밀번호 재설정 안내 */
+  ACCOUNT_LOCKED: 'AUTH-423-01',
   /** X-Nova-Secret 헤더가 없거나 다름 */
   MISSING_APP_SECRET: 'COMMON-403-00',
   /** 요청이 너무 많음 → Retry-After 초만큼 기다린 뒤 재시도 */

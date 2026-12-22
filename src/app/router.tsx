@@ -45,7 +45,13 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: () => import('@/pages/HomePage').then(toRoute) },
           { path: '/me', lazy: () => import('@/pages/MyPage').then(toRoute) },
+          { path: '/me/photos', lazy: () => import('@/pages/ProfilePhotoPage').then(toRoute) },
           { path: '/me/edit', lazy: () => import('@/pages/ProfileEditPage').then(toRoute) },
+          {
+            path: '/me/password',
+            lazy: () => import('@/pages/PasswordChangePage').then(toRoute),
+          },
+          { path: '/me/withdraw', lazy: () => import('@/pages/WithdrawPage').then(toRoute) },
         ],
       },
 

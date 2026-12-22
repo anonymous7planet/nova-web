@@ -36,6 +36,15 @@ export const VALID_VALUES: SignupFormValues = {
   isDrinker: 'Y',
   drinkingAmount: '1.5',
   drinkingType: '맥주',
+  nickname: '길동이',
+  bodyType: 'NORMAL',
+  incomeRange: 'PRIVATE',
+  maritalStatus: 'SINGLE',
+  hasChildren: 'N',
+  marriagePlan: 'WITHIN_1Y',
+  siblingOrder: 'FIRST',
+  hobbies: ['TRAVEL', 'MOVIE'],
+  introductions: [{ title: ' 안녕하세요 ', content: '반갑습니다.' }],
   isTermsAgreed: true,
   isPrivacyAgreed: true,
   isLocationAgreed: true,
@@ -111,23 +120,79 @@ describe('signupSchema', () => {
     expect(issuesOf({ smokingAmount: '10', drinkingAmount: '0.5' })).toEqual({});
   });
 
-  it('필수 약관을 체크하지 않으면 오류, 마케팅은 선택', () => {
-    expect(issuesOf({ isPrivacyAgreed: false, isMarketingAgreed: false })).toEqual({
+  it('필수 약관을 체크하지 않으면 오류, 위치기반·마케팅은 선택', () => {
+    expect(
+      issuesOf({ isPrivacyAgreed: false, isLocationAgreed: false, isMarketingAgreed: false }),
+    ).toEqual({
       isPrivacyAgreed: 'auth:signup.validation.agreement',
     });
+  });
+
+  it('학교 칸은 비워도 된다 (서버에서 선택)', () => {
+    expect(issuesOf({ elementarySchool: '', middleSchool: '', highSchool: '' })).toEqual({});
+  });
+
+  it.each([
+    ['가', 'auth:signup.validation.nickname'],
+    ['열한글자닉네임입니다요', 'auth:signup.validation.nickname'],
+    ['nick name', 'auth:signup.validation.nickname'],
+  ])('닉네임 %j 는 오류', (nickname, message) => {
+    expect(issuesOf({ nickname })).toEqual({ nickname: message });
+  });
+
+  it('닉네임은 2~10자 한글·영문·숫자면 통과', () => {
+    expect(issuesOf({ nickname: 'Nova2' })).toEqual({});
+  });
+
+  it('서버 코드 칸을 고르지 않으면 선택 오류', () => {
+    expect(issuesOf({ bodyType: '', siblingOrder: '' })).toEqual({
+      bodyType: 'validation.select',
+      siblingOrder: 'validation.select',
+    });
+  });
+
+  it('관심사는 1~5개', () => {
+    expect(issuesOf({ hobbies: [] })).toEqual({ hobbies: 'auth:signup.validation.hobbies' });
+    expect(issuesOf({ hobbies: ['A', 'B', 'C', 'D', 'E', 'F'] })).toEqual({
+      hobbies: 'auth:signup.validation.hobbies',
+    });
+    expect(issuesOf({ hobbies: ['A', 'B', 'C', 'D', 'E'] })).toEqual({});
+  });
+
+  it('자기소개는 제목·내용이 필요하고 글자 수를 넘으면 오류', () => {
+    const result = signupSchema.safeParse({
+      ...VALID_VALUES,
+      introductions: [{ title: '', content: 'a'.repeat(1001) }],
+    });
+    expect(result.success).toBe(false);
+    const messages = result.success
+      ? []
+      : result.error.issues.map((issue) => [issue.path.join('.'), issue.message]);
+    expect(messages).toEqual([
+      ['introductions.0.title', 'validation.required'],
+      ['introductions.0.content', 'validation.tooLong'],
+    ]);
   });
 });
 
 describe('SIGNUP_STEPS', () => {
-  it('세 단계의 칸을 합치면 폼의 모든 칸과 같다 (빠뜨린 칸이 없다)', () => {
+  it('여섯 단계의 칸을 합치면 폼의 모든 칸과 같다 (빠뜨린 칸이 없다)', () => {
+    expect(SIGNUP_STEPS).toHaveLength(6);
     const stepFields = SIGNUP_STEPS.flatMap((step) => step.fields).toSorted();
     expect(stepFields).toEqual(Object.keys(SIGNUP_DEFAULT_VALUES).toSorted());
   });
 
   it.each([
     ['email', 0],
+    ['nickname', 1],
     ['mbti', 1],
-    ['isTermsAgreed', 2],
+    ['incomeRange', 2],
+    ['religion', 3],
+    ['maritalStatus', 3],
+    ['hobbies', 4],
+    ['introductions.0.title', 4],
+    ['introductions[1].content', 4],
+    ['isTermsAgreed', 5],
     ['unknown', -1],
   ])('findStepIndex(%s) → %i', (field, expected) => {
     expect(findStepIndex(field)).toBe(expected);
@@ -136,6 +201,10 @@ describe('SIGNUP_STEPS', () => {
   it('서버의 passwordMatch 오류는 비밀번호 확인 칸으로 바꾼다', () => {
     expect(toSignupField('passwordMatch')).toBe('passwordConfirm');
     expect(toSignupField('email')).toBe('email');
+  });
+
+  it('서버의 목록 항목 경로(introductions[0].title)는 폼 경로로 바꾼다', () => {
+    expect(toSignupField('introductions[0].title')).toBe('introductions.0.title');
   });
 });
 
@@ -170,6 +239,15 @@ describe('toSignupRequest', () => {
       isDrinker: 'Y',
       drinkingAmount: 1.5,
       drinkingType: '맥주',
+      nickname: '길동이',
+      bodyType: 'NORMAL',
+      incomeRange: 'PRIVATE',
+      maritalStatus: 'SINGLE',
+      hasChildren: 'N',
+      marriagePlan: 'WITHIN_1Y',
+      siblingOrder: 'FIRST',
+      hobbies: ['TRAVEL', 'MOVIE'],
+      introductions: [{ title: '안녕하세요', content: '반갑습니다.' }],
       isTermsAgreed: 'Y',
       isPrivacyAgreed: 'Y',
       isLocationAgreed: 'Y',
@@ -185,6 +263,15 @@ describe('toSignupRequest', () => {
       drinkingType: '소주',
     });
     expect(request).toMatchObject({ drinkingAmount: null, drinkingType: null });
+  });
+
+  it('비운 학교 칸은 null, 같은 관심사는 한 번만 보낸다', () => {
+    const request = toSignupRequest({
+      ...VALID_VALUES,
+      highSchool: '',
+      hobbies: ['TRAVEL', 'TRAVEL', 'MOVIE'],
+    });
+    expect(request).toMatchObject({ highSchool: null, hobbies: ['TRAVEL', 'MOVIE'] });
   });
 
   it('흡연을 "예" 로 고르고 양을 비우면 null 로 보낸다', () => {

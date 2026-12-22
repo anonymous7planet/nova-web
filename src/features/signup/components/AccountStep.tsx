@@ -8,14 +8,12 @@ import { env } from '@/shared/config/env';
 import { Button } from '@/shared/ui/Button';
 import { FormField } from '@/shared/ui/FormField';
 import { verifyIdentity } from '../api/identityVerification';
-import { KoreaCityCode } from '../model/codes';
 import type { SignupFormValues } from '../model/schema';
-import { SelectField, TextField } from './fields';
+import { AddressFields } from './AddressFields';
+import { TextField } from './fields';
 
 export function AccountStep() {
   const { t } = useTranslation('auth');
-  // 코드 이름(code.*)은 common 네임스페이스에 있다
-  const { t: tCommon } = useTranslation();
 
   return (
     <div className="flex flex-col gap-4">
@@ -38,13 +36,7 @@ export function AccountStep() {
         required
       />
       <IdentityField />
-      <SelectField name="city" options={KoreaCityCode.options(tCommon)} required />
-      <TextField
-        name="district"
-        autoComplete="address-level2"
-        placeholder={t('signup.placeholder.district')}
-        required
-      />
+      <AddressFields />
     </div>
   );
 }

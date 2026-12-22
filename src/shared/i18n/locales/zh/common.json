@@ -37,7 +37,8 @@
     "email": "邮箱格式不正确。",
     "password": "密码须为8~25位，并同时包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)。",
     "mobilePhone": "手机号码格式不正确。",
-    "select": "请选择。"
+    "select": "请选择。",
+    "tooLong": "已超过可输入的字数。"
   },
   "code": {
     "gender": {
@@ -138,7 +139,6 @@
   "me": {
     "title": "我的信息",
     "profile": "基本信息",
-    "email": "邮箱",
     "name": "姓名",
     "gender": "性别",
     "security": "登录管理",
@@ -146,7 +146,12 @@
     "logoutAll": "从所有设备退出登录",
     "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
     "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
-    "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。"
+    "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。",
+    "photos": "我的照片",
+    "managePhotos": "管理照片",
+    "phoneNumber": "手机",
+    "birthDate": "出生日期",
+    "address": "居住地"
   },
   "settings": {
     "title": "设置",
@@ -162,20 +167,50 @@
       "title": "应用信息",
       "name": "应用名称",
       "version": "版本"
+    },
+    "agreements": {
+      "title": "可选同意",
+      "location": "位置服务",
+      "locationDesc": "用于推荐附近的会员等。",
+      "marketing": "接收营销信息",
+      "marketingDesc": "接收活动和优惠消息。"
     }
   },
   "profile": {
-    "title": "修改信息",
-    "field": {
-      "name": "姓名",
-      "phoneNumber": "手机号码",
-      "city": "市/道",
-      "district": "区/郡"
-    },
-    "hint": "留空的项目不会被修改。地址请同时填写市/道和区/郡。",
-    "saved": "信息已修改。"
+    "title": "编辑资料",
+    "hint": "邮箱、姓名、手机、出生日期和性别不可修改。",
+    "saved": "资料已保存。"
   },
   "password": {
     "show": "显示密码"
+  },
+  "state": {
+    "loadFailed": "无法加载信息。"
+  },
+  "account": {
+    "password": {
+      "title": "修改密码",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "newPasswordConfirm": "确认新密码",
+      "hint": "8~25位，包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)",
+      "notice": "修改后其他设备将退出登录。",
+      "submit": "修改",
+      "done": "密码已修改。其他设备需要重新登录。",
+      "mismatch": "两次输入的新密码不一致。",
+      "sameAsCurrent": "请输入与当前不同的密码。"
+    },
+    "withdraw": {
+      "title": "注销账号",
+      "notice1": "注销后所有设备将退出登录，资料将不再显示。",
+      "notice2": "在规定期间内无法使用相同信息重新注册。",
+      "password": "确认密码",
+      "reason": "注销原因（选填）",
+      "reasonPlaceholder": "请告诉我们如何改进。",
+      "submit": "注销",
+      "confirmTitle": "确定要注销吗？",
+      "confirmMessage": "注销后无法恢复。",
+      "done": "账号已注销。感谢您的使用。"
+    }
   }
 }

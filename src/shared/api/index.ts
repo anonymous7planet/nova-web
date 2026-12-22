@@ -4,6 +4,7 @@
  * @example import { http, isNovaApiError, ErrorCode } from '@/shared/api';
  */
 export * from './codes';
+export * from './enumCodes';
 export * from './errorCodes';
 export * from './errorHandler';
 export * from './formErrors';

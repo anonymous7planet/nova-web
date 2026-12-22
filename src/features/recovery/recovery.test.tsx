@@ -28,7 +28,7 @@ describe('이메일 찾기 화면', () => {
   it('찾으면 가려진 이메일과 로그인·비밀번호 찾기 버튼을 보여 준다', async () => {
     let sent: unknown;
     server.use(
-      http.post(API('/api/auth/v1/member/public/find-email'), async ({ request }) => {
+      http.post(API('/api/auth/v1/members/find-email'), async ({ request }) => {
         sent = await request.json();
         return HttpResponse.json(ok({ maskedEmail: 'ho*****@nova.com' }));
       }),
@@ -49,7 +49,7 @@ describe('이메일 찾기 화면', () => {
 
   it('일치하는 회원이 없으면(서버 오류) 결과를 보여 주지 않는다', async () => {
     server.use(
-      http.post(API('/api/auth/v1/member/public/find-email'), () =>
+      http.post(API('/api/auth/v1/members/find-email'), () =>
         HttpResponse.json(fail({ code: 'AUTH-404-01', message: '회원 정보가 없습니다.' }), {
           status: 404,
         }),
@@ -78,7 +78,7 @@ describe('비밀번호 찾기 화면', () => {
   it('요청하면 가입 여부와 상관없는 같은 안내를 보여 준다', async () => {
     let sent: unknown;
     server.use(
-      http.post(API('/api/auth/v1/member/public/password-reset'), async ({ request }) => {
+      http.post(API('/api/auth/v1/members/password-reset'), async ({ request }) => {
         sent = await request.json();
         return HttpResponse.json(ok(null));
       }),

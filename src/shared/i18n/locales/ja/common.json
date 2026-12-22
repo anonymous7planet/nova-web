@@ -37,7 +37,8 @@
     "email": "メールアドレスの形式が正しくありません。",
     "password": "パスワードは8〜25文字で、英大文字・英小文字・数字・記号(!@#$%^&*)をすべて含めてください。",
     "mobilePhone": "携帯電話番号の形式が正しくありません。",
-    "select": "選択してください。"
+    "select": "選択してください。",
+    "tooLong": "入力できる文字数を超えています。"
   },
   "code": {
     "gender": {
@@ -138,7 +139,6 @@
   "me": {
     "title": "マイページ",
     "profile": "基本情報",
-    "email": "メールアドレス",
     "name": "氏名",
     "gender": "性別",
     "security": "ログイン管理",
@@ -146,7 +146,12 @@
     "logoutAll": "すべての端末からログアウト",
     "logoutAllDesc": "他のスマートフォン・PCのログインもすべて解除します。",
     "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
-    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。"
+    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。",
+    "photos": "マイ写真",
+    "managePhotos": "写真の管理",
+    "phoneNumber": "携帯電話",
+    "birthDate": "生年月日",
+    "address": "居住地"
   },
   "settings": {
     "title": "設定",
@@ -162,20 +167,50 @@
       "title": "アプリ情報",
       "name": "アプリ名",
       "version": "バージョン"
+    },
+    "agreements": {
+      "title": "任意の同意",
+      "location": "位置情報サービス",
+      "locationDesc": "近くの会員のおすすめなどに位置情報を使います。",
+      "marketing": "マーケティング情報の受信",
+      "marketingDesc": "イベント・特典のお知らせを受け取ります。"
     }
   },
   "profile": {
-    "title": "情報変更",
-    "field": {
-      "name": "氏名",
-      "phoneNumber": "携帯電話番号",
-      "city": "市・道",
-      "district": "区・郡"
-    },
-    "hint": "空欄の項目は変更されません。住所は市・道と区・郡を一緒に入力してください。",
-    "saved": "情報を変更しました。"
+    "title": "プロフィール編集",
+    "hint": "メールアドレス・氏名・携帯電話・生年月日・性別は変更できません。",
+    "saved": "プロフィールを保存しました。"
   },
   "password": {
     "show": "パスワードを表示"
+  },
+  "state": {
+    "loadFailed": "情報を読み込めませんでした。"
+  },
+  "account": {
+    "password": {
+      "title": "パスワード変更",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "newPasswordConfirm": "新しいパスワード（確認）",
+      "hint": "8〜25文字、英大文字・英小文字・数字・記号(!@#$%^&*)を含む",
+      "notice": "変更すると他の端末ではログアウトされます。",
+      "submit": "変更する",
+      "done": "パスワードを変更しました。他の端末では再ログインが必要です。",
+      "mismatch": "新しいパスワードが一致しません。",
+      "sameAsCurrent": "現在と異なるパスワードを入力してください。"
+    },
+    "withdraw": {
+      "title": "退会",
+      "notice1": "退会するとすべての端末でログアウトされ、プロフィールは表示されなくなります。",
+      "notice2": "一定期間、同じ情報で再登録できません。",
+      "password": "パスワード確認",
+      "reason": "退会理由（任意）",
+      "reasonPlaceholder": "サービス改善のためにお聞かせください。",
+      "submit": "退会する",
+      "confirmTitle": "本当に退会しますか？",
+      "confirmMessage": "退会すると元に戻せません。",
+      "done": "退会が完了しました。ご利用ありがとうございました。"
+    }
   }
 }

@@ -10,6 +10,7 @@ export { useLogin, useLogout, useLogoutAll } from './hooks/useAuth';
 export { useAuthBootstrap } from './hooks/useAuthBootstrap';
 export { useAuthStore, type AuthStatus } from './model/authStore';
 export { savedEmail } from './model/savedEmail';
+export { signInWithResponse } from './model/signInWithResponse';
 export {
   GenderCode,
   type AuthUser,
