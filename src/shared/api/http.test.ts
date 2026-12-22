@@ -199,3 +199,25 @@ describe('http', () => {
     expect(count).toBe(1);
   });
 });
+
+describe('http 파일 업로드 (FormData)', () => {
+  it('FormData 는 { body } 로 감싸지 않고 multipart 로 보낸다', async () => {
+    let contentType: string | null = null;
+    let fileCount = 0;
+    server.use(
+      mock.put(API('/api/test/upload'), async ({ request }) => {
+        contentType = request.headers.get('content-type');
+        fileCount = (await request.formData()).getAll('files').length;
+        return HttpResponse.json(ok(null));
+      }),
+    );
+    const form = new FormData();
+    form.append('files', new File(['a'], 'a.jpg', { type: 'image/jpeg' }));
+    form.append('files', new File(['b'], 'b.jpg', { type: 'image/jpeg' }));
+
+    await http.put('/api/test/upload', form);
+
+    expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
+    expect(fileCount).toBe(2);
+  });
+});
