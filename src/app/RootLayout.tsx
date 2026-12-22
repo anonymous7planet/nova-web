@@ -5,19 +5,24 @@
  * - 전역 이벤트 처리: 세션 만료 → 로그인 화면, PAGE 오류 → 오류 화면
  * - 상단 바: 앱 이름 · 내 정보(이름) 또는 로그인 버튼 · 설정(⚙)
  *   언어 변경은 설정 화면, 로그아웃은 내 정보 화면에서 한다
+ *   로그인·회원가입 화면에서는 오른쪽 버튼을 숨긴다 (router.tsx 의 handle.hideHeaderActions)
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Outlet, useNavigate } from 'react-router';
+import { Link, Outlet, useMatches, useNavigate } from 'react-router';
 import { useAuthBootstrap, useAuthStore } from '@/features/auth';
 import { eventBus } from '@/shared/lib/eventBus';
 import { Button } from '@/shared/ui/Button';
+import { isRouteHandle } from './routeHandle';
 
 export function RootLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const status = useAuthBootstrap();
   const user = useAuthStore((s) => s.user);
+  const hideHeaderActions = useMatches().some(
+    (match) => isRouteHandle(match.handle) && match.handle.hideHeaderActions,
+  );
 
   useEffect(() => {
     const offExpired = eventBus.on('auth:sessionExpired', () => {
@@ -40,29 +45,31 @@ export function RootLayout() {
           <Link to="/" className="text-lg font-bold text-primary">
             {t('app.name')}
           </Link>
-          <div className="flex items-center gap-1">
-            {status === 'authenticated' && (
+          {!hideHeaderActions && (
+            <div className="flex items-center gap-1">
+              {status === 'authenticated' && (
+                <Link
+                  to="/me"
+                  className="max-w-32 truncate rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:text-primary"
+                >
+                  {user?.name ?? t('nav.me')}
+                </Link>
+              )}
+              {status === 'unauthenticated' && (
+                <Button size="sm" onClick={() => void navigate('/login')}>
+                  {t('nav.login')}
+                </Button>
+              )}
               <Link
-                to="/me"
-                className="max-w-32 truncate rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:text-primary"
+                to="/settings"
+                aria-label={t('nav.settings')}
+                title={t('nav.settings')}
+                className="grid size-10 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
               >
-                {user?.name ?? t('nav.me')}
+                <GearIcon />
               </Link>
-            )}
-            {status === 'unauthenticated' && (
-              <Button size="sm" onClick={() => void navigate('/login')}>
-                {t('nav.login')}
-              </Button>
-            )}
-            <Link
-              to="/settings"
-              aria-label={t('nav.settings')}
-              title={t('nav.settings')}
-              className="grid size-10 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-            >
-              <GearIcon />
-            </Link>
-          </div>
+            </div>
+          )}
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">

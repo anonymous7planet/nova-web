@@ -25,6 +25,20 @@ export default function LoginPage() {
     <section className="mx-auto mt-8 w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
       <h1 className="mb-6 text-2xl font-bold">{t('login.title')}</h1>
       <LoginForm onSuccess={() => void navigate(redirect, { replace: true })} />
+      <nav
+        aria-label={t('recovery.title')}
+        className="mt-4 flex justify-center gap-3 text-sm text-gray-600"
+      >
+        <Link to="/find-email" className="hover:text-primary">
+          {t('findEmail.title')}
+        </Link>
+        <span aria-hidden="true" className="text-gray-300">
+          |
+        </span>
+        <Link to="/reset-password" className="hover:text-primary">
+          {t('resetPassword.title')}
+        </Link>
+      </nav>
       <p className="mt-6 text-center text-sm text-gray-600">
         {t('signup.link.noAccount')}{' '}
         <Link to="/signup" className="font-medium text-primary underline">

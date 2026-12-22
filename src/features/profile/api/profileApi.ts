@@ -6,7 +6,7 @@
  *
  * | 이름 | 메서드·주소 | 인증 |
  * |---|---|---|
- * | updateMe | PUT /api/auth/v1/members/me | 필요 |
+ * | updateMe | PUT /api/auth/v1/member/me | 필요 |
  *
  * PATCH 가 아니라 PUT 을 쓰는 이유: 게이트웨이 CORS 가 PATCH 를 허용하지 않는다.
  *
@@ -17,7 +17,7 @@ import { http } from '@/shared/api/http';
 import type { UpdateProfileRequest, UpdateProfileResponse } from '../model/types';
 
 export const PROFILE_API = {
-  ME: '/api/auth/v1/members/me',
+  ME: '/api/auth/v1/member/me',
 } as const;
 
 export const profileApi = {
