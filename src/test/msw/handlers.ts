@@ -33,8 +33,14 @@ export const handlers = [
 
   http.post(API('/api/auth/v1/signup'), () => HttpResponse.json(ok(null))),
 
+  // ⚠️ nova-api에 아직 없는 임시 API (features/recovery/api/recoveryApi.ts)
+  http.post(API('/api/auth/v1/member/public/find-email'), () =>
+    HttpResponse.json(ok({ maskedEmail: 'ho*****@nova.com' })),
+  ),
+  http.post(API('/api/auth/v1/member/public/password-reset'), () => HttpResponse.json(ok(null))),
+
   // ⚠️ nova-api에 아직 없는 임시 API (features/profile/api/profileApi.ts)
-  http.put(API('/api/auth/v1/members/me'), async ({ request }) => {
+  http.put(API('/api/auth/v1/member/me'), async ({ request }) => {
     const { body } = (await request.json()) as { body: { name: string } };
     return HttpResponse.json(ok({ name: body.name }));
   }),

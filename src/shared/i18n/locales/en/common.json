@@ -174,5 +174,8 @@
     },
     "hint": "Fields left blank will not change. Enter city and district together.",
     "saved": "Your profile has been updated."
+  },
+  "password": {
+    "show": "Show password"
   }
 }

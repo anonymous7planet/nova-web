@@ -1,7 +1,7 @@
 {
   "name": "nova-web",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React + TypeScript 표준 프로젝트 (nova-api 연동 웹 프론트)",
   "type": "module",
   "engines": {

@@ -11,7 +11,9 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { RequireAuth } from '@/features/auth';
 import { PageLoading } from '@/shared/ui/PageLoading';
+import { AuthLayout } from './AuthLayout';
 import { RootLayout } from './RootLayout';
+import type { RouteHandle } from './routeHandle';
 
 export const routes: RouteObject[] = [
   {
@@ -19,9 +21,21 @@ export const routes: RouteObject[] = [
     // 첫 화면 코드를 받아오는 동안 보여 줄 로딩 표시
     HydrateFallback: PageLoading,
     children: [
+      // 로그인 전 화면: 상단 바 버튼을 숨기고, 아래에 언어 선택을 둔다
+      {
+        element: <AuthLayout />,
+        handle: { hideHeaderActions: true } satisfies RouteHandle,
+        children: [
+          { path: '/login', lazy: () => import('@/pages/LoginPage').then(toRoute) },
+          { path: '/signup', lazy: () => import('@/pages/SignupPage').then(toRoute) },
+          { path: '/find-email', lazy: () => import('@/pages/FindEmailPage').then(toRoute) },
+          {
+            path: '/reset-password',
+            lazy: () => import('@/pages/ResetPasswordPage').then(toRoute),
+          },
+        ],
+      },
       // 누구나 볼 수 있는 화면
-      { path: '/login', lazy: () => import('@/pages/LoginPage').then(toRoute) },
-      { path: '/signup', lazy: () => import('@/pages/SignupPage').then(toRoute) },
       { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
       { path: '/settings', lazy: () => import('@/pages/SettingsPage').then(toRoute) },
 

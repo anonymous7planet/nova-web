@@ -9,6 +9,7 @@ export { RequireAuth } from './components/RequireAuth';
 export { useLogin, useLogout, useLogoutAll } from './hooks/useAuth';
 export { useAuthBootstrap } from './hooks/useAuthBootstrap';
 export { useAuthStore, type AuthStatus } from './model/authStore';
+export { savedEmail } from './model/savedEmail';
 export {
   GenderCode,
   type AuthUser,

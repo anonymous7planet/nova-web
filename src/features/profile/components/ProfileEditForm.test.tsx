@@ -21,7 +21,7 @@ describe('ProfileEditForm', () => {
   it('저장하면 서버에 보내고 로그인 정보의 이름도 바꾼다', async () => {
     let sent: unknown;
     server.use(
-      http.put('*/api/auth/v1/members/me', async ({ request }) => {
+      http.put('*/api/auth/v1/member/me', async ({ request }) => {
         sent = await request.json();
         return HttpResponse.json({ success: true, message: 'ok', data: { name: '김철수' } });
       }),
@@ -55,7 +55,7 @@ describe('ProfileEditForm', () => {
 
   it('서버 입력 오류(violations)를 해당 칸에 표시한다', async () => {
     server.use(
-      http.put('*/api/auth/v1/members/me', () =>
+      http.put('*/api/auth/v1/member/me', () =>
         HttpResponse.json(
           {
             success: false,

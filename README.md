@@ -636,19 +636,20 @@ GenderCode.options(t); // 셀렉트 옵션
 
 ### 🎨 UI `@/shared/ui`
 
-| 컴포넌트            | 용도             |
-| ------------------- | ---------------- |
-| 🔘 `Button`         | 버튼             |
-| ✏️ `Input`          | 입력칸           |
-| 🔽 `Select`         | 선택 상자        |
-| ☑️ `Checkbox`       | 체크박스         |
-| 🔛 `Switch`         | 켜기/끄기 (설정) |
-| 🔘 `RadioGroup`     | 하나 고르기      |
-| 🏷️ `FormField`      | 라벨+입력칸+오류 |
-| 🌀 `Spinner`        | 로딩 표시        |
-| ⏳ `PageLoading`    | 화면 전체 로딩   |
-| 🌐 `LanguageSelect` | 언어 선택        |
-| 💬 `dialog`         | 경고창·확인창    |
+| 컴포넌트            | 용도               |
+| ------------------- | ------------------ |
+| 🔘 `Button`         | 버튼               |
+| ✏️ `Input`          | 입력칸             |
+| 🔑 `PasswordInput`  | 비밀번호+보기 버튼 |
+| 🔽 `Select`         | 선택 상자          |
+| ☑️ `Checkbox`       | 체크박스           |
+| 🔛 `Switch`         | 켜기/끄기 (설정)   |
+| 🔘 `RadioGroup`     | 하나 고르기        |
+| 🏷️ `FormField`      | 라벨+입력칸+오류   |
+| 🌀 `Spinner`        | 로딩 표시          |
+| ⏳ `PageLoading`    | 화면 전체 로딩     |
+| 🌐 `LanguageSelect` | 언어 선택          |
+| 💬 `dialog`         | 경고창·확인창      |
 
 ```ts
 if (await dialog.confirm({ message: '삭제할까요?' })) { ... }
