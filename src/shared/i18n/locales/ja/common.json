@@ -7,7 +7,9 @@
     "home": "ホーム",
     "login": "ログイン",
     "logout": "ログアウト",
-    "signup": "会員登録"
+    "signup": "会員登録",
+    "me": "マイページ",
+    "settings": "設定"
   },
   "button": {
     "confirm": "確認",
@@ -124,9 +126,53 @@
   },
   "home": {
     "welcome": "{{name}}さん、ようこそ",
-    "guest": "ログインが必要です。"
+    "guest": "ログインが必要です。",
+    "subtitle": "今日も良い一日を。",
+    "today": "今日",
+    "shortcut": "ショートカット",
+    "meDesc": "アカウント情報とログインを管理します。"
   },
   "select": {
     "placeholder": "選択してください"
+  },
+  "me": {
+    "title": "マイページ",
+    "profile": "基本情報",
+    "email": "メールアドレス",
+    "name": "氏名",
+    "gender": "性別",
+    "security": "ログイン管理",
+    "logoutDesc": "この端末だけからログアウトします。",
+    "logoutAll": "すべての端末からログアウト",
+    "logoutAllDesc": "他のスマートフォン・PCのログインもすべて解除します。",
+    "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
+    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "notification": {
+      "title": "通知",
+      "enabled": "通知を受け取る",
+      "enabledDesc": "オフにするとすべての通知を受け取りません。",
+      "notice": "お知らせ通知",
+      "event": "イベント・特典通知"
+    },
+    "appInfo": {
+      "title": "アプリ情報",
+      "name": "アプリ名",
+      "version": "バージョン"
+    }
+  },
+  "profile": {
+    "title": "情報変更",
+    "field": {
+      "name": "氏名",
+      "phoneNumber": "携帯電話番号",
+      "city": "市・道",
+      "district": "区・郡"
+    },
+    "hint": "空欄の項目は変更されません。住所は市・道と区・郡を一緒に入力してください。",
+    "saved": "情報を変更しました。"
   }
 }

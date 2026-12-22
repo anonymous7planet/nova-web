@@ -642,6 +642,7 @@ GenderCode.options(t); // 셀렉트 옵션
 | ✏️ `Input`          | 입력칸           |
 | 🔽 `Select`         | 선택 상자        |
 | ☑️ `Checkbox`       | 체크박스         |
+| 🔛 `Switch`         | 켜기/끄기 (설정) |
 | 🔘 `RadioGroup`     | 하나 고르기      |
 | 🏷️ `FormField`      | 라벨+입력칸+오류 |
 | 🌀 `Spinner`        | 로딩 표시        |

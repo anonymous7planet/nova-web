@@ -3,21 +3,21 @@
  *
  * - 앱 시작 시 로그인 상태 복원 (`useAuthBootstrap`)
  * - 전역 이벤트 처리: 세션 만료 → 로그인 화면, PAGE 오류 → 오류 화면
- * - 상단 바(앱 이름·언어 선택·로그인/로그아웃)
+ * - 상단 바: 앱 이름 · 내 정보(이름) 또는 로그인 버튼 · 설정(⚙)
+ *   언어 변경은 설정 화면, 로그아웃은 내 정보 화면에서 한다
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, useNavigate } from 'react-router';
-import { useAuthBootstrap, useAuthStore, useLogout } from '@/features/auth';
+import { useAuthBootstrap, useAuthStore } from '@/features/auth';
 import { eventBus } from '@/shared/lib/eventBus';
 import { Button } from '@/shared/ui/Button';
-import { LanguageSelect } from '@/shared/ui/LanguageSelect';
 
 export function RootLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const status = useAuthBootstrap();
-  const logout = useLogout();
+  const user = useAuthStore((s) => s.user);
 
   useEffect(() => {
     const offExpired = eventBus.on('auth:sessionExpired', () => {
@@ -40,26 +40,28 @@ export function RootLayout() {
           <Link to="/" className="text-lg font-bold text-primary">
             {t('app.name')}
           </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSelect />
-            {status === 'authenticated' ? (
-              <Button
-                size="sm"
-                variant="outline"
-                loading={logout.isPending}
-                onClick={() =>
-                  logout.mutate(undefined, { onSettled: () => void navigate('/login') })
-                }
+          <div className="flex items-center gap-1">
+            {status === 'authenticated' && (
+              <Link
+                to="/me"
+                className="max-w-32 truncate rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:text-primary"
               >
-                {t('nav.logout')}
-              </Button>
-            ) : (
-              status === 'unauthenticated' && (
-                <Button size="sm" onClick={() => void navigate('/login')}>
-                  {t('nav.login')}
-                </Button>
-              )
+                {user?.name ?? t('nav.me')}
+              </Link>
             )}
+            {status === 'unauthenticated' && (
+              <Button size="sm" onClick={() => void navigate('/login')}>
+                {t('nav.login')}
+              </Button>
+            )}
+            <Link
+              to="/settings"
+              aria-label={t('nav.settings')}
+              title={t('nav.settings')}
+              className="grid size-10 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <GearIcon />
+            </Link>
           </div>
         </div>
       </header>
@@ -67,5 +69,24 @@ export function RootLayout() {
         <Outlet />
       </main>
     </div>
+  );
+}
+
+/** 설정 아이콘 (톱니바퀴) */
+function GearIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
   );
 }

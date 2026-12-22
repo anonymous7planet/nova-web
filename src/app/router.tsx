@@ -23,11 +23,16 @@ export const routes: RouteObject[] = [
       { path: '/login', lazy: () => import('@/pages/LoginPage').then(toRoute) },
       { path: '/signup', lazy: () => import('@/pages/SignupPage').then(toRoute) },
       { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
+      { path: '/settings', lazy: () => import('@/pages/SettingsPage').then(toRoute) },
 
       // 로그인해야 볼 수 있는 화면
       {
         element: <RequireAuth />,
-        children: [{ index: true, lazy: () => import('@/pages/HomePage').then(toRoute) }],
+        children: [
+          { index: true, lazy: () => import('@/pages/HomePage').then(toRoute) },
+          { path: '/me', lazy: () => import('@/pages/MyPage').then(toRoute) },
+          { path: '/me/edit', lazy: () => import('@/pages/ProfileEditPage').then(toRoute) },
+        ],
       },
 
       { path: '*', lazy: () => import('@/pages/NotFoundPage').then(toRoute) },
