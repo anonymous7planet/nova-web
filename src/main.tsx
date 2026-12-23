@@ -11,6 +11,7 @@ import '@/shared/i18n';
 import { env } from '@/shared/config/env';
 import { startThemeSync } from '@/shared/theme';
 import { AppProviders } from './app/providers/AppProviders';
+import { PwaUpdatePrompt } from './app/PwaUpdatePrompt';
 import { router } from './app/router';
 
 const root = document.getElementById('root');
@@ -26,6 +27,7 @@ createRoot(root).render(
   <StrictMode>
     <AppProviders>
       <RouterProvider router={router} />
+      <PwaUpdatePrompt />
     </AppProviders>
   </StrictMode>,
 );

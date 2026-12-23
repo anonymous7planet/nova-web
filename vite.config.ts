@@ -4,12 +4,15 @@
  * - `@/` 별칭: `src/` 폴더를 가리킨다. `import { cn } from '@/shared/utils'`
  * - 개발 서버 프록시: 브라우저는 같은 주소(`/api`)로 요청하고, Vite가 게이트웨이(8080)로 넘겨준다.
  *   (Spring의 리버스 프록시처럼 동작해 CORS 문제가 없다)
+ * - PWA(설치형 웹앱): 앱 정보(manifest)와 서비스 워커(오프라인·새 버전 감지)를 빌드할 때 만든다.
+ *   개발 서버(`npm run dev`)에서는 꺼져 있다. 자세한 내용: README "앱으로 설치(PWA)"
  * - `test`: Vitest(JUnit 같은 테스트 도구) 설정
  */
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
 
@@ -18,7 +21,53 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      VitePWA({
+        // 새 버전이 있으면 바로 바꾸지 않고 사용자에게 묻는다 (app/PwaUpdatePrompt.tsx)
+        registerType: 'prompt',
+        injectRegister: false,
+        includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
+        // 홈 화면에 추가했을 때의 앱 정보 (이름·아이콘·색)
+        manifest: {
+          name: env.VITE_APP_NAME || 'Nova Web',
+          short_name: env.VITE_APP_NAME || 'Nova Web',
+          description: env.VITE_APP_NAME || 'Nova Web',
+          lang: env.VITE_DEFAULT_LANGUAGE || 'ko',
+          start_url: '/',
+          scope: '/',
+          display: 'standalone',
+          theme_color: '#6d5bd0', // src/index.css --color-primary 와 맞춘다
+          background_color: '#f9fafb',
+          icons: [
+            { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+            {
+              src: 'maskable-icon-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+          // env.js 는 실행할 때 바뀌는 값이라 미리 저장하지 않는다 (아래 runtimeCaching 으로 네트워크 우선)
+          globIgnores: ['env.js'],
+          // API·헬스 체크는 화면(index.html)으로 바꾸지 않는다
+          navigateFallbackDenylist: [/^\/api\//, /^\/healthz/],
+          runtimeCaching: [
+            {
+              urlPattern: ({ url }) => url.pathname === '/env.js',
+              handler: 'NetworkFirst',
+              options: { cacheName: 'runtime-env' },
+            },
+          ],
+        },
+        devOptions: { enabled: false },
+      }),
+    ],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

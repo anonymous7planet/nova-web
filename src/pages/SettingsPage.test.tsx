@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { useAuthStore } from '@/features/auth';
 import i18n from '@/shared/i18n';
 import { renderWithProviders } from '@/test/render';
@@ -21,6 +21,29 @@ describe('SettingsPage', () => {
     renderWithProviders(<SettingsPage />);
     const appInfo = screen.getByRole('region', { name: '앱 정보' });
     expect(within(appInfo).getByText(/^v\d+\.\d+\.\d+/)).toBeInTheDocument();
+  });
+
+  it('앱 설치: 브라우저가 설치 창을 줄 수 없으면 직접 추가 방법을 안내한다', () => {
+    renderWithProviders(<SettingsPage />);
+    const install = screen.getByRole('region', { name: '앱 설치' });
+    expect(within(install).getByText(/홈 화면에 추가/)).toBeInTheDocument();
+    expect(within(install).queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('앱 설치: 브라우저가 설치 이벤트를 주면 "홈 화면에 추가" 버튼으로 설치 창을 띄운다', async () => {
+    const { user } = renderWithProviders(<SettingsPage />);
+    const prompt = vi.fn(async () => {});
+    const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+      prompt,
+      userChoice: Promise.resolve({ outcome: 'accepted' as const }),
+    });
+    act(() => {
+      window.dispatchEvent(event);
+    });
+
+    const install = screen.getByRole('region', { name: '앱 설치' });
+    await user.click(within(install).getByRole('button', { name: '홈 화면에 추가' }));
+    expect(prompt).toHaveBeenCalledOnce();
   });
 
   it('언어를 바꾸면 화면 글자가 바뀐다', async () => {

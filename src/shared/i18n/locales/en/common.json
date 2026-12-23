@@ -115,6 +115,13 @@
       "notice": "Announcements",
       "event": "Events & offers"
     },
+    "install": {
+      "title": "Install app",
+      "description": "Add it to your home screen to open it like an app.",
+      "button": "Add to home screen",
+      "installed": "Running as an app.",
+      "manual": "Use 'Add to Home screen' in your browser menu to install. (iPhone: Share → Add to Home Screen)"
+    },
     "appInfo": {
       "title": "App info",
       "name": "App name",
@@ -204,5 +211,9 @@
     "noResult": "No posts match your filters.",
     "resetFilters": "Clear filters",
     "homeDesc": "Search, filter, sort and paging example (dev mode)"
+  },
+  "pwa": {
+    "updateReady": "A new version is available.",
+    "reload": "Reload"
   }
 }

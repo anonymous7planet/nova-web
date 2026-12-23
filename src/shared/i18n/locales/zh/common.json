@@ -115,6 +115,13 @@
       "notice": "公告通知",
       "event": "活动·优惠通知"
     },
+    "install": {
+      "title": "安装应用",
+      "description": "添加到主屏幕后，可以像应用一样直接打开。",
+      "button": "添加到主屏幕",
+      "installed": "正在以应用方式运行。",
+      "manual": "可在浏览器菜单中选择“添加到主屏幕”进行安装。(iPhone：分享 → 添加到主屏幕)"
+    },
     "appInfo": {
       "title": "应用信息",
       "name": "应用名称",
@@ -204,5 +211,9 @@
     "noResult": "没有符合条件的帖子。",
     "resetFilters": "重置条件",
     "homeDesc": "搜索、筛选、排序、分页示例（开发模式）"
+  },
+  "pwa": {
+    "updateReady": "有新版本可用。",
+    "reload": "刷新"
   }
 }
