@@ -29,6 +29,7 @@
 - 🐳 [Docker 배포](#-docker-배포) — 이미지·nginx
 - 🔌 [nova-api 연동](#-nova-api-연동) — API 호출·토큰
 - 🌐 [다국어](#-다국어-i18n) — ko·en·ja·zh
+- 🌗 [테마 (다크 모드)](#-테마-다크-모드) — 밝게·어둡게
 - 🧩 [공통 유틸·훅·UI](#-공통-유틸훅ui) — 가져다 쓰는 코드
 - 🧪 [테스트](#-테스트) — Vitest·MSW
 - 📝 [코드 규칙·Git](#-코드-규칙git) — 커밋 형식
@@ -264,7 +265,7 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 | 폴더·파일      | 역할                         |
 | -------------- | ---------------------------- |
 | 🚪 `main.tsx`  | 시작점 (Spring의 main)       |
-| 🎨 `index.css` | 전역 스타일·색상             |
+| 🎨 `index.css` | 전역 스타일·색 토큰(테마)    |
 | 🧩 `app/`      | 앱 조립 (라우터·레이아웃)    |
 | 📄 `pages/`    | 화면 (주소 하나 = 파일 하나) |
 | ⭐ `features/` | 기능 단위 (예: `auth`)       |
@@ -285,6 +286,7 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 | `config/` | 환경 변수        |
 | `hooks/`  | 공통 훅          |
 | `i18n/`   | 다국어           |
+| `theme/`  | 밝게·어둡게 테마 |
 | `lib/`    | 이벤트 버스      |
 | `ui/`     | 공통 UI          |
 | `utils/`  | 공통 유틸        |
@@ -561,6 +563,39 @@ tAuth('login.title'); // 로그인
 
 ---
 
+## 🌗 테마 (다크 모드)
+
+설정 화면에서 **밝게 / 어둡게 / 기기 설정 따르기**(기본) 중에 고릅니다. 고른 값은 이 기기에 저장됩니다.
+
+### 🎨 색은 "토큰" 이름으로 쓰기
+
+토큰: 색에 붙인 **역할 이름**입니다 (☕ 비유: `application.yml`의 프로필별 값). 같은 이름이 테마에 따라 다른 색이 됩니다.
+
+| ❌ 쓰지 않기               | ✅ 이렇게 쓰기                   | 쓰는 곳                           |
+| -------------------------- | -------------------------------- | --------------------------------- |
+| `bg-gray-50`               | `bg-background`                  | 화면 바탕                         |
+| `bg-white`                 | `bg-card`                        | 카드·입력칸·상단 바               |
+| `bg-gray-100`              | `bg-muted`                       | 옅은 바탕·눌림 효과               |
+| `text-gray-900`            | `text-foreground`                | 본문 글자                         |
+| `text-gray-500`            | `text-muted-foreground`          | 보조 글자                         |
+| `border-gray-200` / `-300` | `border-border` / `border-input` | 구분선 / 입력칸                   |
+| `text-red-600`             | `text-danger`                    | 오류 (`success`·`warning`도 있음) |
+
+- 토큰 값은 `src/index.css` 한 곳에 있습니다: 밝은 값은 `@theme`, 어두운 값은 `.dark`.
+- 이름은 shadcn/ui와 같아서, shadcn 컴포넌트를 가져와도 그대로 맞습니다.
+- 한 곳만 다르게 하고 싶으면 `dark:` 접두어를 씁니다: `className="bg-card dark:bg-black"`
+
+### ⚙️ 동작 방식
+
+1. `public/theme-init.js`: 앱보다 먼저 저장 값을 읽어 `<html class="dark">`를 붙입니다 (첫 화면 깜빡임 방지).
+2. `startThemeSync()` (`main.tsx`): 설정 변경과 기기의 밝게/어둡게 변경을 따라갑니다.
+3. 코드에서 쓰기: `useThemeStore((s) => s.mode)`, `useThemeStore.getState().setMode('dark')` (`@/shared/theme`)
+
+> [!TIP]
+> 접근성 E2E(`e2e/a11y.e2e.ts`)가 **밝은·어두운 테마 둘 다** 글자 색 대비를 검사합니다. 토큰 값을 바꾸면 `npm run e2e`로 확인하세요.
+
+---
+
 ## 🧩 공통 유틸·훅·UI
 
 > [!TIP]
@@ -734,12 +769,13 @@ E2E(End-to-End): **실제 브라우저를 자동으로 조작**해 화면 흐름
 2. 실행: `npm run e2e` → 개발 서버(3100 포트)가 자동으로 뜹니다. **nova-api는 실행하지 않아도 됩니다.**
 3. 실패하면: `npx playwright show-report` → 실패 순간의 화면·기록을 볼 수 있습니다.
 
-| 파일                     | 내용                                                         |
-| ------------------------ | ------------------------------------------------------------ |
-| `playwright.config.ts`   | 설정 (휴대폰 화면, 개발 서버 자동 실행)                      |
-| `e2e/auth.e2e.ts`        | 로그인 → 홈 → 내 정보 → 로그아웃, 비밀번호 오류              |
-| `e2e/signup.e2e.ts`      | 회원가입 7단계 → 사진 올리기 → 홈                            |
-| `e2e/support/mockApi.ts` | 가짜 nova-api (`page.route`). 데이터는 `src/test/msw`와 공유 |
+| 파일                     | 내용                                                              |
+| ------------------------ | ----------------------------------------------------------------- |
+| `playwright.config.ts`   | 설정 (휴대폰 화면, 개발 서버 자동 실행)                           |
+| `e2e/auth.e2e.ts`        | 로그인 → 홈 → 내 정보 → 로그아웃, 비밀번호 오류                   |
+| `e2e/signup.e2e.ts`      | 회원가입 7단계 → 사진 올리기 → 홈                                 |
+| `e2e/a11y.e2e.ts`        | 접근성 자동 검사 (axe, WCAG 2.1 AA): 주요 화면 13개 × 밝게·어둡게 |
+| `e2e/support/mockApi.ts` | 가짜 nova-api (`page.route`). 데이터는 `src/test/msw`와 공유      |
 
 - 📍 파일 이름은 `*.e2e.ts` (Vitest의 `*.test.ts`와 섞이지 않게)
 - 🔀 테스트마다 다른 응답: `page.route('**/api/...', (route) => route.fulfill(...))`
@@ -880,7 +916,7 @@ E2E 테스트(`e2e/*.e2e.ts`)도 같은 방법입니다. `test(...)` 왼쪽 ▶ 
 - [ ] 📋 저장소 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)
 - [ ] 🏷️ `package.json`의 `name`, `description` 변경
 - [ ] 🪧 `.env`의 `VITE_APP_NAME` 변경
-- [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로
+- [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로 (어두운 테마용 `.dark`의 값도)
 - [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
 - [ ] 🖼️ `public/favicon.svg` 교체
 - [ ] 🐳 `docker-compose.yml`의 이름·네트워크, `Dockerfile`의 `NOVA_API_UPSTREAM` 확인

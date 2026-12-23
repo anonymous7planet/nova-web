@@ -75,7 +75,7 @@ function IdentityField() {
       {/* 라벨을 버튼이 아닌 묶음(div)에 연결해 버튼 이름이 "본인인증 하기" 로 읽히게 한다 */}
       <div id="identity">
         {verified ? (
-          <p className="flex h-10 items-center font-medium text-green-700">
+          <p className="flex h-10 items-center font-medium text-success">
             ✓ {t('signup.identity.done')}
           </p>
         ) : (
@@ -91,7 +91,7 @@ function IdentityField() {
         )}
       </div>
       {env.isDev && !verified && (
-        <p className="text-sm text-gray-500">{t('signup.identity.devNotice')}</p>
+        <p className="text-sm text-muted-foreground">{t('signup.identity.devNotice')}</p>
       )}
     </FormField>
   );

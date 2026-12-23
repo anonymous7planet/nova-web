@@ -33,7 +33,7 @@ export default function SignupPage() {
         onComplete={() => void navigate('/', { replace: true })}
       />
       {!signedUp && (
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           {t('signup.link.haveAccount')}{' '}
           <Link to="/login" className="font-medium text-primary underline">
             {t('login.title')}

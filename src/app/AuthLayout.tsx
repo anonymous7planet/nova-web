@@ -14,7 +14,7 @@ export function AuthLayout() {
     <div className="flex flex-col gap-6">
       <Outlet />
       <div className="flex justify-center">
-        <LanguageSelect className="h-9 border-transparent bg-transparent text-gray-600" />
+        <LanguageSelect className="h-9 border-transparent bg-transparent text-muted-foreground" />
       </div>
     </div>
   );

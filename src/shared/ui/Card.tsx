@@ -46,18 +46,18 @@ export function Card({
   return (
     <Tag
       aria-labelledby={title ? titleId : undefined}
-      className={cn('rounded-xl bg-white shadow-sm', PADDING[padding], className)}
+      className={cn('rounded-xl bg-card shadow-sm', PADDING[padding], className)}
       {...props}
     >
       {hasHeader && (
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
             {title && (
-              <h2 id={titleId} className="text-sm font-semibold text-gray-500">
+              <h2 id={titleId} className="text-sm font-semibold text-muted-foreground">
                 {title}
               </h2>
             )}
-            {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+            {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </div>

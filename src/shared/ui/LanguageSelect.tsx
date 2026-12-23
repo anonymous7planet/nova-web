@@ -16,7 +16,7 @@ export function LanguageSelect({ className }: { className?: string }) {
       aria-label={t('language.label')}
       value={current}
       onChange={(e) => void changeLanguage(toSupportedLanguage(e.target.value))}
-      className={cn('h-9 rounded-md border border-gray-300 bg-white px-2 text-sm', className)}
+      className={cn('h-9 rounded-md border border-input bg-card px-2 text-sm', className)}
     >
       {SUPPORTED_LANGUAGES.map((lng) => (
         <option key={lng} value={lng}>

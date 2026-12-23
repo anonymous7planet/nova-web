@@ -53,7 +53,7 @@ function HobbyPicker() {
 
   return (
     <div className="flex flex-col gap-2">
-      <p id="hobbies-hint" className="text-sm text-gray-500">
+      <p id="hobbies-hint" className="text-sm text-muted-foreground">
         {t('signup.hint.hobbies', { count: selected.length, max: HOBBY_RANGE.max })}
       </p>
       <fieldset aria-describedby="hobbies-hint" className="flex flex-wrap gap-2">
@@ -67,8 +67,8 @@ function HobbyPicker() {
                 'cursor-pointer rounded-full border px-3 py-1.5 text-sm',
                 'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40',
                 checked
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-gray-300 bg-white text-gray-700',
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-input bg-card text-foreground',
                 !checked && full && 'cursor-not-allowed opacity-40',
               )}
             >
@@ -85,7 +85,7 @@ function HobbyPicker() {
         })}
       </fieldset>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {t(error)}
         </p>
       )}
@@ -109,7 +109,7 @@ function IntroductionList() {
         const itemErrors = errors.introductions?.[index];
         const number = index + 1;
         return (
-          <div key={field.id} className="flex flex-col gap-3 rounded-lg border border-gray-200 p-3">
+          <div key={field.id} className="flex flex-col gap-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">
                 {t('signup.introduction.item', { number })}

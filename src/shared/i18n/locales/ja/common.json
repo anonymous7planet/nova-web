@@ -101,6 +101,12 @@
   "settings": {
     "title": "設定",
     "language": "言語",
+    "theme": {
+      "title": "画面テーマ",
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "端末の設定に合わせる"
+    },
     "notification": {
       "title": "通知",
       "enabled": "通知を受け取る",

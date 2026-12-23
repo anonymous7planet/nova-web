@@ -64,7 +64,7 @@ export function DataTable<T>({
   const loading = isLoading || rows === undefined;
 
   return (
-    <div className={cn('overflow-x-auto rounded-xl bg-white shadow-sm', className)}>
+    <div className={cn('overflow-x-auto rounded-xl bg-card shadow-sm', className)}>
       <table aria-busy={loading || undefined} className="w-full border-collapse text-sm">
         <caption
           className={cn(
@@ -73,7 +73,7 @@ export function DataTable<T>({
         >
           {caption}
         </caption>
-        <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+        <thead className="border-b border-border bg-background text-xs text-muted-foreground">
           <tr>
             {columns.map((column) => (
               <th
@@ -90,7 +90,7 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-border">
           {loading &&
             Array.from({ length: loadingRows }, (_, index) => (
               <tr key={`loading-${index}`}>
@@ -108,7 +108,7 @@ export function DataTable<T>({
           )}
           {!loading &&
             rows.map((row, rowIndex) => (
-              <tr key={rowKey(row)} className="hover:bg-gray-50">
+              <tr key={rowKey(row)} className="hover:bg-muted">
                 {columns.map((column) => (
                   <td
                     key={column.key}

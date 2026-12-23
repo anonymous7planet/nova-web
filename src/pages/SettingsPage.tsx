@@ -2,6 +2,7 @@
  * 설정 화면 (`/settings`, 로그인하지 않아도 볼 수 있다)
  *
  * - 언어: 화면 언어 바꾸기 (이 기기에 저장)
+ * - 화면 테마: 밝게·어둡게·기기 설정 따르기 (이 기기에 저장)
  * - 알림: 전체·공지·이벤트 알림 켜기/끄기 (이 기기에 저장)
  * - 앱 정보: 앱 이름·버전 (버전은 package.json 의 version)
  */
@@ -9,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AgreementSettings } from '@/features/account';
 import { useAuthStore } from '@/features/auth';
 import { useMyInfo } from '@/features/profile';
-import { NotificationSettings } from '@/features/settings';
+import { NotificationSettings, ThemeSettings } from '@/features/settings';
 import { env } from '@/shared/config/env';
 import { Card } from '@/shared/ui/Card';
 import { ErrorState } from '@/shared/ui/ErrorState';
@@ -27,6 +28,10 @@ export default function SettingsPage() {
         <LanguageSelect className="h-11 w-full text-base" />
       </Card>
 
+      <Card as="section" title={t('settings.theme.title')}>
+        <ThemeSettings />
+      </Card>
+
       <Card as="section" title={t('settings.notification.title')}>
         <NotificationSettings />
       </Card>
@@ -35,9 +40,9 @@ export default function SettingsPage() {
 
       <Card as="section" title={t('settings.appInfo.title')}>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-gray-500">{t('settings.appInfo.name')}</dt>
+          <dt className="text-muted-foreground">{t('settings.appInfo.name')}</dt>
           <dd className="text-right">{env.appName}</dd>
-          <dt className="text-gray-500">{t('settings.appInfo.version')}</dt>
+          <dt className="text-muted-foreground">{t('settings.appInfo.version')}</dt>
           <dd className="text-right">v{env.appVersion}</dd>
         </dl>
       </Card>

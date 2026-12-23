@@ -29,7 +29,7 @@ export function AgreementSettings({ agreements }: AgreementSettingsProps) {
     update.mutate({ ...current, [key]: checked });
 
   return (
-    <div className="flex flex-col divide-y divide-gray-100">
+    <div className="flex flex-col divide-y divide-border">
       <Switch
         label={t('settings.agreements.location')}
         description={t('settings.agreements.locationDesc')}

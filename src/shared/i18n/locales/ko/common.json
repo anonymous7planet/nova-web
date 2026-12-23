@@ -101,6 +101,12 @@
   "settings": {
     "title": "설정",
     "language": "언어",
+    "theme": {
+      "title": "화면 테마",
+      "light": "밝게",
+      "dark": "어둡게",
+      "system": "기기 설정 따르기"
+    },
     "notification": {
       "title": "알림",
       "enabled": "알림 받기",

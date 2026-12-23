@@ -42,7 +42,7 @@ function useFieldMeta(name: SignupField) {
 function Hint({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p id={id} className="text-sm text-gray-500">
+    <p id={id} className="text-sm text-muted-foreground">
       {children}
     </p>
   );

@@ -22,18 +22,18 @@ export default function ResetPasswordPage() {
       <h1 className="mb-2 text-2xl font-bold">{t('resetPassword.title')}</h1>
       {sentTo === null ? (
         <>
-          <p className="mb-6 text-sm text-gray-600">{t('resetPassword.description')}</p>
+          <p className="mb-6 text-sm text-muted-foreground">{t('resetPassword.description')}</p>
           <ResetPasswordForm defaultEmail={defaultEmail} onSent={setSentTo} />
         </>
       ) : (
         <output className="flex flex-col gap-2">
           <p className="font-semibold break-all">{sentTo}</p>
-          <p className="text-sm text-gray-600">{t('resetPassword.sent')}</p>
-          <p className="text-sm text-gray-500">{t('resetPassword.sentHint')}</p>
+          <p className="text-sm text-muted-foreground">{t('resetPassword.sent')}</p>
+          <p className="text-sm text-muted-foreground">{t('resetPassword.sentHint')}</p>
         </output>
       )}
       <p className="mt-6 text-center text-sm">
-        <Link to="/login" className="text-gray-600 underline">
+        <Link to="/login" className="text-muted-foreground underline">
           {t('recovery.backToLogin')}
         </Link>
       </p>

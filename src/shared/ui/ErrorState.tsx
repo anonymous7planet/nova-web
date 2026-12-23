@@ -23,9 +23,9 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-center gap-3 rounded-xl bg-white p-6 text-center shadow-sm"
+      className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center shadow-sm"
     >
-      <p className="text-sm text-gray-600">{message ?? t('state.loadFailed')}</p>
+      <p className="text-sm text-muted-foreground">{message ?? t('state.loadFailed')}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
           {t('button.retry')}

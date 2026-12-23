@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="flex flex-col gap-4">
-      <legend className="mb-1 text-base font-semibold text-gray-900">{title}</legend>
+      <legend className="mb-1 text-base font-semibold text-foreground">{title}</legend>
       {children}
     </fieldset>
   );

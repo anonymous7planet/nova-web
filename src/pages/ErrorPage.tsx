@@ -18,7 +18,7 @@ export default function ErrorPage() {
   return (
     <section className="mt-16 flex flex-col items-center gap-4 text-center">
       <h1 className="text-xl font-semibold">{t('error.title')}</h1>
-      <p className="text-gray-600">{state.message ?? t('error.unknown')}</p>
+      <p className="text-muted-foreground">{state.message ?? t('error.unknown')}</p>
       {state.traceId && (
         <Button variant="ghost" size="sm" onClick={() => void copy(state.traceId ?? '')}>
           {t('error.traceId', { traceId: state.traceId })} {copied ? '✓' : ''}

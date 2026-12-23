@@ -59,18 +59,18 @@ export default function MyPage() {
             <div className="flex flex-col gap-3">
               <div>
                 <p className="text-lg font-semibold">{info.nickname}</p>
-                <p className="truncate text-sm text-gray-500">{info.account.email}</p>
+                <p className="truncate text-sm text-muted-foreground">{info.account.email}</p>
               </div>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-                <dt className="text-gray-500">{t('me.name')}</dt>
+                <dt className="text-muted-foreground">{t('me.name')}</dt>
                 <dd>{info.account.name}</dd>
-                <dt className="text-gray-500">{t('me.phoneNumber')}</dt>
+                <dt className="text-muted-foreground">{t('me.phoneNumber')}</dt>
                 <dd>{formatPhone(info.account.phoneNumber)}</dd>
-                <dt className="text-gray-500">{t('me.birthDate')}</dt>
+                <dt className="text-muted-foreground">{t('me.birthDate')}</dt>
                 <dd>{info.birthDate}</dd>
-                <dt className="text-gray-500">{t('me.gender')}</dt>
+                <dt className="text-muted-foreground">{t('me.gender')}</dt>
                 <dd>{gender ? t(gender.labelKey) : '-'}</dd>
-                <dt className="text-gray-500">{t('me.address')}</dt>
+                <dt className="text-muted-foreground">{t('me.address')}</dt>
                 <dd>
                   {info.account.city} {info.account.district}
                 </dd>
@@ -88,8 +88,8 @@ export default function MyPage() {
           <Link to="/me/password" className={buttonVariants({ variant: 'outline' })}>
             {t('account.password.title')}
           </Link>
-          <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
-            <p className="text-sm text-gray-600">{t('me.logoutDesc')}</p>
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <p className="text-sm text-muted-foreground">{t('me.logoutDesc')}</p>
             <Button
               variant="outline"
               loading={logout.isPending}
@@ -98,8 +98,8 @@ export default function MyPage() {
               {t('nav.logout')}
             </Button>
           </div>
-          <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
-            <p className="text-sm text-gray-600">{t('me.logoutAllDesc')}</p>
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <p className="text-sm text-muted-foreground">{t('me.logoutAllDesc')}</p>
             <Button
               variant="danger"
               loading={logoutAll.isPending}
@@ -112,7 +112,7 @@ export default function MyPage() {
       </Card>
 
       <p className="text-center text-sm">
-        <Link to="/me/withdraw" className="text-gray-500 underline">
+        <Link to="/me/withdraw" className="text-muted-foreground underline">
           {t('account.withdraw.title')}
         </Link>
       </p>

@@ -73,13 +73,13 @@ export function PasswordChangeForm({ onSuccess, onCancel }: PasswordChangeFormPr
             {...register(name)}
           />
           {name === 'newPassword' && (
-            <p id="newPassword-hint" className="text-xs text-gray-500">
+            <p id="newPassword-hint" className="text-xs text-muted-foreground">
               {t('account.password.hint')}
             </p>
           )}
         </FormField>
       ))}
-      <p className="text-sm text-gray-500">{t('account.password.notice')}</p>
+      <p className="text-sm text-muted-foreground">{t('account.password.notice')}</p>
       <div className="flex gap-2">
         {onCancel && (
           <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>
