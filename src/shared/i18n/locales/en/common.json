@@ -50,61 +50,6 @@
       "Y": "Yes",
       "N": "No"
     },
-    "mbti": {
-      "ISTJ": "ISTJ",
-      "ISFJ": "ISFJ",
-      "INFJ": "INFJ",
-      "INTJ": "INTJ",
-      "ISTP": "ISTP",
-      "ISFP": "ISFP",
-      "INFP": "INFP",
-      "INTP": "INTP",
-      "ESTP": "ESTP",
-      "ESFP": "ESFP",
-      "ENFP": "ENFP",
-      "ENTP": "ENTP",
-      "ESTJ": "ESTJ",
-      "ESFJ": "ESFJ",
-      "ENFJ": "ENFJ",
-      "ENTJ": "ENTJ",
-      "NONE": "Don't know"
-    },
-    "bloodType": {
-      "A_POS": "A Rh+",
-      "A_NEG": "A Rh-",
-      "B_POS": "B Rh+",
-      "B_NEG": "B Rh-",
-      "O_POS": "O Rh+",
-      "O_NEG": "O Rh-",
-      "AB_POS": "AB Rh+",
-      "AB_NEG": "AB Rh-"
-    },
-    "educationLevel": {
-      "ELEMENTARY": "Elementary school",
-      "MIDDLE": "Middle school",
-      "HIGH": "High school",
-      "COLLEGE": "College (2-year)",
-      "UNIVERSITY": "University (4-year)",
-      "MASTER": "Master's degree",
-      "DOCTOR": "Doctorate",
-      "ETC": "Other"
-    },
-    "jobCategory": {
-      "OFFICE": "Office worker",
-      "PROFESSIONAL": "Professional",
-      "PUBLIC": "Public sector",
-      "BUSINESS": "Business owner",
-      "FREELANCER": "Freelancer",
-      "STUDENT": "Student",
-      "ETC": "Other"
-    },
-    "religion": {
-      "NONE": "None",
-      "CHRISTIAN": "Christian",
-      "BUDDHIST": "Buddhist",
-      "CATHOLIC": "Catholic",
-      "ETC": "Other"
-    },
     "city": {
       "SEOUL": "Seoul",
       "BUSAN": "Busan",

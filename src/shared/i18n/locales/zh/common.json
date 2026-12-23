@@ -50,61 +50,6 @@
       "Y": "是",
       "N": "否"
     },
-    "mbti": {
-      "ISTJ": "ISTJ",
-      "ISFJ": "ISFJ",
-      "INFJ": "INFJ",
-      "INTJ": "INTJ",
-      "ISTP": "ISTP",
-      "ISFP": "ISFP",
-      "INFP": "INFP",
-      "INTP": "INTP",
-      "ESTP": "ESTP",
-      "ESFP": "ESFP",
-      "ENFP": "ENFP",
-      "ENTP": "ENTP",
-      "ESTJ": "ESTJ",
-      "ESFJ": "ESFJ",
-      "ENFJ": "ENFJ",
-      "ENTJ": "ENTJ",
-      "NONE": "不清楚"
-    },
-    "bloodType": {
-      "A_POS": "A型 Rh+",
-      "A_NEG": "A型 Rh-",
-      "B_POS": "B型 Rh+",
-      "B_NEG": "B型 Rh-",
-      "O_POS": "O型 Rh+",
-      "O_NEG": "O型 Rh-",
-      "AB_POS": "AB型 Rh+",
-      "AB_NEG": "AB型 Rh-"
-    },
-    "educationLevel": {
-      "ELEMENTARY": "小学毕业",
-      "MIDDLE": "初中毕业",
-      "HIGH": "高中毕业",
-      "COLLEGE": "大专毕业",
-      "UNIVERSITY": "本科毕业",
-      "MASTER": "硕士毕业",
-      "DOCTOR": "博士毕业",
-      "ETC": "其他"
-    },
-    "jobCategory": {
-      "OFFICE": "普通上班族",
-      "PROFESSIONAL": "专业人士",
-      "PUBLIC": "公务员/公共机构",
-      "BUSINESS": "企业家",
-      "FREELANCER": "自由职业者",
-      "STUDENT": "学生",
-      "ETC": "其他"
-    },
-    "religion": {
-      "NONE": "无宗教",
-      "CHRISTIAN": "基督教",
-      "BUDDHIST": "佛教",
-      "CATHOLIC": "天主教",
-      "ETC": "其他"
-    },
     "city": {
       "SEOUL": "首尔特别市",
       "BUSAN": "釜山广域市",

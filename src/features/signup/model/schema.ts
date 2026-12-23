@@ -15,14 +15,7 @@ import { toYesNo, YesNoCode } from '@/shared/api/codes';
 import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
-import {
-  BloodTypeCode,
-  EducationLevelCode,
-  JobCategoryCode,
-  KoreaCityCode,
-  MbtiCode,
-  ReligionCode,
-} from './codes';
+import { KoreaCityCode } from './codes';
 import type { ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
@@ -85,18 +78,18 @@ export const profileShape = {
     return Number.isFinite(height) && height >= HEIGHT_RANGE.min && height <= HEIGHT_RANGE.max;
   }, 'auth:signup.validation.height'),
   bodyType: serverCodeField(),
-  mbti: codeField(MbtiCode),
-  bloodType: codeField(BloodTypeCode),
-  educationLevel: codeField(EducationLevelCode),
+  mbti: serverCodeField(),
+  bloodType: serverCodeField(),
+  educationLevel: serverCodeField(),
   elementarySchool: optionalText(100),
   middleSchool: optionalText(100),
   highSchool: optionalText(100),
   university: optionalText(100),
   major: optionalText(100),
-  jobCategory: codeField(JobCategoryCode),
+  jobCategory: serverCodeField(),
   jobDetail: rules.required(),
   incomeRange: serverCodeField(),
-  religion: codeField(ReligionCode),
+  religion: serverCodeField(),
   isSmoker: codeField(YesNoCode),
   smokingAmount: optionalAmount(true),
   smokeType: z.string().trim(),

@@ -7,7 +7,7 @@
  *
  * @example
  * <TextField name="email" type="email" autoComplete="email" required />
- * <SelectField name="mbti" options={MbtiCode.options(t)} required />
+ * <SelectField name="city" options={KoreaCityCode.options(t)} required />
  * <RadioField name="gender" options={GenderCode.options(t)} required />
  */
 import type { InputHTMLAttributes } from 'react';

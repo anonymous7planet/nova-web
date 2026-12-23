@@ -9,7 +9,7 @@
  * <Select
  *   id="mbti"
  *   placeholder={t('common:select.placeholder')}
- *   options={MbtiCode.options(t)}
+ *   options={GenderCode.options(t)}
  *   invalid={!!errors.mbti}
  *   {...register('mbti')}
  * />

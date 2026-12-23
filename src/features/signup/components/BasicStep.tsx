@@ -7,9 +7,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GenderCode } from '@/features/auth';
 import { formatDate } from '@/shared/utils/date';
-import { BloodTypeCode, MbtiCode } from '../model/codes';
 import { HEIGHT_RANGE } from '../model/schema';
-import { RadioField, SelectField, ServerCodeSelectField, TextField } from './fields';
+import { RadioField, ServerCodeSelectField, TextField } from './fields';
 import { Section } from './Section';
 
 export interface BasicStepProps {
@@ -49,8 +48,8 @@ export function BasicStep({ editable = false }: BasicStepProps) {
         required
       />
       <ServerCodeSelectField name="bodyType" enumName="bodyType" required />
-      <SelectField name="mbti" options={MbtiCode.options(tCommon)} required />
-      <SelectField name="bloodType" options={BloodTypeCode.options(tCommon)} required />
+      <ServerCodeSelectField name="mbti" enumName="mbti" required />
+      <ServerCodeSelectField name="bloodType" enumName="bloodType" required />
     </Section>
   );
 }
