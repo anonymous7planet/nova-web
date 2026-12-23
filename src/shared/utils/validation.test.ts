@@ -38,3 +38,20 @@ describe('validation 유틸', () => {
     expect(messages).toEqual(['email:validation.email', 'name:validation.required']);
   });
 });
+
+describe('rules.verificationCode (이메일 인증번호)', () => {
+  const schema = z.object({ code: rules.verificationCode() });
+  const messageOf = (code: string) => schema.safeParse({ code }).error?.issues[0]?.message;
+
+  it('숫자 6자리만 통과 (앞뒤 공백은 지움)', () => {
+    expect(schema.safeParse({ code: '123456' }).success).toBe(true);
+    expect(schema.safeParse({ code: ' 123456 ' }).data?.code).toBe('123456');
+  });
+
+  it('비었으면 필수, 형식이 틀리면 인증번호 오류', () => {
+    expect(messageOf('')).toBe('validation.required');
+    expect(messageOf('12345')).toBe('validation.verificationCode');
+    expect(messageOf('12a456')).toBe('validation.verificationCode');
+    expect(messageOf('1234567')).toBe('validation.verificationCode');
+  });
+});

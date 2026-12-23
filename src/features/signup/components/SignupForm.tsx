@@ -31,6 +31,7 @@ import { handleApiError } from '@/shared/api/errorHandler';
 import { applyServerViolations } from '@/shared/api/formErrors';
 import { isNovaApiError } from '@/shared/api/NovaApiError';
 import { Button } from '@/shared/ui/Button';
+import { SIGNUP_ERROR } from '../api/signupApi';
 import { useSignup } from '../hooks/useSignup';
 import {
   findStepIndex,
@@ -71,7 +72,7 @@ export function SignupForm({ onSignedUp, onComplete }: SignupFormProps) {
     resolver: zodResolver(signupSchema),
     defaultValues: SIGNUP_DEFAULT_VALUES,
   });
-  const { trigger, handleSubmit, setError, setFocus, getFieldState } = methods;
+  const { trigger, handleSubmit, setError, setFocus, setValue, getFieldState } = methods;
 
   // 단계가 바뀌면 화면 맨 위로, 그 단계에 오류 칸이 있으면 첫 오류 칸으로 이동한다
   useEffect(() => {
@@ -93,6 +94,13 @@ export function SignupForm({ onSignedUp, onComplete }: SignupFormProps) {
       try {
         response = await signup.mutateAsync(values);
       } catch (error) {
+        // 확인증이 없거나 만료됨(1시간) → ① 단계로 돌아가 다시 인증
+        if (isNovaApiError(error) && error.code === SIGNUP_ERROR.EMAIL_NOT_VERIFIED) {
+          setValue('emailVerificationToken', '');
+          setError('emailVerificationToken', { message: error.message });
+          setStep(0);
+          return;
+        }
         const applied = applyServerViolations(error, setError, {
           mapField: toSignupField,
           shouldFocus: false,

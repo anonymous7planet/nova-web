@@ -17,6 +17,7 @@
  * await recoveryApi.resetPassword({ email, code: '123456', newPassword, newPasswordConfirm });
  */
 import { http } from '@/shared/api/http';
+import { VERIFICATION_CODE_RULE } from '@/shared/utils/validation';
 import type {
   FindEmailRequest,
   FindEmailResponse,
@@ -42,14 +43,11 @@ export const RECOVERY_ERROR = {
   TOO_MANY_REQUESTS: 'AUTH-429-01',
 } as const;
 
-/** 서버와 맞춘 비밀번호 찾기 숫자 */
+/** 서버와 맞춘 비밀번호 찾기 숫자 (이메일 인증 공통 규칙과 같음) */
 export const PASSWORD_RESET_RULE = {
-  /** 인증번호 자릿수 */
-  CODE_LENGTH: 6,
-  /** 인증번호 유효 시간 (초) */
-  CODE_VALID_SECONDS: 300,
-  /** 다시 받기까지 기다리는 시간 (초) */
-  RESEND_COOLDOWN_SECONDS: 60,
+  CODE_LENGTH: VERIFICATION_CODE_RULE.LENGTH,
+  CODE_VALID_SECONDS: VERIFICATION_CODE_RULE.VALID_SECONDS,
+  RESEND_COOLDOWN_SECONDS: VERIFICATION_CODE_RULE.RESEND_COOLDOWN_SECONDS,
 } as const;
 
 export const recoveryApi = {

@@ -18,3 +18,20 @@ export function useSignup() {
     meta: { skipGlobalErrorHandler: true },
   });
 }
+
+/** 가입 인증번호 받기 (처음·다시 받기). 오류는 화면이 칸 아래에 보여 준다 */
+export function useRequestSignupEmailCode() {
+  return useMutation({
+    mutationFn: (email: string) => signupApi.requestEmailCode({ email }),
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+/** 가입 인증번호 확인 → 확인증(emailVerificationToken) */
+export function useVerifySignupEmail() {
+  return useMutation({
+    mutationFn: ({ email, code }: { email: string; code: string }) =>
+      signupApi.verifyEmailCode({ email, code }),
+    meta: { skipGlobalErrorHandler: true },
+  });
+}

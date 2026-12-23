@@ -120,6 +120,8 @@ export const signupSchema = z
   .object({
     // 계정·연락처
     email: rules.email(),
+    // 이메일 인증 확인증. 인증하면 채워지고, 이메일을 바꾸면 비워진다 (EmailVerificationField)
+    emailVerificationToken: z.string().min(1, 'auth:signup.validation.emailVerification'),
     password: rules.password(),
     passwordConfirm: rules.required(),
     name: rules.required(),
@@ -171,6 +173,7 @@ export type SignupField = keyof SignupFormValues;
 /** 폼 처음 값 (선택 칸은 비워 두어 사용자가 직접 고르게 한다) */
 export const SIGNUP_DEFAULT_VALUES: SignupFormValues = {
   email: '',
+  emailVerificationToken: '',
   password: '',
   passwordConfirm: '',
   name: '',
@@ -220,6 +223,7 @@ export const SIGNUP_STEPS = [
     key: 'account',
     fields: [
       'email',
+      'emailVerificationToken',
       'password',
       'passwordConfirm',
       'name',
@@ -330,6 +334,7 @@ export function toSignupRequest(values: SignupFormValues): SignupRequest {
     name: values.name,
     phoneNumber: values.phoneNumber.replaceAll(/\D/g, ''),
     ci: values.ci,
+    emailVerificationToken: values.emailVerificationToken || null,
     birthDate: values.birthDate,
     gender: values.gender as SignupRequest['gender'],
     ...toProfileRequest(values),
