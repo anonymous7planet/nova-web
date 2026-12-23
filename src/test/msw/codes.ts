@@ -106,3 +106,45 @@ export const ENUM_CODES: Record<string, EnumCodeGroup> = {
     ['VOLUNTEER', '봉사'],
   ]),
 };
+
+/**
+ * 테스트용 DB 공통 코드 그룹 (`GET /api/system/v1/codes/groups/{그룹}`)
+ * 이름은 언어별로 둔다 (서버 `CommonCodeEntity.getLocaleName` 흉내). 영어 이름이 없으면 null.
+ */
+interface SampleCode {
+  codeId: string;
+  names: Partial<Record<'ko' | 'en' | 'ja' | 'zh', string>>;
+  children?: SampleCode[];
+}
+
+export const GROUP_CODES: Record<string, SampleCode[]> = {
+  REGION: [
+    {
+      codeId: 'SEOUL',
+      names: { ko: '서울', en: 'Seoul', ja: 'ソウル', zh: '首尔' },
+      children: [
+        { codeId: 'SEOUL_GN', names: { ko: '강남구', en: 'Gangnam-gu' } },
+        { codeId: 'SEOUL_MP', names: { ko: '마포구' } },
+      ],
+    },
+    { codeId: 'BUSAN', names: { ko: '부산', en: 'Busan' } },
+  ],
+};
+
+/** 요청 언어로 바꾼 그룹 코드 (서버와 같이: ja·zh 는 없으면 한국어, en 은 없으면 null) */
+export function localizeGroupCodes(codes: SampleCode[], lang: string): unknown[] {
+  return codes.map((code) => ({
+    codeId: code.codeId,
+    codeName:
+      lang === 'en' ? (code.names.en ?? null) : (code.names[lang as 'ja' | 'zh'] ?? code.names.ko),
+    children: localizeGroupCodes(code.children ?? [], lang),
+  }));
+}
+
+/** 영어로 바꾼 서버 코드 (테스트용: 결혼 여부만) */
+export const ENUM_CODES_EN: Record<string, EnumCodeGroup> = {
+  maritalStatus: group('Marital status', [
+    ['SINGLE', 'Single'],
+    ['DIVORCED', 'Divorced'],
+  ]),
+};
