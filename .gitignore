@@ -29,3 +29,8 @@ coverage
 # 환경 변수: 개인 PC 값(.env.*.local)은 커밋하지 않는다
 .env.local
 .env.*.local
+
+# E2E(Playwright) 결과
+test-results
+playwright-report
+blob-report

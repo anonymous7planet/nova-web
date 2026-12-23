@@ -50,61 +50,6 @@
       "Y": "예",
       "N": "아니오"
     },
-    "mbti": {
-      "ISTJ": "ISTJ",
-      "ISFJ": "ISFJ",
-      "INFJ": "INFJ",
-      "INTJ": "INTJ",
-      "ISTP": "ISTP",
-      "ISFP": "ISFP",
-      "INFP": "INFP",
-      "INTP": "INTP",
-      "ESTP": "ESTP",
-      "ESFP": "ESFP",
-      "ENFP": "ENFP",
-      "ENTP": "ENTP",
-      "ESTJ": "ESTJ",
-      "ESFJ": "ESFJ",
-      "ENFJ": "ENFJ",
-      "ENTJ": "ENTJ",
-      "NONE": "모름"
-    },
-    "bloodType": {
-      "A_POS": "A형 Rh+",
-      "A_NEG": "A형 Rh-",
-      "B_POS": "B형 Rh+",
-      "B_NEG": "B형 Rh-",
-      "O_POS": "O형 Rh+",
-      "O_NEG": "O형 Rh-",
-      "AB_POS": "AB형 Rh+",
-      "AB_NEG": "AB형 Rh-"
-    },
-    "educationLevel": {
-      "ELEMENTARY": "초등학교 졸업",
-      "MIDDLE": "중학교 졸업",
-      "HIGH": "고등학교 졸업",
-      "COLLEGE": "전문대 졸업",
-      "UNIVERSITY": "대학교 졸업",
-      "MASTER": "석사 졸업",
-      "DOCTOR": "박사 졸업",
-      "ETC": "기타"
-    },
-    "jobCategory": {
-      "OFFICE": "일반 직장인",
-      "PROFESSIONAL": "전문직",
-      "PUBLIC": "공무원/공공기관",
-      "BUSINESS": "사업가",
-      "FREELANCER": "프리랜서",
-      "STUDENT": "학생",
-      "ETC": "기타"
-    },
-    "religion": {
-      "NONE": "무교",
-      "CHRISTIAN": "기독교",
-      "BUDDHIST": "불교",
-      "CATHOLIC": "천주교",
-      "ETC": "기타"
-    },
     "city": {
       "SEOUL": "서울특별시",
       "BUSAN": "부산광역시",
@@ -186,7 +131,8 @@
   },
   "state": {
     "loadFailed": "정보를 불러오지 못했습니다.",
-    "empty": "표시할 내용이 없습니다."
+    "empty": "표시할 내용이 없습니다.",
+    "loading": "불러오는 중…"
   },
   "account": {
     "password": {

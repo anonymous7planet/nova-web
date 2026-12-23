@@ -14,7 +14,7 @@ import { env } from '@/shared/config/env';
 import { Card } from '@/shared/ui/Card';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LanguageSelect } from '@/shared/ui/LanguageSelect';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Skeleton, SkeletonArea } from '@/shared/ui/Skeleton';
 
 export default function SettingsPage() {
   const { t } = useTranslation();
@@ -60,6 +60,12 @@ function MyAgreements() {
 function AgreementLoader() {
   const { data: info, isError, refetch } = useMyInfo();
   if (isError) return <ErrorState onRetry={() => void refetch()} />;
-  if (!info) return <Spinner />;
+  if (!info)
+    return (
+      <SkeletonArea className="flex flex-col gap-3">
+        <Skeleton className="h-6 w-full" />
+        <Skeleton className="h-6 w-full" />
+      </SkeletonArea>
+    );
   return <AgreementSettings agreements={info.account.agreements} />;
 }

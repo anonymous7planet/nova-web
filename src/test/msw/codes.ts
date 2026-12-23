@@ -11,6 +11,51 @@ const group = (title: string, entries: [string, string][]): EnumCodeGroup => ({
 });
 
 export const ENUM_CODES: Record<string, EnumCodeGroup> = {
+  mbti: group('MBTI', [
+    ...['ISTJ', 'ISFJ', 'INFJ', 'INTJ', 'ISTP', 'ISFP', 'INFP', 'INTP'].map(
+      (c): [string, string] => [c, c],
+    ),
+    ...['ESTP', 'ESFP', 'ENFP', 'ENTP', 'ESTJ', 'ESFJ', 'ENFJ', 'ENTJ'].map(
+      (c): [string, string] => [c, c],
+    ),
+    ['NONE', 'NONE'],
+  ]),
+  bloodType: group('혈액형', [
+    ['A+', 'A형 Rh+'],
+    ['A-', 'A형 Rh-'],
+    ['B+', 'B형 Rh+'],
+    ['B-', 'B형 Rh-'],
+    ['O+', 'O형 Rh+'],
+    ['O-', 'O형 Rh-'],
+    ['AB+', 'AB형 Rh+'],
+    ['AB-', 'AB형 Rh-'],
+  ]),
+  educationLevel: group('교육수준', [
+    ['ELEMENTARY', '초등학교 졸업'],
+    ['MIDDLE', '중학교 졸업'],
+    ['HIGH', '고등학교 졸업'],
+    ['COLLEGE', '전문대 졸업'],
+    ['UNIVERSITY', '대학교 졸업'],
+    ['MASTER', '석사 졸업'],
+    ['DOCTOR', '박사 졸업'],
+    ['ETC', '기타'],
+  ]),
+  jobCategory: group('직업카테고리', [
+    ['OFFICE', '일반 직장인'],
+    ['PROFESSIONAL', '전문직'],
+    ['PUBLIC', '공무원/공공기관'],
+    ['BUSINESS', '사업가'],
+    ['FREELANCER', '프리랜서'],
+    ['STUDENT', '학생'],
+    ['ETC', '기타'],
+  ]),
+  religion: group('종교', [
+    ['NONE', '무교'],
+    ['CHRISTIAN', '기독교'],
+    ['BUDDHIST', '불교'],
+    ['CATHOLIC', '천주교'],
+    ['ETC', '기타'],
+  ]),
   bodyType: group('체형', [
     ['SLIM', '마른'],
     ['SLENDER', '슬림'],

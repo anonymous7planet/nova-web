@@ -15,7 +15,7 @@ import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { Card } from '@/shared/ui/Card';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Skeleton, SkeletonArea, SkeletonText } from '@/shared/ui/Skeleton';
 import { formatPhone } from '@/shared/utils/string';
 
 export default function MyPage() {
@@ -41,7 +41,7 @@ export default function MyPage() {
     <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('me.title')}</h1>
 
-      {isPending && <Spinner size="lg" className="mx-auto my-8" />}
+      {isPending && <MyPageSkeleton />}
       {isError && <ErrorState onRetry={() => void refetch()} />}
 
       {info && (
@@ -117,5 +117,30 @@ export default function MyPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+/** 내 정보 로딩 중: 실제 카드 모양대로 회색 자리를 보여 준다 */
+function MyPageSkeleton() {
+  return (
+    <SkeletonArea className="flex flex-col gap-4">
+      <Card>
+        <Skeleton className="mb-3 h-4 w-16" />
+        <div className="grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="aspect-square rounded-lg" />
+          ))}
+        </div>
+      </Card>
+      <Card>
+        <Skeleton className="mb-3 h-4 w-16" />
+        <Skeleton className="mb-2 h-6 w-28" />
+        <SkeletonText lines={4} />
+      </Card>
+      <Card>
+        <Skeleton className="mb-3 h-4 w-16" />
+        <Skeleton className="h-10 w-full" />
+      </Card>
+    </SkeletonArea>
   );
 }

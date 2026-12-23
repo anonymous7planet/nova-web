@@ -6,9 +6,8 @@
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { YesNoCode } from '@/shared/api/codes';
-import { ReligionCode } from '../model/codes';
 import type { SignupFormValues } from '../model/schema';
-import { RadioField, SelectField, ServerCodeSelectField, TextField } from './fields';
+import { RadioField, ServerCodeSelectField, TextField } from './fields';
 import { Section } from './Section';
 
 export function LifeStep() {
@@ -22,7 +21,7 @@ export function LifeStep() {
   return (
     <div className="flex flex-col gap-8">
       <Section title={t('signup.section.lifestyle')}>
-        <SelectField name="religion" options={ReligionCode.options(tCommon)} required />
+        <ServerCodeSelectField name="religion" enumName="religion" required />
         <RadioField
           name="isSmoker"
           options={yesNoOptions}

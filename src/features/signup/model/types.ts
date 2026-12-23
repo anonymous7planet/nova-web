@@ -6,7 +6,6 @@
  */
 import type { Gender } from '@/features/auth';
 import type { YesNo } from '@/shared/api/codes';
-import type { BloodType, EducationLevel, JobCategory, Mbti, Religion } from './codes';
 
 /** 자기소개 한 개 (`MemberSignupDto.IntroductionRequest`). 제목 100자, 내용 1000자까지 */
 export interface Introduction {
@@ -33,11 +32,14 @@ export interface SignupRequest {
   /** YYYY-MM-DD */
   birthDate: string;
   gender: Gender;
-  mbti: Mbti;
-  bloodType: BloodType;
+  /** 서버 코드 `mbti` 값 (`useEnumCodes('mbti')`) */
+  mbti: string;
+  /** 서버 코드 `bloodType` 값 (`useEnumCodes('bloodType')`) */
+  bloodType: string;
   /** cm (예: 175.5) */
   height: number;
-  educationLevel: EducationLevel;
+  /** 서버 코드 `educationLevel` 값 (`useEnumCodes('educationLevel')`) */
+  educationLevel: string;
   /** 선택 */
   elementarySchool: string | null;
   /** 선택 */
@@ -46,9 +48,11 @@ export interface SignupRequest {
   highSchool: string | null;
   university: string | null;
   major: string | null;
-  jobCategory: JobCategory;
+  /** 서버 코드 `jobCategory` 값 (`useEnumCodes('jobCategory')`) */
+  jobCategory: string;
   jobDetail: string;
-  religion: Religion;
+  /** 서버 코드 `religion` 값 (`useEnumCodes('religion')`) */
+  religion: string;
   isSmoker: YesNo;
   smokingAmount: number | null;
   smokeType: string | null;

@@ -58,19 +58,19 @@ async function fillBasic(user: UserEvent) {
   await user.click(screen.getByRole('radio', { name: '남성' }));
   await user.type(screen.getByLabelText(/^키/), '175.5');
   await selectServerCode(user, /^체형/, '보통');
-  await user.selectOptions(screen.getByLabelText(/^MBTI/), 'ISTJ');
-  await user.selectOptions(screen.getByLabelText(/^혈액형/), 'A+');
+  await selectServerCode(user, /^MBTI/, 'ISTJ');
+  await selectServerCode(user, /^혈액형/, 'A형 Rh+');
 }
 
 async function fillCareer(user: UserEvent) {
-  await user.selectOptions(screen.getByLabelText(/^최종 학력/), 'UNIVERSITY');
-  await user.selectOptions(screen.getByLabelText(/^직업군/), 'OFFICE');
+  await selectServerCode(user, /^최종 학력/, '대학교 졸업');
+  await selectServerCode(user, /^직업군/, '일반 직장인');
   await user.type(screen.getByLabelText(/^상세 직업/), '개발자');
   await selectServerCode(user, /^연 소득/, '비공개');
 }
 
 async function fillLife(user: UserEvent) {
-  await user.selectOptions(screen.getByLabelText(/^종교/), 'NONE');
+  await selectServerCode(user, /^종교/, '무교');
   await user.click(radioIn('흡연', '아니오'));
   await user.click(radioIn('음주', '예'));
   await user.type(await screen.findByLabelText(/^주량/), '1.5');

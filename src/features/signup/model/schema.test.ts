@@ -87,8 +87,9 @@ describe('signupSchema', () => {
     expect(issuesOf({ ci: '' })).toEqual({ ci: 'auth:signup.validation.identity' });
   });
 
-  it('목록에 없는 코드는 고르지 않은 것으로 본다', () => {
-    expect(issuesOf({ city: '서울', mbti: '', bloodType: 'C+' })).toEqual({
+  it('시/도는 목록에 없는 값이면, 서버 코드 칸은 비어 있으면 고르지 않은 것으로 본다', () => {
+    // 서버 코드(mbti·bloodType 등)는 목록을 서버에서 받으므로 비었는지만 본다
+    expect(issuesOf({ city: '서울', mbti: '', bloodType: '' })).toEqual({
       city: 'validation.select',
       mbti: 'validation.select',
       bloodType: 'validation.select',

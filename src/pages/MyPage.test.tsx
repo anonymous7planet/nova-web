@@ -26,13 +26,6 @@ function renderMyPage() {
 describe('MyPage', () => {
   beforeEach(() => {
     useDialogStore.setState({ queue: [] });
-    // jsdom 은 <dialog> 의 showModal/close 를 지원하지 않는다
-    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
-      this.open = false;
-    };
     useAuthStore.setState({
       user: { email: 'hong@nova.com', name: '홍길동', gender: 'M' },
       status: 'authenticated',
@@ -43,6 +36,8 @@ describe('MyPage', () => {
   it('서버 내 정보(닉네임·이메일·이름·휴대폰·생년월일·성별·거주지)를 보여 준다', async () => {
     renderMyPage();
     expect(screen.getByRole('heading', { name: '내 정보' })).toBeInTheDocument();
+    // 받는 동안은 회색 자리를 "불러오는 중" 상태로 보여 준다
+    expect(screen.getByRole('status', { name: '불러오는 중…' })).toBeInTheDocument();
     expect(await screen.findByText('길동이')).toBeInTheDocument();
     expect(screen.getByText('hong@nova.com')).toBeInTheDocument();
     expect(screen.getByText('홍길동')).toBeInTheDocument();
