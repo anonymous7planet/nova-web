@@ -121,9 +121,19 @@ export const handlers = [
     return HttpResponse.json(ok(localizeGroupCodes(GROUP_CODES[String(params.group)] ?? [], lang)));
   }),
 
+  // 비밀번호 찾기 (features/recovery/api/recoveryApi.ts). 테스트용 인증번호는 123456
+  http.post(API('/api/auth/v1/password/reset/code'), () => HttpResponse.json(ok(null))),
+  http.post(API('/api/auth/v1/password/reset'), async ({ request }) => {
+    const { body } = (await request.json()) as { body: { code: string } };
+    return body.code === '123456'
+      ? HttpResponse.json(ok(null))
+      : HttpResponse.json(fail({ code: 'AUTH-400-04', message: '인증번호가 올바르지 않습니다.' }), {
+          status: 400,
+        });
+  }),
+
   // ⚠️ nova-api에 아직 없는 임시 API (features/recovery/api/recoveryApi.ts)
   http.post(API('/api/auth/v1/members/find-email'), () =>
     HttpResponse.json(ok({ maskedEmail: 'ho*****@nova.com' })),
   ),
-  http.post(API('/api/auth/v1/members/password-reset'), () => HttpResponse.json(ok(null))),
 ];

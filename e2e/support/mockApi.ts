@@ -75,6 +75,9 @@ export async function mockNovaApi(page: Page) {
     );
   });
 
+  // 비밀번호 찾기: 인증번호 받기·새 비밀번호 저장 (가입 여부와 상관없이 성공)
+  await page.route('**/api/auth/v1/password/reset/code', (route) => json(route, ok(null)));
+  await page.route('**/api/auth/v1/password/reset', (route) => json(route, ok(null)));
   await page.route('**/api/auth/v1/members/me', (route) => json(route, ok(myInfo())));
   await page.route('**/api/auth/v1/members/me/profile-images', (route) =>
     json(route, ok(PROFILE_IMAGES)),

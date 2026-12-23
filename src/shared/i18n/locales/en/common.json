@@ -38,7 +38,8 @@
     "password": "Password must be 8–25 characters and include uppercase, lowercase, a number and a symbol (!@#$%^&*).",
     "mobilePhone": "Please enter a valid mobile number.",
     "select": "Please make a selection.",
-    "tooLong": "You have exceeded the maximum length."
+    "tooLong": "You have exceeded the maximum length.",
+    "verificationCode": "The code must be 6 digits."
   },
   "code": {
     "gender": {
