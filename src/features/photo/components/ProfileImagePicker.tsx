@@ -1,54 +1,48 @@
 /**
- * 프로필 사진 3~5장 고르기·올리기
+ * 프로필 사진 고르기 (미리보기·대표 바꾸기·삭제). 올리기는 하지 않는다.
  *
- * - 사진을 고르면 미리보기를 보여 준다. 첫 장이 대표 사진이다 ("대표로" 를 누르면 맨 앞으로).
- * - 형식(JPEG·PNG)·크기(10MB)·개수(3~5장)를 올리기 전에 검사한다. 서버도 같은 규칙으로 다시 검사한다.
- * - 올리면 기존 사진은 모두 바뀐다 (전체 교체).
+ * - 값(`files`)을 밖에서 받는 제어 컴포넌트다. 회원가입 폼과 사진 관리 화면이 함께 쓴다.
+ * - 첫 장이 대표 사진이다 ("대표로" 를 누르면 맨 앞으로).
+ * - 최대 장수(5장)를 넘게 고르면 앞에서부터 5장만 남긴다.
+ * - `error` 를 주면 그 문구를 보여 준다 (`validateProfileImages` 결과).
  *
  * @example
- * <ProfileImageUploader onUploaded={() => navigate('/')} />
+ * const [files, setFiles] = useState<File[]>([]);
+ * <ProfileImagePicker files={files} onChange={setFiles} error={validateProfileImages(files)} />
  */
-import { useEffect, useId, useMemo, useState, type ChangeEvent } from 'react';
+import { useEffect, useId, useRef, type ChangeEvent, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/shared/ui/Button';
-import { useUploadProfileImages } from '../hooks/useProfileImages';
-import { moveToFront, PROFILE_IMAGE_RULE, validateProfileImages } from '../model/profileImage';
+import { moveToFront, PROFILE_IMAGE_RULE, type ProfileImageError } from '../model/profileImage';
 
-export interface ProfileImageUploaderProps {
-  onUploaded?: () => void;
+export interface ProfileImagePickerProps {
+  files: readonly File[];
+  onChange: (files: File[]) => void;
+  /** 보여 줄 오류 (없으면 숨김) */
+  error?: ProfileImageError | null;
+  /** 파일 입력칸 id (라벨·오류 포커스 연결용). 없으면 자동으로 만든다 */
+  id?: string;
+  /** 파일 입력칸 ref (폼 라이브러리가 오류 칸으로 포커스할 때 사용) */
+  inputRef?: Ref<HTMLInputElement>;
 }
 
-export function ProfileImageUploader({ onUploaded }: ProfileImageUploaderProps) {
+export function ProfileImagePicker({
+  files,
+  onChange,
+  error,
+  id,
+  inputRef,
+}: ProfileImagePickerProps) {
   const { t } = useTranslation('auth');
-  const inputId = useId();
-  const upload = useUploadProfileImages();
-  const [files, setFiles] = useState<File[]>([]);
-  const [showError, setShowError] = useState(false);
+  const autoId = useId();
+  const inputId = id ?? autoId;
 
-  // 미리보기 주소: 사진이 바뀌면 새로 만들고, 쓰지 않는 주소는 메모리에서 지운다
-  const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
-  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
-
-  const error = validateProfileImages(files);
   const full = files.length >= PROFILE_IMAGE_RULE.max;
 
   const addFiles = (event: ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(event.target.files ?? []);
     // 같은 사진을 다시 고를 수 있도록 값을 비운다
     event.target.value = '';
-    setFiles((current) => [...current, ...picked].slice(0, PROFILE_IMAGE_RULE.max));
-    setShowError(true);
-  };
-
-  const submit = async () => {
-    setShowError(true);
-    if (error) return;
-    try {
-      await upload.mutateAsync(files);
-    } catch {
-      return; // 오류 문구는 공통 처리기가 보여 준다
-    }
-    onUploaded?.();
+    onChange([...files, ...picked].slice(0, PROFILE_IMAGE_RULE.max));
   };
 
   return (
@@ -64,11 +58,7 @@ export function ProfileImageUploader({ onUploaded }: ProfileImageUploaderProps) 
         {files.map((file, index) => (
           <li key={`${file.name}-${file.lastModified}-${index}`} className="flex flex-col gap-1">
             <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
-              <img
-                src={previews[index]}
-                alt={t('photo.preview', { number: index + 1 })}
-                className="h-full w-full object-cover"
-              />
+              <FilePreview file={file} alt={t('photo.preview', { number: index + 1 })} />
               {index === 0 && (
                 <span className="absolute top-1 left-1 rounded bg-primary px-1.5 py-0.5 text-xs text-white">
                   {t('photo.main')}
@@ -81,7 +71,7 @@ export function ProfileImageUploader({ onUploaded }: ProfileImageUploaderProps) 
                   type="button"
                   className="text-primary underline"
                   aria-label={t('photo.makeMainLabel', { number: index + 1 })}
-                  onClick={() => setFiles((current) => moveToFront(current, index))}
+                  onClick={() => onChange(moveToFront(files, index))}
                 >
                   {t('photo.makeMain')}
                 </button>
@@ -92,7 +82,7 @@ export function ProfileImageUploader({ onUploaded }: ProfileImageUploaderProps) 
                 type="button"
                 className="text-gray-500 underline"
                 aria-label={t('photo.removeLabel', { number: index + 1 })}
-                onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                onClick={() => onChange(files.filter((_, i) => i !== index))}
               >
                 {t('photo.remove')}
               </button>
@@ -114,27 +104,36 @@ export function ProfileImageUploader({ onUploaded }: ProfileImageUploaderProps) 
         )}
       </ul>
       <input
+        ref={inputRef}
         id={inputId}
         type="file"
         accept={PROFILE_IMAGE_RULE.types.join(',')}
         multiple
         aria-describedby={`${inputId}-hint`}
+        aria-invalid={error ? true : undefined}
         className="sr-only"
         onChange={addFiles}
       />
 
-      {showError && error && (
+      {error && (
         <p role="alert" className="text-sm text-red-600">
-          {t(`photo.error.${error}`, {
-            min: PROFILE_IMAGE_RULE.min,
-            max: PROFILE_IMAGE_RULE.max,
-          })}
+          {t(`photo.error.${error}`, { min: PROFILE_IMAGE_RULE.min, max: PROFILE_IMAGE_RULE.max })}
         </p>
       )}
-
-      <Button fullWidth loading={upload.isPending} onClick={() => void submit()}>
-        {t('photo.upload', { count: files.length })}
-      </Button>
     </div>
   );
+}
+
+/**
+ * 고른 파일 미리보기. 임시 주소(`blob:`)를 만들고, 화면에서 빠지면 메모리에서 지운다.
+ * 주소를 만들고 지우는 일을 한 effect 에서 해서, 다시 그려져도(StrictMode 포함) 지운 주소를 쓰지 않는다.
+ */
+function FilePreview({ file, alt }: { file: File; alt: string }) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    if (imgRef.current) imgRef.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return <img ref={imgRef} alt={alt} className="h-full w-full object-cover" />;
 }

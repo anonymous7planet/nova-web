@@ -8,17 +8,28 @@ import { tokenStore } from '@/shared/auth/tokenStore';
 import { tokenInfo } from '@/test/msw/fixtures';
 import SignupPage from './SignupPage';
 
-// 가입 폼은 따로 테스트하므로, 여기서는 "가입 성공" 만 흉내 낸다
+// 가입 폼은 따로 테스트하므로, 여기서는 "가입 성공" 과 "사진까지 완료" 만 흉내 낸다
 vi.mock('@/features/signup', () => ({
-  SignupForm: ({ onSuccess }: { onSuccess: (response: unknown) => void }) => (
-    <button
-      type="button"
-      onClick={() =>
-        onSuccess({ email: 'new@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo() })
-      }
-    >
-      가입 성공
-    </button>
+  SignupForm: ({
+    onSignedUp,
+    onComplete,
+  }: {
+    onSignedUp: (response: unknown) => void;
+    onComplete: () => void;
+  }) => (
+    <>
+      <button
+        type="button"
+        onClick={() =>
+          onSignedUp({ email: 'new@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo() })
+        }
+      >
+        가입 성공
+      </button>
+      <button type="button" onClick={onComplete}>
+        사진 완료
+      </button>
+    </>
   ),
 }));
 
@@ -26,7 +37,6 @@ function renderAt(path: string) {
   const router = createMemoryRouter(
     [
       { path: '/signup', element: <SignupPage /> },
-      { path: '/me/photos', element: <p>사진 화면</p> },
       { path: '/', element: <p>홈 화면</p> },
     ],
     { initialEntries: [path] },
@@ -45,13 +55,16 @@ describe('SignupPage', () => {
     useAuthStore.getState().signOut();
   });
 
-  it('가입하면 바로 로그인되고 사진 올리기 화면(from=signup)으로 간다', async () => {
+  it('가입하면 바로 로그인되지만, 사진을 다 올릴 때까지 가입 화면에 머문다', async () => {
     const router = renderAt('/signup');
     await userEvent.click(screen.getByRole('button', { name: '가입 성공' }));
 
-    expect(await screen.findByText('사진 화면')).toBeInTheDocument();
-    expect(router.state.location.search).toBe('?from=signup');
     expect(useAuthStore.getState().status).toBe('authenticated');
+    expect(router.state.location.pathname).toBe('/signup');
+    expect(screen.queryByRole('link', { name: '로그인' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: '사진 완료' }));
+    expect(await screen.findByText('홈 화면')).toBeInTheDocument();
     expect(useAuthStore.getState().user?.name).toBe('홍길동');
     expect(tokenStore.getAccessToken()).toBeTruthy();
   });
