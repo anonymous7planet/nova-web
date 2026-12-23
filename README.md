@@ -608,22 +608,23 @@ tAuth('login.title'); // 로그인
 import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 ```
 
-| 파일            | 하는 일              |
-| --------------- | -------------------- |
-| 🔤 `string`     | 빈 값·자르기·가리기  |
-| 🔢 `number`     | 쉼표·통화·퍼센트     |
-| 📅 `date`       | 날짜 형식·"5분 전"   |
-| ✅ `validation` | 이메일·폰·비번 검사  |
-| 💾 `storage`    | 브라우저 저장소      |
-| 🧱 `object`     | 빈 값·pick·omit      |
-| 📚 `array`      | 묶기·나누기·정렬     |
-| 🔢 `pagination` | 페이지 번호 계산     |
-| ⏱️ `async`      | 지연·debounce·재시도 |
-| 🔗 `url`        | 쿼리 문자열          |
-| 📎 `file`       | 다운로드·확장자      |
-| 🏷️ `code`       | 코드 Enum            |
-| 📱 `device`     | OS 확인·UUID         |
-| 🎨 `cn`         | 클래스 합치기        |
+| 파일            | 하는 일                    |
+| --------------- | -------------------------- |
+| 🔤 `string`     | 빈 값·자르기·가리기        |
+| 🔢 `number`     | 쉼표·통화·퍼센트           |
+| 📅 `date`       | 날짜 형식·"5분 전"         |
+| ✅ `validation` | 이메일·폰·비번 검사        |
+| 💾 `storage`    | 브라우저 저장소            |
+| 🧱 `object`     | 빈 값·pick·omit            |
+| 📚 `array`      | 묶기·나누기·정렬           |
+| 🔢 `pagination` | 페이지 번호 계산           |
+| 🌳 `codeTree`   | 나무 모양 코드 찾기·펼치기 |
+| ⏱️ `async`      | 지연·debounce·재시도       |
+| 🔗 `url`        | 쿼리 문자열                |
+| 📎 `file`       | 다운로드·확장자            |
+| 🏷️ `code`       | 코드 Enum                  |
+| 📱 `device`     | OS 확인·UUID               |
+| 🎨 `cn`         | 클래스 합치기              |
 
 <details>
 <summary>📋 함수 이름 전체 보기</summary>
@@ -638,6 +639,7 @@ import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 | `object`     | `isEmpty` `pick` `omit` `compact` `deepClone` `typedKeys`                                                        |
 | `array`      | `groupBy` `chunk` `uniq` `uniqBy` `sortBy` `range`                                                               |
 | `pagination` | `getPageItems` `ELLIPSIS`                                                                                        |
+| `codeTree`   | `flattenCodeTree` `findCodeInTree` `codePathOf`                                                                  |
 | `async`      | `sleep` `debounce` `throttle` `retry`                                                                            |
 | `url`        | `buildQueryString` `parseQueryString` `joinPath`                                                                 |
 | `file`       | `downloadBlob` `getFileExtension` `isAllowedExtension` `getFileNameFromDisposition`                              |
@@ -666,16 +668,17 @@ GenderCode.options(t); // 셀렉트 옵션
 
 ### 🪝 훅 `@/shared/hooks`
 
-| 훅                      | 용도                                      |
-| ----------------------- | ----------------------------------------- |
-| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경                |
-| 🔘 `useToggle`          | 열기·닫기 상태                            |
-| 💾 `useLocalStorage`    | 새로고침해도 남는 상태                    |
-| 📐 `useMediaQuery`      | 화면 크기 조건                            |
-| 📋 `useCopyToClipboard` | 클립보드 복사                             |
-| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜                     |
-| 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용, 화면 언어로) |
-| 🌐 `useCodeLanguage`    | 코드 조회에 쓰는 현재 언어                |
+| 훅                      | 용도                                            |
+| ----------------------- | ----------------------------------------------- |
+| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경                      |
+| 🔘 `useToggle`          | 열기·닫기 상태                                  |
+| 💾 `useLocalStorage`    | 새로고침해도 남는 상태                          |
+| 📐 `useMediaQuery`      | 화면 크기 조건                                  |
+| 📋 `useCopyToClipboard` | 클립보드 복사                                   |
+| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜                           |
+| 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용, 화면 언어로)       |
+| 🌳 `useGroupCodes`      | DB 공통 코드 그룹 (하위 코드 포함, 화면 언어로) |
+| 🌐 `useCodeLanguage`    | 코드 조회에 쓰는 현재 언어                      |
 
 ### 🎨 UI `@/shared/ui`
 

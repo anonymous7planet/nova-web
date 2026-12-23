@@ -7,6 +7,7 @@ export * from './array';
 export * from './async';
 export * from './cn';
 export * from './code';
+export * from './codeTree';
 export * from './date';
 export * from './device';
 export * from './file';

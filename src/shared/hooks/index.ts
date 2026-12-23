@@ -8,6 +8,7 @@ export * from './useDebounce';
 export * from './useCodeLanguage';
 export * from './useEnumCodes';
 export * from './useFormatter';
+export * from './useGroupCodes';
 export * from './useLocalStorage';
 export * from './useMediaQuery';
 export * from './useToggle';
