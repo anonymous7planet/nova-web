@@ -6,13 +6,6 @@ import { dialog, useDialogStore } from './dialogStore';
 describe('DialogHost', () => {
   beforeEach(() => {
     useDialogStore.setState({ queue: [] });
-    // jsdom 은 <dialog> 의 showModal/close 를 지원하지 않는다
-    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
-      this.open = false;
-    };
   });
 
   it('confirm: 확인을 누르면 true', async () => {

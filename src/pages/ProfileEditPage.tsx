@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { ProfileEditForm, useMyInfo } from '@/features/profile';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Spinner } from '@/shared/ui/Spinner';
+import { Card } from '@/shared/ui/Card';
 
 export default function ProfileEditPage() {
   const { t } = useTranslation();
@@ -21,7 +22,7 @@ export default function ProfileEditPage() {
       {isPending && <Spinner size="lg" className="mx-auto my-8" />}
       {isError && <ErrorState onRetry={() => void refetch()} />}
       {info && (
-        <div className="rounded-xl bg-white p-5 shadow-sm">
+        <Card>
           <ProfileEditForm
             info={info}
             onSuccess={() => {
@@ -30,7 +31,7 @@ export default function ProfileEditPage() {
             }}
             onCancel={() => void navigate('/me')}
           />
-        </div>
+        </Card>
       )}
     </section>
   );

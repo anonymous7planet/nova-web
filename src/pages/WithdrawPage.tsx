@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { WithdrawForm } from '@/features/account';
+import { Card } from '@/shared/ui/Card';
 
 export default function WithdrawPage() {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ export default function WithdrawPage() {
   return (
     <section className="mx-auto flex w-full max-w-md flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('account.withdraw.title')}</h1>
-      <div className="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm">
+      <Card className="flex flex-col gap-4">
         <ul className="list-disc space-y-1 rounded-md bg-red-50 p-3 pl-7 text-sm text-red-700">
           <li>{t('account.withdraw.notice1')}</li>
           <li>{t('account.withdraw.notice2')}</li>
@@ -27,7 +28,7 @@ export default function WithdrawPage() {
           }}
           onCancel={() => void navigate('/me')}
         />
-      </div>
+      </Card>
     </section>
   );
 }

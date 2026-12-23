@@ -5,7 +5,6 @@
  * - 프로필 수정, 사진 관리 바로가기
  * - 계정: 비밀번호 변경, 이 기기 로그아웃, 모든 기기 로그아웃(확인 창), 회원 탈퇴
  */
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { GenderCode, useLogout, useLogoutAll } from '@/features/auth';
@@ -13,19 +12,11 @@ import { ProfilePhotoGrid } from '@/features/photo';
 import { useMyInfo } from '@/features/profile';
 import { Button } from '@/shared/ui/Button';
 import { buttonVariants } from '@/shared/ui/buttonVariants';
+import { Card } from '@/shared/ui/Card';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Spinner } from '@/shared/ui/Spinner';
 import { formatPhone } from '@/shared/utils/string';
-
-function Card({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="flex flex-col gap-3 rounded-xl bg-white p-5 shadow-sm">
-      <h2 className="text-sm font-semibold text-gray-500">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 export default function MyPage() {
   const { t } = useTranslation();
@@ -55,62 +46,68 @@ export default function MyPage() {
 
       {info && (
         <>
-          <Card title={t('me.photos')}>
-            <ProfilePhotoGrid />
-            <Link to="/me/photos" className={buttonVariants({ variant: 'outline' })}>
-              {t('me.managePhotos')}
-            </Link>
+          <Card as="section" title={t('me.photos')}>
+            <div className="flex flex-col gap-3">
+              <ProfilePhotoGrid />
+              <Link to="/me/photos" className={buttonVariants({ variant: 'outline' })}>
+                {t('me.managePhotos')}
+              </Link>
+            </div>
           </Card>
 
-          <Card title={t('me.profile')}>
-            <div>
-              <p className="text-lg font-semibold">{info.nickname}</p>
-              <p className="truncate text-sm text-gray-500">{info.account.email}</p>
+          <Card as="section" title={t('me.profile')}>
+            <div className="flex flex-col gap-3">
+              <div>
+                <p className="text-lg font-semibold">{info.nickname}</p>
+                <p className="truncate text-sm text-gray-500">{info.account.email}</p>
+              </div>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                <dt className="text-gray-500">{t('me.name')}</dt>
+                <dd>{info.account.name}</dd>
+                <dt className="text-gray-500">{t('me.phoneNumber')}</dt>
+                <dd>{formatPhone(info.account.phoneNumber)}</dd>
+                <dt className="text-gray-500">{t('me.birthDate')}</dt>
+                <dd>{info.birthDate}</dd>
+                <dt className="text-gray-500">{t('me.gender')}</dt>
+                <dd>{gender ? t(gender.labelKey) : '-'}</dd>
+                <dt className="text-gray-500">{t('me.address')}</dt>
+                <dd>
+                  {info.account.city} {info.account.district}
+                </dd>
+              </dl>
+              <Link to="/me/edit" className={buttonVariants({ variant: 'outline' })}>
+                {t('profile.title')}
+              </Link>
             </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-gray-500">{t('me.name')}</dt>
-              <dd>{info.account.name}</dd>
-              <dt className="text-gray-500">{t('me.phoneNumber')}</dt>
-              <dd>{formatPhone(info.account.phoneNumber)}</dd>
-              <dt className="text-gray-500">{t('me.birthDate')}</dt>
-              <dd>{info.birthDate}</dd>
-              <dt className="text-gray-500">{t('me.gender')}</dt>
-              <dd>{gender ? t(gender.labelKey) : '-'}</dd>
-              <dt className="text-gray-500">{t('me.address')}</dt>
-              <dd>
-                {info.account.city} {info.account.district}
-              </dd>
-            </dl>
-            <Link to="/me/edit" className={buttonVariants({ variant: 'outline' })}>
-              {t('profile.title')}
-            </Link>
           </Card>
         </>
       )}
 
-      <Card title={t('me.security')}>
-        <Link to="/me/password" className={buttonVariants({ variant: 'outline' })}>
-          {t('account.password.title')}
-        </Link>
-        <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
-          <p className="text-sm text-gray-600">{t('me.logoutDesc')}</p>
-          <Button
-            variant="outline"
-            loading={logout.isPending}
-            onClick={() => logout.mutate(undefined, { onSettled: goLogin })}
-          >
-            {t('nav.logout')}
-          </Button>
-        </div>
-        <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
-          <p className="text-sm text-gray-600">{t('me.logoutAllDesc')}</p>
-          <Button
-            variant="danger"
-            loading={logoutAll.isPending}
-            onClick={() => void handleLogoutAll()}
-          >
-            {t('me.logoutAll')}
-          </Button>
+      <Card as="section" title={t('me.security')}>
+        <div className="flex flex-col gap-3">
+          <Link to="/me/password" className={buttonVariants({ variant: 'outline' })}>
+            {t('account.password.title')}
+          </Link>
+          <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
+            <p className="text-sm text-gray-600">{t('me.logoutDesc')}</p>
+            <Button
+              variant="outline"
+              loading={logout.isPending}
+              onClick={() => logout.mutate(undefined, { onSettled: goLogin })}
+            >
+              {t('nav.logout')}
+            </Button>
+          </div>
+          <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
+            <p className="text-sm text-gray-600">{t('me.logoutAllDesc')}</p>
+            <Button
+              variant="danger"
+              loading={logoutAll.isPending}
+              onClick={() => void handleLogoutAll()}
+            >
+              {t('me.logoutAll')}
+            </Button>
+          </div>
         </div>
       </Card>
 

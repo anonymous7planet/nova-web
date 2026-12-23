@@ -8,13 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { FindEmailForm } from '@/features/recovery';
 import { buttonVariants } from '@/shared/ui/buttonVariants';
+import { Card } from '@/shared/ui/Card';
 
 export default function FindEmailPage() {
   const { t } = useTranslation('auth');
   const [maskedEmail, setMaskedEmail] = useState<string | null>(null);
 
   return (
-    <section className="mx-auto mt-8 w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
+    <Card as="section" padding="lg" className="mx-auto mt-8 w-full max-w-sm">
       <h1 className="mb-2 text-2xl font-bold">{t('findEmail.title')}</h1>
       {maskedEmail === null ? (
         <>
@@ -43,6 +44,6 @@ export default function FindEmailPage() {
           {t('recovery.backToLogin')}
         </Link>
       </p>
-    </section>
+    </Card>
   );
 }

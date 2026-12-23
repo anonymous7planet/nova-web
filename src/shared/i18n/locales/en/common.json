@@ -185,7 +185,8 @@
     "show": "Show password"
   },
   "state": {
-    "loadFailed": "Couldn't load the information."
+    "loadFailed": "Couldn't load the information.",
+    "empty": "Nothing to show."
   },
   "account": {
     "password": {
@@ -212,5 +213,11 @@
       "confirmMessage": "This can't be undone.",
       "done": "Your account has been deleted. Thank you for using our service."
     }
+  },
+  "pagination": {
+    "label": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}"
   }
 }

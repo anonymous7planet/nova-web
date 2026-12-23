@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { savedEmail } from '@/features/auth';
 import { ResetPasswordForm } from '@/features/recovery';
+import { Card } from '@/shared/ui/Card';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation('auth');
@@ -17,7 +18,7 @@ export default function ResetPasswordPage() {
   const [defaultEmail] = useState(() => savedEmail.get() ?? '');
 
   return (
-    <section className="mx-auto mt-8 w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
+    <Card as="section" padding="lg" className="mx-auto mt-8 w-full max-w-sm">
       <h1 className="mb-2 text-2xl font-bold">{t('resetPassword.title')}</h1>
       {sentTo === null ? (
         <>
@@ -36,6 +37,6 @@ export default function ResetPasswordPage() {
           {t('recovery.backToLogin')}
         </Link>
       </p>
-    </section>
+    </Card>
   );
 }
