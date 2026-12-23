@@ -254,6 +254,24 @@ describe('SignupForm', () => {
     expect(replacePhotos.mock.calls[1]?.[0]).toHaveLength(3);
   });
 
+  it('비밀번호·비밀번호 확인 칸은 보기 버튼으로 입력한 글자를 볼 수 있다', async () => {
+    const { user } = renderWithProviders(<SignupForm />);
+    const password = screen.getByLabelText(/^비밀번호\s*\*/);
+    const confirm = screen.getByLabelText(/^비밀번호 확인/);
+    const [showPassword, showConfirm] = screen.getAllByRole('button', { name: '비밀번호 보기' });
+    expect(password).toHaveAttribute('type', 'password');
+    expect(confirm).toHaveAttribute('type', 'password');
+
+    await user.click(showPassword!);
+    expect(password).toHaveAttribute('type', 'text');
+    expect(showPassword).toHaveAttribute('aria-pressed', 'true');
+    // 칸마다 따로 동작한다
+    expect(confirm).toHaveAttribute('type', 'password');
+
+    await user.click(showConfirm!);
+    expect(confirm).toHaveAttribute('type', 'text');
+  });
+
   it('"이전" 으로 돌아가도 입력한 값이 남아 있다', async () => {
     const { user } = renderWithProviders(<SignupForm />);
 

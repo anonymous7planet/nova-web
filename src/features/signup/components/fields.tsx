@@ -15,6 +15,7 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { FormField } from '@/shared/ui/FormField';
 import { Input } from '@/shared/ui/Input';
+import { PasswordInput } from '@/shared/ui/PasswordInput';
 import { RadioGroup } from '@/shared/ui/RadioGroup';
 import { useEnumCodes } from '@/shared/hooks/useEnumCodes';
 import { Select, type SelectOption } from '@/shared/ui/Select';
@@ -56,16 +57,23 @@ export function TextField<N extends SignupField>({
 }: BaseFieldProps<N> & Omit<InputHTMLAttributes<HTMLInputElement>, 'name'>) {
   const { register } = useFormContext<SignupFormValues>();
   const { label, error } = useFieldMeta(name);
+  const { type, ...restProps } = inputProps;
+  const controlProps = {
+    id: name,
+    invalid: !!error,
+    'aria-describedby': hint ? `${name}-hint` : undefined,
+    ...restProps,
+    ...register(name, registerOptions),
+  };
 
   return (
     <FormField label={label} htmlFor={name} error={error} required={required}>
-      <Input
-        id={name}
-        invalid={!!error}
-        aria-describedby={hint ? `${name}-hint` : undefined}
-        {...inputProps}
-        {...register(name, registerOptions)}
-      />
+      {/* 비밀번호 칸은 보기/숨기기 버튼이 있는 공통 PasswordInput 을 쓴다 */}
+      {type === 'password' ? (
+        <PasswordInput {...controlProps} />
+      ) : (
+        <Input type={type} {...controlProps} />
+      )}
       <Hint id={`${name}-hint`}>{hint}</Hint>
     </FormField>
   );

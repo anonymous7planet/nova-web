@@ -3,8 +3,8 @@
  */
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { PasswordChangeForm } from '@/features/account';
-import { dialog } from '@/shared/ui/dialog/dialogStore';
 
 export default function PasswordChangePage() {
   const { t } = useTranslation();
@@ -16,7 +16,7 @@ export default function PasswordChangePage() {
       <div className="rounded-xl bg-white p-5 shadow-sm">
         <PasswordChangeForm
           onSuccess={() => {
-            void dialog.alert({ message: t('account.password.done') });
+            toast.success(t('account.password.done'));
             void navigate('/me', { replace: true });
           }}
           onCancel={() => void navigate('/me')}
