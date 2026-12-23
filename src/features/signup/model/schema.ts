@@ -10,6 +10,7 @@
 import dayjs from 'dayjs';
 import { z } from 'zod';
 import { GenderCode } from '@/features/auth';
+import { validateProfileImages } from '@/features/photo';
 import { toYesNo, YesNoCode } from '@/shared/api/codes';
 import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
@@ -144,6 +145,13 @@ export const signupSchema = z
     // 주소·프로필 (수정 화면과 같은 규칙)
     ...profileShape,
 
+    // 프로필 사진 3~5장 (서버로는 가입 뒤 사진 API 로 따로 보낸다)
+    // 오류 문구 대신 오류 종류(count·type·size)를 넣고, 사진 고르기 칸이 번역해 보여 준다
+    photos: z.array(z.custom<File>((value) => value instanceof File)).superRefine((files, ctx) => {
+      const error = validateProfileImages(files);
+      if (error) ctx.addIssue({ code: 'custom', message: error });
+    }),
+
     // 약관 동의 (위치기반·마케팅은 선택)
     isTermsAgreed: requiredAgreement,
     isPrivacyAgreed: requiredAgreement,
@@ -206,6 +214,7 @@ export const SIGNUP_DEFAULT_VALUES: SignupFormValues = {
   siblingOrder: '',
   hobbies: [],
   introductions: [{ title: '', content: '' }],
+  photos: [],
   isTermsAgreed: false,
   isPrivacyAgreed: false,
   isLocationAgreed: false,
@@ -264,6 +273,10 @@ export const SIGNUP_STEPS = [
   {
     key: 'intro',
     fields: ['hobbies', 'introductions'],
+  },
+  {
+    key: 'photo',
+    fields: ['photos'],
   },
   {
     key: 'agreement',

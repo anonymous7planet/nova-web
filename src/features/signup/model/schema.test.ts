@@ -45,6 +45,7 @@ export const VALID_VALUES: SignupFormValues = {
   siblingOrder: 'FIRST',
   hobbies: ['TRAVEL', 'MOVIE'],
   introductions: [{ title: ' 안녕하세요 ', content: '반갑습니다.' }],
+  photos: ['a.jpg', 'b.jpg', 'c.jpg'].map((name) => new File(['x'], name, { type: 'image/jpeg' })),
   isTermsAgreed: true,
   isPrivacyAgreed: true,
   isLocationAgreed: true,
@@ -175,9 +176,37 @@ describe('signupSchema', () => {
   });
 });
 
+describe('signupSchema 프로필 사진', () => {
+  const photo = (name: string) => new File(['x'], name, { type: 'image/jpeg' });
+
+  it.each([0, 2])('사진 %i장 → 개수 오류', (count) => {
+    const photos = Array.from({ length: count }, (_, i) => photo(`${i}.jpg`));
+    const result = signupSchema.safeParse({ ...VALID_VALUES, photos });
+    expect(result.error?.issues[0]).toMatchObject({ path: ['photos'], message: 'count' });
+  });
+
+  it.each([3, 5])('사진 %i장 → 통과', (count) => {
+    const photos = Array.from({ length: count }, (_, i) => photo(`${i}.jpg`));
+    expect(signupSchema.safeParse({ ...VALID_VALUES, photos }).success).toBe(true);
+  });
+
+  it('JPEG·PNG 가 아니면 형식 오류', () => {
+    const gif = new File(['x'], 'a.gif', { type: 'image/gif' });
+    const result = signupSchema.safeParse({
+      ...VALID_VALUES,
+      photos: [photo('a.jpg'), photo('b.jpg'), gif],
+    });
+    expect(result.error?.issues[0]).toMatchObject({ path: ['photos'], message: 'type' });
+  });
+
+  it('가입 요청에는 사진을 넣지 않는다 (사진은 가입 뒤 사진 API 로 따로 보낸다)', () => {
+    expect(toSignupRequest(VALID_VALUES)).not.toHaveProperty('photos');
+  });
+});
+
 describe('SIGNUP_STEPS', () => {
-  it('여섯 단계의 칸을 합치면 폼의 모든 칸과 같다 (빠뜨린 칸이 없다)', () => {
-    expect(SIGNUP_STEPS).toHaveLength(6);
+  it('일곱 단계의 칸을 합치면 폼의 모든 칸과 같다 (빠뜨린 칸이 없다)', () => {
+    expect(SIGNUP_STEPS).toHaveLength(7);
     const stepFields = SIGNUP_STEPS.flatMap((step) => step.fields).toSorted();
     expect(stepFields).toEqual(Object.keys(SIGNUP_DEFAULT_VALUES).toSorted());
   });
@@ -192,7 +221,8 @@ describe('SIGNUP_STEPS', () => {
     ['hobbies', 4],
     ['introductions.0.title', 4],
     ['introductions[1].content', 4],
-    ['isTermsAgreed', 5],
+    ['photos', 5],
+    ['isTermsAgreed', 6],
     ['unknown', -1],
   ])('findStepIndex(%s) → %i', (field, expected) => {
     expect(findStepIndex(field)).toBe(expected);

@@ -44,3 +44,7 @@ if (!window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList;
 }
+
+// 사진 미리보기 주소: 테스트 환경에서는 jsdom File 을 읽지 못하므로 파일 이름으로 가짜 주소를 만든다
+URL.createObjectURL = (blob: Blob) => `blob:${(blob as File).name ?? 'file'}`;
+URL.revokeObjectURL = () => {};

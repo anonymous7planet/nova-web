@@ -1,7 +1,8 @@
 /**
  * 테스트용 내 정보·사진 데이터 (nova-api `MyInfoResponse`, `ImageResponse` 형식)
  */
-import type { MyInfo, ProfileImage } from '@/features/profile';
+import type { ProfileImage } from '@/features/photo';
+import type { MyInfo } from '@/features/profile';
 
 export function myInfo(overrides: Partial<MyInfo> = {}): MyInfo {
   return {

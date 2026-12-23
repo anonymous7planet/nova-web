@@ -1,6 +1,8 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { http as mock, HttpResponse } from 'msw';
+import type { MockInstance } from 'vitest';
+import { profileImageApi } from '@/features/photo';
 import * as errorHandler from '@/shared/api/errorHandler';
 import { API } from '@/test/msw/handlers';
 import { fail, ok, tokenInfo } from '@/test/msw/fixtures';
@@ -101,12 +103,29 @@ async function goToIntro(user: UserEvent) {
   await screen.findByText('5. 관심사·소개');
 }
 
-/** 1~5단계를 채우고 약관 단계로 간다 */
-async function fillUntilAgreement(user: UserEvent) {
+const jpg = (name: string) => new File([new Uint8Array(10)], name, { type: 'image/jpeg' });
+const fileInput = () => document.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+/** 1~5단계를 채우고 사진 단계로 간다 */
+async function goToPhoto(user: UserEvent) {
   await goToIntro(user);
   await fillIntro(user);
   await next(user);
-  expect(await screen.findByText('6. 약관 동의')).toHaveAttribute('aria-current', 'step');
+  expect(await screen.findByText('6. 프로필 사진')).toHaveAttribute('aria-current', 'step');
+}
+
+/** 1~6단계를 채우고(사진 3장) 약관 단계로 간다 */
+async function fillUntilAgreement(user: UserEvent) {
+  await goToPhoto(user);
+  await user.upload(fileInput(), [jpg('a.jpg'), jpg('b.jpg'), jpg('c.jpg')]);
+  await next(user);
+  expect(await screen.findByText('7. 약관 동의')).toHaveAttribute('aria-current', 'step');
+}
+
+/** 약관 전체 동의 후 가입하기 */
+async function agreeAndSubmit(user: UserEvent) {
+  await user.click(screen.getByRole('checkbox', { name: '전체 동의' }));
+  await user.click(screen.getByRole('button', { name: '가입하기' }));
 }
 
 /** 라디오 묶음 안에서 찾기 (흡연·음주 둘 다 "예/아니오" 라서) */
@@ -116,6 +135,13 @@ const radioIn = (groupName: string, optionName: string) =>
   });
 
 describe('SignupForm', () => {
+  // 사진 올리기는 공통 사진 API 를 흉내 낸다 (multipart 전송 자체는 shared/api/http.test.ts 에서 검사)
+  let replacePhotos: MockInstance<typeof profileImageApi.replace>;
+  beforeEach(() => {
+    replacePhotos = vi.spyOn(profileImageApi, 'replace').mockResolvedValue([]);
+  });
+  afterEach(() => replacePhotos.mockRestore());
+
   it('비어 있는 채로 "다음" 을 누르면 1단계에 머물며 오류를 보여 준다', async () => {
     const { user } = renderWithProviders(<SignupForm />);
 
@@ -126,10 +152,18 @@ describe('SignupForm', () => {
     expect(screen.getByText('1. 계정 정보')).toHaveAttribute('aria-current', 'step');
   });
 
-  it('여섯 단계를 채워 가입하면 nova-api 형식으로 보내고 로그인 응답으로 onSuccess 를 부른다', async () => {
+  it('일곱 단계를 채워 가입하면 가입 → 로그인 → 고른 사진 올리기 순서로 진행한다', async () => {
     const captured = captureSignup();
-    const onSuccess = vi.fn();
-    const { user } = renderWithProviders(<SignupForm onSuccess={onSuccess} />);
+    const order: string[] = [];
+    const onSignedUp = vi.fn((_response: unknown) => order.push('signedUp'));
+    const onComplete = vi.fn(() => order.push('complete'));
+    replacePhotos.mockImplementation(async () => {
+      order.push('upload');
+      return [];
+    });
+    const { user } = renderWithProviders(
+      <SignupForm onSignedUp={onSignedUp} onComplete={onComplete} />,
+    );
 
     await fillUntilAgreement(user);
 
@@ -141,8 +175,17 @@ describe('SignupForm', () => {
     expect(screen.getByRole('checkbox', { name: /마케팅/ })).toBeChecked();
     await user.click(screen.getByRole('button', { name: '가입하기' }));
 
-    await waitFor(() => expect(onSuccess).toHaveBeenCalled());
-    expect(onSuccess.mock.calls[0]?.[0]).toMatchObject({
+    await waitFor(() => expect(onComplete).toHaveBeenCalled());
+    // 사진은 로그인(토큰)한 뒤에 올린다
+    expect(order).toEqual(['signedUp', 'upload', 'complete']);
+    expect(replacePhotos.mock.calls[0]?.[0].map((file) => file.name)).toEqual([
+      'a.jpg',
+      'b.jpg',
+      'c.jpg',
+    ]);
+    // 사진은 가입 요청에 넣지 않는다
+    expect(captured.body).not.toHaveProperty('photos');
+    expect(onSignedUp.mock.calls[0]?.[0]).toMatchObject({
       email: 'new@nova.com',
       tokenInfo: { accessToken: expect.any(String) },
     });
@@ -170,6 +213,45 @@ describe('SignupForm', () => {
       isTermsAgreed: 'Y',
       isMarketingAgreed: 'Y',
     });
+  });
+
+  it('사진 단계는 3장 미만이면 다음으로 갈 수 없다', async () => {
+    const { user } = renderWithProviders(<SignupForm />);
+    await goToPhoto(user);
+
+    await next(user);
+    expect(await screen.findByText('사진을 3~5장 골라 주세요.')).toBeInTheDocument();
+
+    await user.upload(fileInput(), [jpg('a.jpg'), jpg('b.jpg')]);
+    await next(user);
+    expect(screen.getByText('6. 프로필 사진')).toHaveAttribute('aria-current', 'step');
+
+    // 3장이 되면 오류가 바로 사라진다
+    await user.upload(fileInput(), [jpg('c.jpg')]);
+    await waitFor(() =>
+      expect(screen.queryByText('사진을 3~5장 골라 주세요.')).not.toBeInTheDocument(),
+    );
+  });
+
+  it('가입 후 사진 올리기만 실패하면 이 화면에서 고른 사진으로 다시 올린다', async () => {
+    captureSignup();
+    const onComplete = vi.fn();
+    replacePhotos.mockRejectedValueOnce(new Error('network'));
+    const { user } = renderWithProviders(<SignupForm onComplete={onComplete} />);
+
+    await fillUntilAgreement(user);
+    await agreeAndSubmit(user);
+
+    expect(
+      await screen.findByText(/가입은 완료되었지만 사진을 올리지 못했습니다/),
+    ).toBeInTheDocument();
+    expect(onComplete).not.toHaveBeenCalled();
+    expect(screen.getAllByRole('img')).toHaveLength(3);
+
+    await user.click(screen.getByRole('button', { name: '사진 다시 올리기' }));
+    await waitFor(() => expect(onComplete).toHaveBeenCalled());
+    expect(replacePhotos).toHaveBeenCalledTimes(2);
+    expect(replacePhotos.mock.calls[1]?.[0]).toHaveLength(3);
   });
 
   it('"이전" 으로 돌아가도 입력한 값이 남아 있다', async () => {

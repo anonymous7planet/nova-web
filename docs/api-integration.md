@@ -225,19 +225,20 @@ POST /api/auth/v1/login
 
 ### 회원가입
 
-`POST /api/auth/v1/signup` (토큰 불필요). 화면: `/signup`(5단계), 코드: `src/features/signup/`
+`POST /api/auth/v1/signup` (토큰 불필요). 화면: `/signup`(7단계), 코드: `src/features/signup/`
 
 | 항목      | 내용                                                                                                                              |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 요청 형식 | `MemberSignupDto.SignupRequest`와 1:1 (`model/types.ts`)                                                                          |
-| 단계      | ① 계정·연락처 → ② 기본 프로필 → ③ 학력·직업·생활 → ④ 결혼·가족·관심사·자기소개 → ⑤ 약관 (`SIGNUP_STEPS`)                          |
+| 단계      | ① 계정·연락처 → ② 기본 프로필 → ③ 학력·직업 → ④ 생활·가족 → ⑤ 관심사·자기소개 → ⑥ 프로필 사진(3~5장) → ⑦ 약관 (`SIGNUP_STEPS`)    |
 | 코드 값   | `"M"`, `"A+"`, `"Y"` 처럼 **코드 값**으로 보냄. 체형·소득·결혼 여부·결혼 계획·형제 순서·관심사는 서버에서 받음 (아래 "서버 코드") |
 | 휴대폰    | 숫자만 보냄 (`010-1234-5678` → `01012345678`, 서버 규칙에 하이픈 없음)                                                            |
 | 비밀번호  | `nova-core` `RegexUtils.PASSWORD_REGEX`와 같은 규칙 (`shared/utils/validation.ts`)                                                |
 | 본인인증  | CI 필수. 업체 연동 전이라 개발 환경에서만 임시 값 생성 (`api/identityVerification.ts`)                                            |
 | 선택 항목 | 학교(초·중·고·대)·전공, 위치기반·마케팅 동의. 비운 글자 칸은 `null`로 보냄                                                        |
 | 목록 항목 | 관심사 1~5개(같은 값은 한 번만), 자기소개 1~3개(제목 100자, 내용 1000자). 서버 오류 `introductions[0].title`은 그 칸에 표시       |
-| 가입 후   | 응답이 **로그인 응답과 같음**(토큰 포함) → 바로 로그인하고 사진 올리기(`/me/photos?from=signup`)로 이동. 사진은 나중에 올려도 됨  |
+| 가입하기  | 요청 2번: ① 가입(사진 제외) → 응답이 **로그인 응답과 같음**(토큰 포함)이라 바로 로그인 ② 고른 사진을 공통 사진 API로 올림 → 홈    |
+| 사진 실패 | 계정은 이미 생겼으므로 가입 화면에 남아 고른 사진으로 "사진 다시 올리기" (`SignupForm`)                                           |
 | 중복      | 이메일·CI `AUTH-409-01`, 휴대폰 `AUTH-409-02`, 닉네임 `AUTH-409-03` → 서버 문구로 경고창                                          |
 
 ### 서버 코드
@@ -251,7 +252,9 @@ POST /api/auth/v1/login
 
 ### 프로필 사진
 
-`PUT·GET /api/auth/v1/members/me/profile-images` (토큰 필요). 화면: `/me`(보기), `/me/photos`(보기·올리기), 코드: `src/features/profile/`
+`PUT·GET /api/auth/v1/members/me/profile-images` (토큰 필요). 화면: `/signup`(가입 때 고르기), `/me`(보기), `/me/photos`(보기·올리기), 코드: `src/features/photo/`
+
+- 파일 업로드 API라 가입과 사진 관리가 함께 씁니다. 그래서 가입 API와 나뉘어 있습니다.
 
 - 3~5장을 `multipart/form-data`의 `files`로 보내 **전체 교체**합니다. 보낸 순서가 노출 순서, 첫 장이 대표입니다.
 - 사진 보기도 토큰이 필요합니다. 목록의 `url`을 `http.download`로 받아 임시 주소(`URL.createObjectURL`)로 보여 줍니다 (`useProfileImage`). 한 번 받은 사진은 다시 받지 않습니다.

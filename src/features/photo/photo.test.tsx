@@ -1,17 +1,12 @@
 import { screen, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/test/render';
 import { profileImageApi } from './api/profileImageApi';
+import { ProfileImagePicker } from './components/ProfileImagePicker';
 import { ProfileImageUploader } from './components/ProfileImageUploader';
 import { moveToFront, PROFILE_IMAGE_RULE, validateProfileImages } from './model/profileImage';
 
 const jpg = (name: string, size = 10) =>
   new File([new Uint8Array(size)], name, { type: 'image/jpeg' });
-
-// jsdom 에는 미리보기 주소 만들기가 없어서 가짜로 둔다
-beforeAll(() => {
-  URL.createObjectURL = vi.fn((file: Blob) => `blob:${(file as File).name}`);
-  URL.revokeObjectURL = vi.fn();
-});
 
 describe('validateProfileImages', () => {
   it('3~5장의 JPEG·PNG 는 통과', () => {
@@ -40,6 +35,32 @@ describe('moveToFront', () => {
   it('고른 항목을 맨 앞으로, 나머지 순서는 유지', () => {
     expect(moveToFront(['a', 'b', 'c'], 2)).toEqual(['c', 'a', 'b']);
     expect(moveToFront(['a', 'b'], 0)).toEqual(['a', 'b']);
+  });
+});
+
+describe('ProfileImagePicker', () => {
+  it('고른 사진마다 미리보기를 만들고, 화면에서 빠지면 임시 주소를 지운다', async () => {
+    const revoke = vi.spyOn(URL, 'revokeObjectURL');
+    const files = [jpg('a.jpg'), jpg('b.jpg')];
+    const { unmount } = renderWithProviders(
+      <ProfileImagePicker files={files} onChange={() => {}} />,
+    );
+
+    await waitFor(() =>
+      expect(screen.getByRole('img', { name: '사진 1 미리보기' })).toHaveAttribute(
+        'src',
+        'blob:a.jpg',
+      ),
+    );
+    expect(screen.getByRole('img', { name: '사진 2 미리보기' })).toHaveAttribute(
+      'src',
+      'blob:b.jpg',
+    );
+
+    unmount();
+    expect(revoke).toHaveBeenCalledWith('blob:a.jpg');
+    expect(revoke).toHaveBeenCalledWith('blob:b.jpg');
+    revoke.mockRestore();
   });
 });
 
