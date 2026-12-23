@@ -38,6 +38,15 @@ export const routes: RouteObject[] = [
       // 누구나 볼 수 있는 화면
       { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
       { path: '/settings', lazy: () => import('@/pages/SettingsPage').then(toRoute) },
+      // 개발 모드에서만 여는 예제 화면 (운영 빌드에는 들어가지 않음)
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: '/examples/list',
+              lazy: () => import('@/pages/ExampleListPage').then(toRoute),
+            },
+          ]
+        : []),
 
       // 로그인해야 볼 수 있는 화면
       {

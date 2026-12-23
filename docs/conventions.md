@@ -42,7 +42,7 @@
 | 여러 화면이 함께 쓰는 값 (로그인 사용자 등) | Zustand                                    |
 | 한 컴포넌트 안의 값                         | `useState`                                 |
 | 폼 입력값                                   | React Hook Form                            |
-| 주소에 남겨야 하는 값 (검색 조건·페이지)    | URL 쿼리 (`useSearchParams`)               |
+| 주소에 남겨야 하는 값 (검색 조건·페이지)    | URL 쿼리 (`useListParams`)                 |
 
 서버 데이터를 Zustand에 복사해 두지 않습니다.
 
@@ -54,9 +54,24 @@
 
 ```ts
 export const noticeApi = {
-  list: (page: number) => http.get<Notice[]>(NOTICE_API.LIST, { params: { page } }),
+  list: (query: NoticeQuery) =>
+    http.get<NovaPagingResponse<Notice>>(NOTICE_API.LIST, { params: query }),
 };
 ```
+
+### 목록 화면
+
+예제: `/examples/list` (개발 모드에서만 열림), 코드: `src/pages/ExampleListPage.tsx`, `src/features/examples/`.
+새 목록 화면은 이 예제를 복사해 이름·필드·API만 바꿉니다.
+
+| 순서 | 할 일                                                                               | 쓰는 것                                          |
+| ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 1    | 검색·필터·정렬·페이지를 **주소 쿼리**에 담기 (새로고침·뒤로 가기 유지)              | `useListParams(기본값)`                          |
+| 2    | 주소에 잘못된 값이 있으면 기본값으로 바꾸기 (`?category=WRONG`)                     | `isXxx()` 검사                                   |
+| 3    | 조건으로 조회, 다시 받는 동안 이전 페이지 유지                                      | `useQuery` + `placeholderData: keepPreviousData` |
+| 4    | 검색어는 입력이 멈추면 반영, 방문 기록은 쌓지 않기                                  | `debounce` + `set(..., { replace: true })`       |
+| 5    | 표·페이지 번호                                                                      | `DataTable`, `Pagination` (페이지는 0부터)       |
+| 6    | 받는 중·빈 목록(조건 초기화 버튼)·오류(다시 시도)·없는 페이지(마지막 페이지로) 처리 | `EmptyState`                                     |
 
 ## 6. 주석
 

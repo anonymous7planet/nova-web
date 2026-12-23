@@ -49,6 +49,25 @@ export default function HomePage() {
               </span>
             </Link>
           </li>
+          {/* 개발 모드에서만 보이는 예제 바로가기 */}
+          {import.meta.env.DEV && (
+            <li>
+              <Link
+                to="/examples/list"
+                className="flex items-center justify-between gap-3 rounded-xl bg-card p-4 shadow-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <span>
+                  <span className="block font-semibold">{t('exampleList.title')}</span>
+                  <span className="block text-sm text-muted-foreground">
+                    {t('exampleList.homeDesc')}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-xl text-primary">
+                  ›
+                </span>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </section>
