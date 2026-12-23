@@ -186,7 +186,8 @@
   },
   "state": {
     "loadFailed": "情報を読み込めませんでした。",
-    "empty": "表示する内容がありません。"
+    "empty": "表示する内容がありません。",
+    "loading": "読み込み中…"
   },
   "account": {
     "password": {

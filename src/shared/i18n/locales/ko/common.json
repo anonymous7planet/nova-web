@@ -186,7 +186,8 @@
   },
   "state": {
     "loadFailed": "정보를 불러오지 못했습니다.",
-    "empty": "표시할 내용이 없습니다."
+    "empty": "표시할 내용이 없습니다.",
+    "loading": "불러오는 중…"
   },
   "account": {
     "password": {

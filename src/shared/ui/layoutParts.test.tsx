@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { Badge } from './Badge';
 import { Card } from './Card';
 import { EmptyState } from './EmptyState';
-import { Skeleton, SkeletonText } from './Skeleton';
+import { Skeleton, SkeletonArea, SkeletonText } from './Skeleton';
 
 describe('Card', () => {
   it('제목을 주면 h2 로 그리고, 그 제목이 영역 이름이 된다', () => {
@@ -74,5 +74,23 @@ describe('Skeleton', () => {
     expect(text?.children).toHaveLength(3);
     // 마지막 줄은 짧게
     expect(text?.lastElementChild).toHaveClass('w-2/3');
+  });
+});
+
+describe('SkeletonArea', () => {
+  it('회색 자리 묶음을 "불러오는 중" 상태로 알린다', () => {
+    const { rerender } = render(
+      <SkeletonArea>
+        <Skeleton className="h-4" />
+      </SkeletonArea>,
+    );
+    expect(screen.getByRole('status', { name: '불러오는 중…' })).toBeInTheDocument();
+
+    rerender(
+      <SkeletonArea label="회원 목록 불러오는 중">
+        <Skeleton className="h-4" />
+      </SkeletonArea>,
+    );
+    expect(screen.getByRole('status', { name: '회원 목록 불러오는 중' })).toBeInTheDocument();
   });
 });

@@ -186,7 +186,8 @@
   },
   "state": {
     "loadFailed": "Couldn't load the information.",
-    "empty": "Nothing to show."
+    "empty": "Nothing to show.",
+    "loading": "Loading…"
   },
   "account": {
     "password": {

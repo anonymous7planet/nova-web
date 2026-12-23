@@ -8,10 +8,11 @@
  * <Skeleton className="h-5 w-32" />
  * <SkeletonText lines={3} />
  *
- * @example
- * <div aria-busy={isPending}>{isPending ? <SkeletonText lines={4} /> : <InfoList />}</div>
+ * @example 화면 읽기 프로그램에 "불러오는 중" 을 알리려면 SkeletonArea 로 감싼다
+ * if (isPending) return <SkeletonArea><SkeletonText lines={4} /></SkeletonArea>;
  */
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 
 export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -40,5 +41,32 @@ export function SkeletonText({ lines = 3, className }: SkeletonTextProps) {
         />
       ))}
     </div>
+  );
+}
+
+export interface SkeletonAreaProps {
+  children: ReactNode;
+  /** 화면 읽기 프로그램이 읽을 문구 (없으면 "불러오는 중…") */
+  label?: string;
+  className?: string;
+}
+
+/**
+ * 회색 자리 묶음. 화면 읽기 프로그램에는 "불러오는 중" 상태로 알린다 (`<output>` = role="status").
+ *
+ * @example
+ * if (isPending) return (
+ *   <SkeletonArea className="flex flex-col gap-4">
+ *     <Skeleton className="h-24" />
+ *     <SkeletonText lines={3} />
+ *   </SkeletonArea>
+ * );
+ */
+export function SkeletonArea({ children, label, className }: SkeletonAreaProps) {
+  const { t } = useTranslation();
+  return (
+    <output aria-label={label ?? t('state.loading')} className={cn('block', className)}>
+      {children}
+    </output>
   );
 }

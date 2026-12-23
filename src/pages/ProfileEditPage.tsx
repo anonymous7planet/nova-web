@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { ProfileEditForm, useMyInfo } from '@/features/profile';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Skeleton, SkeletonArea } from '@/shared/ui/Skeleton';
 import { Card } from '@/shared/ui/Card';
 
 export default function ProfileEditPage() {
@@ -19,7 +19,18 @@ export default function ProfileEditPage() {
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('profile.title')}</h1>
-      {isPending && <Spinner size="lg" className="mx-auto my-8" />}
+      {isPending && (
+        <SkeletonArea>
+          <Card className="flex flex-col gap-5">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="flex flex-col gap-2">
+                <Skeleton className="h-4 w-20" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+            ))}
+          </Card>
+        </SkeletonArea>
+      )}
       {isError && <ErrorState onRetry={() => void refetch()} />}
       {info && (
         <Card>

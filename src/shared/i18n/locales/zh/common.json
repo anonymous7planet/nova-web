@@ -186,7 +186,8 @@
   },
   "state": {
     "loadFailed": "无法加载信息。",
-    "empty": "暂无内容。"
+    "empty": "暂无内容。",
+    "loading": "加载中…"
   },
   "account": {
     "password": {

@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { YesNoCode } from '@/shared/api/codes';
 import { Badge } from '@/shared/ui/Badge';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { Spinner } from '@/shared/ui/Spinner';
+import { Skeleton, SkeletonArea } from '@/shared/ui/Skeleton';
 import { useMyProfileImages, useProfileImage } from '../hooks/useProfileImages';
 import type { ProfileImage } from '../model/profileImage';
 
@@ -19,7 +19,14 @@ export function ProfilePhotoGrid() {
   const { t } = useTranslation('auth');
   const { data: images, isPending, isError, refetch } = useMyProfileImages();
 
-  if (isPending) return <Spinner />;
+  if (isPending)
+    return (
+      <SkeletonArea className="grid grid-cols-3 gap-2">
+        {[0, 1, 2].map((i) => (
+          <Skeleton key={i} className="aspect-square rounded-lg" />
+        ))}
+      </SkeletonArea>
+    );
   if (isError) return <ErrorState onRetry={() => void refetch()} />;
   if (images.length === 0) return <p className="text-sm text-gray-500">{t('photo.empty')}</p>;
 
@@ -41,11 +48,14 @@ function PhotoTile({ image, label }: { image: ProfileImage; label: string }) {
   return (
     <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
       <img ref={imgRef} alt={label} hidden={!isReady} className="size-full object-cover" />
-      {!isReady && (
-        <div className="grid size-full place-items-center text-xs text-gray-400">
-          {isError ? t('photo.loadFailed') : <Spinner size="sm" />}
-        </div>
-      )}
+      {!isReady &&
+        (isError ? (
+          <div className="grid size-full place-items-center text-xs text-gray-400">
+            {t('photo.loadFailed')}
+          </div>
+        ) : (
+          <Skeleton className="size-full rounded-none" />
+        ))}
       {image.isMain === YesNoCode.YES.code && (
         <Badge variant="solid" className="absolute top-1 left-1">
           {t('photo.main')}
