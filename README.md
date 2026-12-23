@@ -234,16 +234,19 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 <details>
 <summary>📋 전체 명령어 보기</summary>
 
-| 명령어                  | 하는 일             |
-| ----------------------- | ------------------- |
-| `npm run preview`       | 빌드 결과 미리 보기 |
-| `npm run typecheck`     | 타입 검사만         |
-| `npm run lint`          | 린트 검사           |
-| `npm run lint:fix`      | 린트 자동 수정      |
-| `npm run format`        | 코드 정렬           |
-| `npm run format:check`  | 정렬 검사만         |
-| `npm run test:run`      | 테스트 한 번 실행   |
-| `npm run test:coverage` | 테스트 + 커버리지   |
+| 명령어                  | 하는 일                          |
+| ----------------------- | -------------------------------- |
+| `npm run preview`       | 빌드 결과 미리 보기              |
+| `npm run typecheck`     | 타입 검사만                      |
+| `npm run lint`          | 린트 검사                        |
+| `npm run lint:fix`      | 린트 자동 수정                   |
+| `npm run format`        | 코드 정렬                        |
+| `npm run format:check`  | 정렬 검사만                      |
+| `npm run test:run`      | 테스트 한 번 실행                |
+| `npm run test:coverage` | 테스트 + 커버리지                |
+| `npm run e2e`           | E2E 테스트 (내 PC에서만)         |
+| `npm run e2e:ui`        | E2E를 화면으로 보며 실행         |
+| `npm run e2e:install`   | E2E용 브라우저 설치 (처음 한 번) |
 
 `verify` = 타입 검사 + 린트 + 포맷 검사 + 테스트
 
@@ -268,8 +271,9 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 | 🧰 `shared/`   | 어디서나 쓰는 공통 코드      |
 | 🧪 `test/`     | 테스트 설정·가짜 API         |
 | 🐳 `docker/`   | nginx 설정·시작 스크립트 ※   |
+| 🎭 `e2e/`      | E2E 테스트 ※                 |
 
-※ 저장소 맨 위 폴더 (`Dockerfile`, `docker-compose.yml`과 함께)
+※ 저장소 맨 위 폴더 (`Dockerfile`, `docker-compose.yml`, `playwright.config.ts`와 함께)
 
 <details>
 <summary>📂 <code>shared/</code> 안쪽 구조</summary>
@@ -710,6 +714,36 @@ server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길�
 
 👉 IntelliJ에서 실행하는 방법: [IntelliJ 설정](#-intellij-설정)
 
+### 🎭 E2E 테스트 (Playwright)
+
+E2E(End-to-End): **실제 브라우저를 자동으로 조작**해 화면 흐름을 처음부터 끝까지 검사합니다. (☕ 비유: Selenium)
+
+| 구분      | Vitest (위)          | E2E (Playwright)                         |
+| --------- | -------------------- | ---------------------------------------- |
+| 무엇을    | 함수·컴포넌트 하나   | 화면 흐름 전체 (가입 → 로그인 → 내 정보) |
+| 어디서    | 가짜 브라우저(jsdom) | 진짜 브라우저(Chromium, 휴대폰 화면)     |
+| 속도      | 빠름 (수 초)         | 느림 (수십 초)                           |
+| 언제 실행 | 매번 (`verify`, CI)  | 화면 흐름을 바꿨을 때, 내 PC에서         |
+
+> [!IMPORTANT]
+> 💰 E2E는 **CI에서 돌리지 않습니다.** GitHub Actions 무료 사용량을 아끼기 위해 내 PC에서만 실행합니다.
+
+**실행 순서**
+
+1. 브라우저 설치 (처음 한 번): `npm run e2e:install`
+2. 실행: `npm run e2e` → 개발 서버(3100 포트)가 자동으로 뜹니다. **nova-api는 실행하지 않아도 됩니다.**
+3. 실패하면: `npx playwright show-report` → 실패 순간의 화면·기록을 볼 수 있습니다.
+
+| 파일                     | 내용                                                         |
+| ------------------------ | ------------------------------------------------------------ |
+| `playwright.config.ts`   | 설정 (휴대폰 화면, 개발 서버 자동 실행)                      |
+| `e2e/auth.e2e.ts`        | 로그인 → 홈 → 내 정보 → 로그아웃, 비밀번호 오류              |
+| `e2e/signup.e2e.ts`      | 회원가입 7단계 → 사진 올리기 → 홈                            |
+| `e2e/support/mockApi.ts` | 가짜 nova-api (`page.route`). 데이터는 `src/test/msw`와 공유 |
+
+- 📍 파일 이름은 `*.e2e.ts` (Vitest의 `*.test.ts`와 섞이지 않게)
+- 🔀 테스트마다 다른 응답: `page.route('**/api/...', (route) => route.fulfill(...))`
+
 ---
 
 ## 📝 코드 규칙·Git
@@ -827,6 +861,8 @@ server.use(http.get(API('/api/me'), () => HttpResponse.json(ok({ name: '홍길�
 | 🎯 테스트 하나 | `it(...)` 왼쪽 ▶                   |
 | 📦 전체        | `package.json`의 `test:run` 왼쪽 ▶ |
 | ⌨️ 터미널      | `npm run test:run`                 |
+
+E2E 테스트(`e2e/*.e2e.ts`)도 같은 방법입니다. `test(...)` 왼쪽 ▶ → Run (IntelliJ Ultimate의 Playwright 지원). 안 보이면 터미널에서 `npm run e2e`.
 
 > [!TIP]
 > IntelliJ가 Vitest를 자동 인식해서 **JUnit처럼 🟢🔴 결과 트리**로 보여 줍니다.
