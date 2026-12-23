@@ -39,6 +39,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
         });
       }
 
+      test('/reset-password 인증번호 입력 단계', async ({ page }) => {
+        await page.goto('/reset-password');
+        await page.getByLabel(/이메일/).fill('hong@nova.com');
+        await page.getByRole('button', { name: '인증번호 받기' }).click();
+        await expect(page.getByLabel(/인증번호/)).toBeVisible();
+        await expectNoA11yViolations(page);
+      });
+
       test('/signup 오류 표시 상태', async ({ page }) => {
         await page.goto('/signup');
         await page.getByRole('button', { name: '다음' }).click();

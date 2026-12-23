@@ -38,7 +38,8 @@
     "password": "密码须为8~25位，并同时包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)。",
     "mobilePhone": "手机号码格式不正确。",
     "select": "请选择。",
-    "tooLong": "已超过可输入的字数。"
+    "tooLong": "已超过可输入的字数。",
+    "verificationCode": "验证码为6位数字。"
   },
   "code": {
     "gender": {
