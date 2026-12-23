@@ -246,8 +246,8 @@ POST /api/auth/v1/login
 `GET /api/system/v1/codes/enums/{이름}` (토큰 불필요). 코드: `shared/api/enumCodes.ts`, `shared/hooks/useEnumCodes.ts`
 
 - 이름은 서버 enum 이름에서 `Code`를 뺀 것입니다 (`BodyTypeCode` → `bodyType`, `HobbyCode` → `hobby`).
-- 한 번 받으면 다시 받지 않습니다 (`staleTime: Infinity`).
-- ⚠️ 표시 이름(`desc`)은 서버가 **한국어로만** 줍니다. 다른 언어에서도 한국어로 보입니다.
+- 한 번 받으면 다시 받지 않습니다 (`staleTime: Infinity`, 언어마다 따로 기억).
+- 표시 이름(`desc`)은 서버가 **요청 언어**(`Accept-Language`)로 줍니다. 화면 언어를 바꾸면 그 언어로 다시 받습니다 (queryKey 에 언어 포함). 다시 받는 동안에는 이전 목록을 보여 줍니다.
 - 서버에서 받는 코드: `bodyType` `mbti` `bloodType` `educationLevel` `jobCategory` `religion` `incomeRange` `maritalStatus` `marriagePlan` `siblingOrder` `hobby`.
 - 앱 안의 코드를 쓰는 것(4개 언어 번역): 성별·예/아니오(`shared/api/codes.ts`, 화면 곳곳에서 바로 써야 함), 시/도(`features/signup/model/codes.ts`, 서버 코드 API에 없음).
 - 서버 코드 칸의 검사는 "비었는지"만 봅니다. 목록에 있는 값인지는 서버가 검사합니다.

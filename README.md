@@ -666,15 +666,16 @@ GenderCode.options(t); // 셀렉트 옵션
 
 ### 🪝 훅 `@/shared/hooks`
 
-| 훅                      | 용도                         |
-| ----------------------- | ---------------------------- |
-| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경   |
-| 🔘 `useToggle`          | 열기·닫기 상태               |
-| 💾 `useLocalStorage`    | 새로고침해도 남는 상태       |
-| 📐 `useMediaQuery`      | 화면 크기 조건               |
-| 📋 `useCopyToClipboard` | 클립보드 복사                |
-| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜        |
-| 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용) |
+| 훅                      | 용도                                      |
+| ----------------------- | ----------------------------------------- |
+| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경                |
+| 🔘 `useToggle`          | 열기·닫기 상태                            |
+| 💾 `useLocalStorage`    | 새로고침해도 남는 상태                    |
+| 📐 `useMediaQuery`      | 화면 크기 조건                            |
+| 📋 `useCopyToClipboard` | 클립보드 복사                             |
+| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜                     |
+| 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용, 화면 언어로) |
+| 🌐 `useCodeLanguage`    | 코드 조회에 쓰는 현재 언어                |
 
 ### 🎨 UI `@/shared/ui`
 

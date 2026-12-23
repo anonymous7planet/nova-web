@@ -5,6 +5,7 @@
  */
 export * from './useCopyToClipboard';
 export * from './useDebounce';
+export * from './useCodeLanguage';
 export * from './useEnumCodes';
 export * from './useFormatter';
 export * from './useLocalStorage';

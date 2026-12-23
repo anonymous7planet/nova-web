@@ -106,3 +106,11 @@ export const ENUM_CODES: Record<string, EnumCodeGroup> = {
     ['VOLUNTEER', '봉사'],
   ]),
 };
+
+/** 영어로 바꾼 서버 코드 (테스트용: 결혼 여부만) */
+export const ENUM_CODES_EN: Record<string, EnumCodeGroup> = {
+  maritalStatus: group('Marital status', [
+    ['SINGLE', 'Single'],
+    ['DIVORCED', 'Divorced'],
+  ]),
+};

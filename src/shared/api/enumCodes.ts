@@ -8,7 +8,8 @@
  * 코드 이름은 서버 enum 이름에서 `Code` 를 빼고 첫 글자를 소문자로 쓴다.
  * 예: `BodyTypeCode` → `bodyType`, `HobbyCode` → `hobby`
  *
- * ⚠️ 표시 이름(`desc`)은 서버가 **한국어로만** 준다.
+ * 표시 이름(`desc`, `codeName`)은 서버가 **요청 언어**(`Accept-Language`, 공통 클라이언트가 자동으로 붙임)로 준다.
+ * 그래서 화면 언어를 바꾸면 다시 받아야 한다 (`useEnumCodes` 가 알아서 한다).
  *
  * @example
  * const { title, codes } = await fetchEnumCodes('bodyType');
@@ -22,7 +23,7 @@ export interface EnumCode<T = string> {
   name: string;
   /** 요청·응답에 쓰는 값 (예: M) */
   code: T;
-  /** 화면에 보여 줄 이름 (한국어) */
+  /** 화면에 보여 줄 이름 (요청 언어) */
   desc: string;
 }
 
