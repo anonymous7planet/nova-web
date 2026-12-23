@@ -5,8 +5,8 @@
  */
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { WithdrawForm } from '@/features/account';
-import { dialog } from '@/shared/ui/dialog/dialogStore';
 
 export default function WithdrawPage() {
   const { t } = useTranslation();
@@ -23,7 +23,7 @@ export default function WithdrawPage() {
         <WithdrawForm
           onSuccess={() => {
             void navigate('/login', { replace: true });
-            void dialog.alert({ message: t('account.withdraw.done') });
+            toast.success(t('account.withdraw.done'));
           }}
           onCancel={() => void navigate('/me')}
         />

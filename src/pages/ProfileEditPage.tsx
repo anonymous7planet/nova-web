@@ -5,8 +5,8 @@
  */
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { ProfileEditForm, useMyInfo } from '@/features/profile';
-import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Spinner } from '@/shared/ui/Spinner';
 
@@ -25,7 +25,7 @@ export default function ProfileEditPage() {
           <ProfileEditForm
             info={info}
             onSuccess={() => {
-              void dialog.alert({ message: t('profile.saved') });
+              toast.success(t('profile.saved'));
               void navigate('/me', { replace: true });
             }}
             onCancel={() => void navigate('/me')}
