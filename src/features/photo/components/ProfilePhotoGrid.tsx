@@ -28,7 +28,8 @@ export function ProfilePhotoGrid() {
       </SkeletonArea>
     );
   if (isError) return <ErrorState onRetry={() => void refetch()} />;
-  if (images.length === 0) return <p className="text-sm text-gray-500">{t('photo.empty')}</p>;
+  if (images.length === 0)
+    return <p className="text-sm text-muted-foreground">{t('photo.empty')}</p>;
 
   return (
     <ul className="grid grid-cols-3 gap-2">
@@ -46,11 +47,11 @@ function PhotoTile({ image, label }: { image: ProfileImage; label: string }) {
   const { imgRef, isReady, isError } = useProfileImage(image.url);
 
   return (
-    <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
+    <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
       <img ref={imgRef} alt={label} hidden={!isReady} className="size-full object-cover" />
       {!isReady &&
         (isError ? (
-          <div className="grid size-full place-items-center text-xs text-gray-400">
+          <div className="grid size-full place-items-center text-xs text-muted-foreground">
             {t('photo.loadFailed')}
           </div>
         ) : (

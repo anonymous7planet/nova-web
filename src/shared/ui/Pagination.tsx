@@ -48,7 +48,7 @@ export function Pagination({
         <li>
           <button
             type="button"
-            className={cn(itemClass, 'text-gray-700 hover:bg-gray-100 disabled:opacity-40')}
+            className={cn(itemClass, 'text-foreground hover:bg-muted disabled:opacity-40')}
             disabled={page <= 0}
             onClick={() => go(page - 1)}
           >
@@ -58,7 +58,7 @@ export function Pagination({
         </li>
         {items.map((item, index) =>
           item === ELLIPSIS ? (
-            <li key={`ellipsis-${index}`} aria-hidden="true" className="px-1 text-gray-400">
+            <li key={`ellipsis-${index}`} aria-hidden="true" className="px-1 text-muted-foreground">
               …
             </li>
           ) : (
@@ -71,7 +71,7 @@ export function Pagination({
                   itemClass,
                   item === page
                     ? 'bg-primary font-semibold text-primary-foreground'
-                    : 'text-gray-700 hover:bg-gray-100',
+                    : 'text-foreground hover:bg-muted',
                 )}
                 onClick={() => go(item)}
               >
@@ -83,7 +83,7 @@ export function Pagination({
         <li>
           <button
             type="button"
-            className={cn(itemClass, 'text-gray-700 hover:bg-gray-100 disabled:opacity-40')}
+            className={cn(itemClass, 'text-foreground hover:bg-muted disabled:opacity-40')}
             disabled={page >= totalPages - 1}
             onClick={() => go(page + 1)}
           >

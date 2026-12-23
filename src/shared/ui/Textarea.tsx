@@ -32,16 +32,16 @@ export function Textarea({ className, invalid, maxLength, onChange, id, ...props
         maxLength={maxLength}
         aria-describedby={maxLength && id ? `${id}-count` : undefined}
         className={cn(
-          'min-h-24 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base outline-none',
-          'focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-100',
-          invalid && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+          'min-h-24 w-full rounded-md border border-input bg-card px-3 py-2 text-base outline-none',
+          'focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-muted',
+          invalid && 'border-danger focus:border-danger focus:ring-danger/20',
           className,
         )}
         onChange={handleChange}
         {...props}
       />
       {maxLength !== undefined && (
-        <p id={id ? `${id}-count` : undefined} className="text-right text-xs text-gray-500">
+        <p id={id ? `${id}-count` : undefined} className="text-right text-xs text-muted-foreground">
           {length}/{maxLength}
         </p>
       )}

@@ -19,13 +19,13 @@ export default function FindEmailPage() {
       <h1 className="mb-2 text-2xl font-bold">{t('findEmail.title')}</h1>
       {maskedEmail === null ? (
         <>
-          <p className="mb-6 text-sm text-gray-600">{t('findEmail.description')}</p>
+          <p className="mb-6 text-sm text-muted-foreground">{t('findEmail.description')}</p>
           <FindEmailForm onFound={setMaskedEmail} />
         </>
       ) : (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-gray-600">{t('findEmail.result')}</p>
-          <p className="rounded-md bg-gray-50 p-4 text-center text-lg font-semibold break-all">
+          <p className="text-sm text-muted-foreground">{t('findEmail.result')}</p>
+          <p className="rounded-md bg-background p-4 text-center text-lg font-semibold break-all">
             {maskedEmail}
           </p>
           <Link to="/login" className={buttonVariants({ fullWidth: true })}>
@@ -40,7 +40,7 @@ export default function FindEmailPage() {
         </div>
       )}
       <p className="mt-6 text-center text-sm">
-        <Link to="/login" className="text-gray-600 underline">
+        <Link to="/login" className="text-muted-foreground underline">
           {t('recovery.backToLogin')}
         </Link>
       </p>

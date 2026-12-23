@@ -22,7 +22,7 @@ export function Checkbox({ label, invalid, className, ...props }: CheckboxProps)
         type="checkbox"
         aria-invalid={invalid || undefined}
         className={cn(
-          'size-5 shrink-0 cursor-pointer rounded border-gray-300 accent-primary',
+          'size-5 shrink-0 cursor-pointer rounded border-input accent-primary',
           invalid && 'outline outline-2 outline-red-500',
         )}
         {...props}

@@ -112,7 +112,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       </FormField>
       <Checkbox label={t('login.rememberEmail')} {...register('rememberEmail')} />
       {loginError && (
-        <div role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+        <div role="alert" className="rounded-md bg-danger/10 p-3 text-sm text-danger">
           <p>{loginError.message}</p>
           {loginError.code === ErrorCode.ACCOUNT_LOCKED && (
             <p className="mt-1">

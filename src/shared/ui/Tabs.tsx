@@ -77,7 +77,7 @@ export function Tabs({ items, label, value, defaultValue, onChange, className }:
       <div
         role="tablist"
         aria-label={label}
-        className="flex gap-1 overflow-x-auto border-b border-gray-200"
+        className="flex gap-1 overflow-x-auto border-b border-border"
       >
         {items.map((item, index) => {
           const selected = item.value === active?.value;
@@ -100,7 +100,7 @@ export function Tabs({ items, label, value, defaultValue, onChange, className }:
                 '-mb-px shrink-0 border-b-2 px-4 py-2 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40',
                 selected
                   ? 'border-primary text-primary'
-                  : 'border-transparent text-gray-500 hover:text-gray-800',
+                  : 'border-transparent text-muted-foreground hover:text-foreground',
               )}
             >
               {item.label}

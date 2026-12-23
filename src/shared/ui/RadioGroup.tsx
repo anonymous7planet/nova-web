@@ -55,7 +55,7 @@ export function RadioGroup({
       role="radiogroup"
       aria-label={label}
       aria-invalid={invalid || undefined}
-      className={cn('flex flex-wrap gap-x-4 gap-y-1', invalid && 'text-red-600', className)}
+      className={cn('flex flex-wrap gap-x-4 gap-y-1', invalid && 'text-danger', className)}
     >
       {options.map((option) => (
         <label key={option.value} className="flex min-h-10 cursor-pointer items-center gap-2">

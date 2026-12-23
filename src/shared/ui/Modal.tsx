@@ -72,7 +72,7 @@ export function Modal({
       ref={ref}
       aria-labelledby={titleId}
       className={cn(
-        'm-auto max-h-[85vh] w-[calc(100vw-2rem)] flex-col rounded-xl bg-white p-0 shadow-xl backdrop:bg-black/40 open:flex',
+        'm-auto max-h-[85vh] w-[calc(100vw-2rem)] flex-col rounded-xl bg-card p-0 shadow-xl backdrop:bg-black/40 open:flex',
         SIZE[size],
         className,
       )}
@@ -88,7 +88,7 @@ export function Modal({
     >
       {open && (
         <>
-          <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
             <h2 id={titleId} className="text-lg font-semibold">
               {title}
             </h2>
@@ -96,7 +96,7 @@ export function Modal({
               type="button"
               aria-label={t('button.close')}
               onClick={onClose}
-              className="grid size-8 place-items-center rounded-md text-gray-500 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary"
+              className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span aria-hidden="true" className="text-xl leading-none">
                 ×
@@ -105,9 +105,7 @@ export function Modal({
           </div>
           <div className="overflow-y-auto px-5 py-4">{children}</div>
           {footer && (
-            <div className="flex justify-end gap-2 border-t border-gray-100 px-5 py-3">
-              {footer}
-            </div>
+            <div className="flex justify-end gap-2 border-t border-border px-5 py-3">{footer}</div>
           )}
         </>
       )}

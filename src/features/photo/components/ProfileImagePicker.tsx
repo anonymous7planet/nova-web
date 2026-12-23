@@ -48,7 +48,7 @@ export function ProfileImagePicker({
 
   return (
     <div className="flex flex-col gap-4">
-      <p id={`${inputId}-hint`} className="text-sm text-gray-600">
+      <p id={`${inputId}-hint`} className="text-sm text-muted-foreground">
         {t('photo.hint', { min: PROFILE_IMAGE_RULE.min, max: PROFILE_IMAGE_RULE.max })}
       </p>
 
@@ -58,7 +58,7 @@ export function ProfileImagePicker({
       >
         {files.map((file, index) => (
           <li key={`${file.name}-${file.lastModified}-${index}`} className="flex flex-col gap-1">
-            <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
+            <div className="relative aspect-square overflow-hidden rounded-md bg-muted">
               <FilePreview file={file} alt={t('photo.preview', { number: index + 1 })} />
               {index === 0 && (
                 <Badge variant="solid" className="absolute top-1 left-1">
@@ -81,7 +81,7 @@ export function ProfileImagePicker({
               )}
               <button
                 type="button"
-                className="text-gray-500 underline"
+                className="text-muted-foreground underline"
                 aria-label={t('photo.removeLabel', { number: index + 1 })}
                 onClick={() => onChange(files.filter((_, i) => i !== index))}
               >
@@ -94,7 +94,7 @@ export function ProfileImagePicker({
           <li>
             <label
               htmlFor={inputId}
-              className="flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 text-sm text-gray-500 hover:border-primary"
+              className="flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-input text-sm text-muted-foreground hover:border-primary"
             >
               <span aria-hidden="true" className="text-2xl">
                 +
@@ -117,7 +117,7 @@ export function ProfileImagePicker({
       />
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {t(`photo.error.${error}`, { min: PROFILE_IMAGE_RULE.min, max: PROFILE_IMAGE_RULE.max })}
         </p>
       )}

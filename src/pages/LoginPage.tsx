@@ -28,19 +28,19 @@ export default function LoginPage() {
       <LoginForm onSuccess={() => void navigate(redirect, { replace: true })} />
       <nav
         aria-label={t('recovery.title')}
-        className="mt-4 flex justify-center gap-3 text-sm text-gray-600"
+        className="mt-4 flex justify-center gap-3 text-sm text-muted-foreground"
       >
         <Link to="/find-email" className="hover:text-primary">
           {t('findEmail.title')}
         </Link>
-        <span aria-hidden="true" className="text-gray-300">
+        <span aria-hidden="true" className="text-muted-foreground/50">
           |
         </span>
         <Link to="/reset-password" className="hover:text-primary">
           {t('resetPassword.title')}
         </Link>
       </nav>
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         {t('signup.link.noAccount')}{' '}
         <Link to="/signup" className="font-medium text-primary underline">
           {t('signup.title')}

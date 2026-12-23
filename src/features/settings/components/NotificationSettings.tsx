@@ -15,7 +15,7 @@ export function NotificationSettings() {
   const { enabled, notice, event, setSetting } = useNotificationStore();
 
   return (
-    <div className="flex flex-col divide-y divide-gray-100">
+    <div className="flex flex-col divide-y divide-border">
       <Switch
         label={t('settings.notification.enabled')}
         description={t('settings.notification.enabledDesc')}

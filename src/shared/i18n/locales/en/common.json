@@ -101,6 +101,12 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
+    "theme": {
+      "title": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Use device setting"
+    },
     "notification": {
       "title": "Notifications",
       "enabled": "Receive notifications",

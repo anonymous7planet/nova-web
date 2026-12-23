@@ -9,7 +9,7 @@ export default function NotFoundPage() {
   const { t } = useTranslation();
   return (
     <section className="mt-16 flex flex-col items-center gap-4 text-center">
-      <p className="text-5xl font-bold text-gray-300">404</p>
+      <p className="text-5xl font-bold text-muted-foreground">404</p>
       <h1 className="text-xl font-semibold">{t('error.notFound')}</h1>
       <Link to="/" className={buttonVariants()}>
         {t('button.goHome')}

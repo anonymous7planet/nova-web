@@ -17,7 +17,7 @@ export default function WithdrawPage() {
     <section className="mx-auto flex w-full max-w-md flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('account.withdraw.title')}</h1>
       <Card className="flex flex-col gap-4">
-        <ul className="list-disc space-y-1 rounded-md bg-red-50 p-3 pl-7 text-sm text-red-700">
+        <ul className="list-disc space-y-1 rounded-md bg-danger/10 p-3 pl-7 text-sm text-danger">
           <li>{t('account.withdraw.notice1')}</li>
           <li>{t('account.withdraw.notice2')}</li>
         </ul>

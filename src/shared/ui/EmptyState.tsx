@@ -28,11 +28,11 @@ export function EmptyState({ message, description, icon, action, className }: Em
 
   return (
     <div className={cn('flex flex-col items-center gap-2 px-4 py-8 text-center', className)}>
-      <div aria-hidden="true" className="text-gray-300">
+      <div aria-hidden="true" className="text-muted-foreground/50">
         {icon ?? <InboxIcon />}
       </div>
-      <p className="text-sm font-medium text-gray-700">{message ?? t('state.empty')}</p>
-      {description && <p className="text-xs text-gray-500">{description}</p>}
+      <p className="text-sm font-medium text-foreground">{message ?? t('state.empty')}</p>
+      {description && <p className="text-xs text-muted-foreground">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );

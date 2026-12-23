@@ -28,7 +28,7 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
         aria-pressed={visible}
         aria-controls={props.id}
         onClick={() => setVisible((v) => !v)}
-        className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-md text-gray-500 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-md text-muted-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
       >
         {visible ? <EyeOffIcon /> : <EyeIcon />}
       </button>

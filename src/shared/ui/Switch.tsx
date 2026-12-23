@@ -50,7 +50,7 @@ export function Switch({
           {label}
         </label>
         {description && (
-          <p id={descriptionId} className="text-sm text-gray-500">
+          <p id={descriptionId} className="text-sm text-muted-foreground">
             {description}
           </p>
         )}
@@ -66,13 +66,13 @@ export function Switch({
         onClick={() => onCheckedChange(!checked)}
         className={cn(
           'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed',
-          checked ? 'bg-primary' : 'bg-gray-300',
+          checked ? 'bg-primary' : 'bg-input',
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
-            'inline-block size-5 rounded-full bg-white shadow transition-transform',
+            'inline-block size-5 rounded-full bg-card shadow transition-transform',
             checked ? 'translate-x-6' : 'translate-x-1',
           )}
         />

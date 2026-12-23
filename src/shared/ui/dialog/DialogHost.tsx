@@ -27,7 +27,7 @@ export function DialogHost() {
     <dialog
       ref={ref}
       aria-labelledby="nova-dialog-title"
-      className="m-auto w-[min(90vw,24rem)] rounded-lg bg-white p-6 shadow-xl backdrop:bg-black/40"
+      className="m-auto w-[min(90vw,24rem)] rounded-lg bg-card p-6 shadow-xl backdrop:bg-black/40"
       // ESC 키는 '취소'로 처리한다
       onCancel={(e) => {
         e.preventDefault();
@@ -39,8 +39,10 @@ export function DialogHost() {
           {current.title}
         </h2>
       )}
-      <p className="whitespace-pre-line text-gray-800">{current.message}</p>
-      {current.description && <p className="mt-2 text-xs text-gray-500">{current.description}</p>}
+      <p className="whitespace-pre-line text-foreground">{current.message}</p>
+      {current.description && (
+        <p className="mt-2 text-xs text-muted-foreground">{current.description}</p>
+      )}
       <div className="mt-6 flex justify-end gap-2">
         {current.type === 'confirm' && (
           <Button variant="outline" onClick={() => close(current.id, false)}>

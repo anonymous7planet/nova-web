@@ -38,7 +38,7 @@ export function AgreementStep() {
         label={<strong>{t('signup.agreement.all')}</strong>}
         checked={allChecked}
         onChange={(e) => toggleAll(e.target.checked)}
-        className="border-b border-gray-200 pb-2"
+        className="border-b border-border pb-2"
       />
       {AGREEMENTS.map(({ name, labelKey, required }) => (
         <Checkbox
@@ -46,7 +46,7 @@ export function AgreementStep() {
           label={
             <>
               {t(labelKey)}{' '}
-              <span className={required ? 'text-primary' : 'text-gray-500'}>
+              <span className={required ? 'text-primary' : 'text-muted-foreground'}>
                 {t(required ? 'signup.agreement.required' : 'signup.agreement.optional')}
               </span>
             </>
@@ -56,7 +56,7 @@ export function AgreementStep() {
         />
       ))}
       {errorMessage && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {t(errorMessage)}
         </p>
       )}

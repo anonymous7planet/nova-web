@@ -12,7 +12,7 @@ export function StepIndicator({ current }: { current: number }) {
 
   return (
     <div>
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-muted-foreground">
         {t('signup.stepProgress', { current: current + 1, total: SIGNUP_STEPS.length })}
       </p>
       <ol className="mt-2 grid grid-cols-3 gap-2">
@@ -24,9 +24,9 @@ export function StepIndicator({ current }: { current: number }) {
               aria-current={state === 'current' ? 'step' : undefined}
               className={cn(
                 'border-t-4 pt-1 text-sm',
-                state === 'todo' ? 'border-gray-200 text-gray-400' : 'border-primary',
-                state === 'current' && 'font-semibold text-gray-900',
-                state === 'done' && 'text-gray-600',
+                state === 'todo' ? 'border-border text-muted-foreground' : 'border-primary',
+                state === 'current' && 'font-semibold text-foreground',
+                state === 'done' && 'text-muted-foreground',
               )}
             >
               {index + 1}. {t(`signup.steps.${step.key}`)}

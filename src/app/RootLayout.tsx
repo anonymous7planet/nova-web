@@ -43,7 +43,7 @@ export function RootLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-border bg-card/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
           <Link to="/" className="text-lg font-bold text-primary">
             {t('app.name')}
@@ -53,7 +53,7 @@ export function RootLayout() {
               {status === 'authenticated' && (
                 <Link
                   to="/me"
-                  className="max-w-32 truncate rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:text-primary"
+                  className="max-w-32 truncate rounded-md px-2 py-1 text-sm font-medium text-foreground hover:text-primary"
                 >
                   {user?.name ?? t('nav.me')}
                 </Link>
@@ -67,7 +67,7 @@ export function RootLayout() {
                 to="/settings"
                 aria-label={t('nav.settings')}
                 title={t('nav.settings')}
-                className="grid size-10 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <GearIcon />
               </Link>

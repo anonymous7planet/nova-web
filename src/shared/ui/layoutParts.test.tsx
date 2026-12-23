@@ -56,7 +56,7 @@ describe('Badge', () => {
       </>,
     );
     expect(screen.getByText('대표')).toHaveClass('text-primary');
-    expect(screen.getByText('정지')).toHaveClass('bg-red-100');
+    expect(screen.getByText('정지')).toHaveClass('text-danger');
   });
 });
 

@@ -56,8 +56,8 @@ export function ProfileEditForm({ info, onSuccess, onCancel }: ProfileEditFormPr
     <FormProvider {...form}>
       <form noValidate onSubmit={(e) => void submit(e)} className="flex flex-col gap-8">
         <ProfileFields />
-        <p className="text-sm text-gray-500">{t('profile.hint')}</p>
-        <div className="sticky bottom-0 -mx-5 flex gap-2 border-t border-gray-100 bg-white px-5 py-3">
+        <p className="text-sm text-muted-foreground">{t('profile.hint')}</p>
+        <div className="sticky bottom-0 -mx-5 flex gap-2 border-t border-border bg-card px-5 py-3">
           {onCancel && (
             <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>
               {t('button.cancel')}

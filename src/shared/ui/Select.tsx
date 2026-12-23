@@ -38,9 +38,9 @@ export function Select({ className, options, placeholder, invalid, ...props }: S
     <select
       aria-invalid={invalid || undefined}
       className={cn(
-        'h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-base outline-none',
-        'focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-100',
-        invalid && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+        'h-10 w-full rounded-md border border-input bg-card px-3 text-base outline-none',
+        'focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-muted',
+        invalid && 'border-danger focus:border-danger focus:ring-danger/20',
         className,
       )}
       {...props}
