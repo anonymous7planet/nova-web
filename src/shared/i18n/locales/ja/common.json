@@ -172,5 +172,37 @@
     "prev": "前へ",
     "next": "次へ",
     "page": "{{page}} ページ"
+  },
+  "exampleList": {
+    "title": "一覧画面の例",
+    "description": "開発モードでのみ表示される例です。データはアプリ内の仮データです。",
+    "caption": "投稿一覧",
+    "search": "検索",
+    "searchPlaceholder": "タイトルで検索",
+    "category": "分類",
+    "categoryAll": "すべて",
+    "categories": {
+      "NOTICE": "お知らせ",
+      "EVENT": "イベント",
+      "UPDATE": "アップデート"
+    },
+    "sort": "並び順",
+    "sorts": {
+      "newest": "新しい順",
+      "oldest": "古い順",
+      "views": "閲覧数順",
+      "title": "タイトル順"
+    },
+    "columns": {
+      "id": "番号",
+      "title": "タイトル",
+      "category": "分類",
+      "views": "閲覧数",
+      "createdAt": "作成日"
+    },
+    "total": "全{{count}}件",
+    "noResult": "条件に合う投稿がありません。",
+    "resetFilters": "条件をリセット",
+    "homeDesc": "検索・絞り込み・並び替え・ページの例（開発モード）"
   }
 }

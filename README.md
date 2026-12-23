@@ -276,6 +276,9 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 
 ※ 저장소 맨 위 폴더 (`Dockerfile`, `docker-compose.yml`, `playwright.config.ts`와 함께)
 
+> 📋 **목록 화면 예제**: `npm run dev` 후 `http://localhost:3000/examples/list` (개발 모드에서만 열림, 홈 화면 바로가기에도 있음).
+> 검색·필터·정렬·페이지를 갖춘 목록 화면의 기준 예제입니다. 새 목록 화면은 이 예제를 복사해 만듭니다 → `docs/conventions.md` 목록 화면
+
 <details>
 <summary>📂 <code>shared/</code> 안쪽 구조</summary>
 
@@ -638,7 +641,7 @@ import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 | `storage`    | `localStore` `sessionStore` `createStorage`                                                                      |
 | `object`     | `isEmpty` `pick` `omit` `compact` `deepClone` `typedKeys`                                                        |
 | `array`      | `groupBy` `chunk` `uniq` `uniqBy` `sortBy` `range`                                                               |
-| `pagination` | `getPageItems` `ELLIPSIS`                                                                                        |
+| `pagination` | `getPageItems` `ELLIPSIS` `paginate`                                                                             |
 | `codeTree`   | `flattenCodeTree` `findCodeInTree` `codePathOf`                                                                  |
 | `async`      | `sleep` `debounce` `throttle` `retry`                                                                            |
 | `url`        | `buildQueryString` `parseQueryString` `joinPath`                                                                 |
@@ -676,6 +679,7 @@ GenderCode.options(t); // 셀렉트 옵션
 | 📐 `useMediaQuery`      | 화면 크기 조건                                  |
 | 📋 `useCopyToClipboard` | 클립보드 복사                                   |
 | ⏳ `useCountdown`       | 남은 초 타이머 (인증번호 남은 시간 등)          |
+| 🔎 `useListParams`      | 목록 검색·필터·정렬·페이지를 주소에 담기        |
 | 🌐 `useFormatter`       | 현재 언어로 숫자·날짜                           |
 | 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용, 화면 언어로)       |
 | 🌳 `useGroupCodes`      | DB 공통 코드 그룹 (하위 코드 포함, 화면 언어로) |

@@ -26,6 +26,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         { path: '/find-email', heading: '이메일 찾기' },
         { path: '/reset-password', heading: '비밀번호 찾기' },
         { path: '/settings', heading: '설정' },
+        { path: '/examples/list', heading: '목록 화면 예제' },
         { path: '/no-such-page', heading: null },
       ];
 

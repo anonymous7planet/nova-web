@@ -4,6 +4,8 @@
  * 페이지 번호는 nova-api `NovaPagingResponse` 와 같이 0부터 센다.
  */
 
+import type { NovaPagingResponse } from '@/shared/api/types';
+
 /** 번호 사이 생략 자리 */
 export const ELLIPSIS = 'ellipsis' as const;
 export type PageItem = number | typeof ELLIPSIS;
@@ -34,4 +36,35 @@ export function getPageItems(page: number, totalPages: number, siblings = 1): Pa
     end < last - 2 ? ELLIPSIS : last - 1,
     last,
   ];
+}
+
+/**
+ * 배열을 nova-api 페이지 응답(`NovaPagingResponse`) 모양으로 자른다.
+ * 가짜 API·테스트 데이터를 만들 때 쓴다. 페이지 번호는 0부터.
+ *
+ * @example
+ * paginate(items, 0, 10); // { content: items.slice(0, 10), page: 0, totalPages: ..., ... }
+ */
+export function paginate<T>(
+  items: readonly T[],
+  page: number,
+  size: number,
+): NovaPagingResponse<T> {
+  const safeSize = Math.max(1, Math.floor(size));
+  const totalElements = items.length;
+  const totalPages = Math.ceil(totalElements / safeSize);
+  const safePage = Math.max(0, Math.floor(page));
+  const content = items.slice(safePage * safeSize, (safePage + 1) * safeSize);
+  return {
+    content,
+    page: safePage,
+    size: safeSize,
+    numberOfElements: content.length,
+    totalElements,
+    totalPages,
+    first: safePage === 0,
+    last: safePage >= totalPages - 1,
+    hasNext: safePage < totalPages - 1,
+    hasPrevious: safePage > 0,
+  };
 }

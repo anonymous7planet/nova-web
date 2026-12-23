@@ -172,5 +172,37 @@
     "prev": "이전",
     "next": "다음",
     "page": "{{page}} 페이지"
+  },
+  "exampleList": {
+    "title": "목록 화면 예제",
+    "description": "개발 모드에서만 보이는 예제입니다. 데이터는 앱 안 가짜 데이터입니다.",
+    "caption": "게시글 목록",
+    "search": "검색",
+    "searchPlaceholder": "제목으로 검색",
+    "category": "분류",
+    "categoryAll": "전체",
+    "categories": {
+      "NOTICE": "공지",
+      "EVENT": "이벤트",
+      "UPDATE": "업데이트"
+    },
+    "sort": "정렬",
+    "sorts": {
+      "newest": "최신순",
+      "oldest": "오래된순",
+      "views": "조회수순",
+      "title": "제목순"
+    },
+    "columns": {
+      "id": "번호",
+      "title": "제목",
+      "category": "분류",
+      "views": "조회수",
+      "createdAt": "작성일"
+    },
+    "total": "총 {{count}}건",
+    "noResult": "조건에 맞는 글이 없습니다.",
+    "resetFilters": "조건 초기화",
+    "homeDesc": "검색·필터·정렬·페이지 예제 (개발 모드)"
   }
 }

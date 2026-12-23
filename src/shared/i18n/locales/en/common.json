@@ -172,5 +172,37 @@
     "prev": "Previous",
     "next": "Next",
     "page": "Page {{page}}"
+  },
+  "exampleList": {
+    "title": "List page example",
+    "description": "Shown only in development mode. The data is fake data inside the app.",
+    "caption": "Post list",
+    "search": "Search",
+    "searchPlaceholder": "Search by title",
+    "category": "Category",
+    "categoryAll": "All",
+    "categories": {
+      "NOTICE": "Notice",
+      "EVENT": "Event",
+      "UPDATE": "Update"
+    },
+    "sort": "Sort",
+    "sorts": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "views": "Most viewed",
+      "title": "Title"
+    },
+    "columns": {
+      "id": "No.",
+      "title": "Title",
+      "category": "Category",
+      "views": "Views",
+      "createdAt": "Created"
+    },
+    "total": "{{count}} items",
+    "noResult": "No posts match your filters.",
+    "resetFilters": "Clear filters",
+    "homeDesc": "Search, filter, sort and paging example (dev mode)"
   }
 }
