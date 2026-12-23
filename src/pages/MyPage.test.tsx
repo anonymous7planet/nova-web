@@ -5,7 +5,7 @@ import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { DialogHost } from '@/shared/ui/dialog/DialogHost';
 import { useDialogStore } from '@/shared/ui/dialog/dialogStore';
-import { ok, tokenInfo } from '@/test/msw/fixtures';
+import { fail, ok, tokenInfo } from '@/test/msw/fixtures';
 import { server } from '@/test/msw/server';
 import { renderWithProviders } from '@/test/render';
 import MyPage from './MyPage';
@@ -40,23 +40,50 @@ describe('MyPage', () => {
     tokenStore.setTokens(tokenInfo());
   });
 
-  it('로그인할 때 받은 이메일·이름·성별을 보여 준다', () => {
+  it('서버 내 정보(닉네임·이메일·이름·휴대폰·생년월일·성별·거주지)를 보여 준다', async () => {
     renderMyPage();
     expect(screen.getByRole('heading', { name: '내 정보' })).toBeInTheDocument();
-    expect(screen.getAllByText('hong@nova.com').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('홍길동').length).toBeGreaterThan(0);
+    expect(await screen.findByText('길동이')).toBeInTheDocument();
+    expect(screen.getByText('hong@nova.com')).toBeInTheDocument();
+    expect(screen.getByText('홍길동')).toBeInTheDocument();
+    expect(screen.getByText('010-1234-5678')).toBeInTheDocument();
+    expect(screen.getByText('1990-01-01')).toBeInTheDocument();
     expect(screen.getByText('남성')).toBeInTheDocument();
+    expect(screen.getByText('서울특별시 강남구')).toBeInTheDocument();
   });
 
-  it('정보 변경(/me/edit) 링크가 있다', () => {
+  it('내 사진 3장을 보여 주고, 첫 장에 대표 표시를 한다', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:photo');
+    URL.revokeObjectURL = vi.fn();
     renderMyPage();
-    expect(screen.getByRole('link', { name: '정보 변경' })).toHaveAttribute('href', '/me/edit');
+    const photos = await screen.findAllByRole('img', { hidden: true });
+    expect(photos).toHaveLength(3);
+    expect(screen.getByText('대표')).toBeInTheDocument();
+    await waitFor(() => expect(photos[0]).toHaveAttribute('src', 'blob:photo'));
   });
 
-  it('성별이 없으면 - 로 보여 준다', () => {
-    useAuthStore.setState({ user: { email: 'a@b.com', name: '김', gender: null } });
+  it('프로필 수정·사진 관리·비밀번호 변경·탈퇴 링크가 있다', async () => {
     renderMyPage();
-    expect(screen.getByText('-')).toBeInTheDocument();
+    await screen.findByText('길동이');
+    expect(screen.getByRole('link', { name: '프로필 수정' })).toHaveAttribute('href', '/me/edit');
+    expect(screen.getByRole('link', { name: '사진 관리' })).toHaveAttribute('href', '/me/photos');
+    expect(screen.getByRole('link', { name: '비밀번호 변경' })).toHaveAttribute(
+      'href',
+      '/me/password',
+    );
+    expect(screen.getByRole('link', { name: '회원 탈퇴' })).toHaveAttribute('href', '/me/withdraw');
+  });
+
+  it('내 정보를 못 받으면 다시 시도 버튼을 보여 준다', async () => {
+    server.use(
+      http.get('*/api/auth/v1/members/me', () =>
+        HttpResponse.json(fail({ code: 'AUTH-404-01', message: '존재하지 않는 회원입니다.' }), {
+          status: 404,
+        }),
+      ),
+    );
+    renderMyPage();
+    expect(await screen.findByRole('button', { name: '다시 시도' })).toBeInTheDocument();
   });
 
   it('로그아웃하면 로그인 정보를 지우고 로그인 화면으로 간다', async () => {

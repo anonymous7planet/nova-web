@@ -1,22 +1,38 @@
 /**
- * 내 정보 변경 요청·응답 타입
- *
- * ⚠️ nova-api에 아직 이 API가 없다. 서버 DTO가 정해지면 이름·형식을 1:1로 맞춘다.
- * (`docs/api-integration.md` 7장)
+ * 내 정보 타입 (nova-api `MemberProfileDto.MyInfoResponse`, `AccountDto`)
  */
+import type { ProfileRequest } from '@/features/signup';
+import type { YesNo } from '@/shared/api/codes';
 
-/** 내 정보 변경 요청. null 인 항목은 바꾸지 않는다 */
-export interface UpdateProfileRequest {
-  name: string;
-  /** 숫자만 (예: 01012345678) */
-  phoneNumber: string | null;
-  /** 시/도 (예: 서울특별시) */
-  city: string | null;
-  /** 구/군 (예: 강남구) */
-  district: string | null;
+/** 약관 동의 상태 (`AccountDto.AgreementsResponse`) */
+export interface Agreements {
+  isTermsAgreed: YesNo;
+  isPrivacyAgreed: YesNo;
+  isLocationAgreed: YesNo;
+  isMarketingAgreed: YesNo;
 }
 
-/** 내 정보 변경 응답: 바뀐 뒤 화면에 보여 줄 값 */
-export interface UpdateProfileResponse {
+/** 계정 정보 (`AccountDto.AccountResponse`). 이메일·이름·휴대폰은 바꿀 수 없다 */
+export interface AccountInfo {
+  userUuid: string;
+  email: string;
   name: string;
+  /** 숫자만 (`01012345678`) */
+  phoneNumber: string;
+  city: string;
+  district: string;
+  /** 가입 경로 (예: `LOCAL`) */
+  loginProvider: string;
+  agreements: Agreements;
+}
+
+/**
+ * 내 정보 (`GET /api/auth/v1/members/me`).
+ * 프로필 항목은 수정 요청(`ProfileRequest`)과 같고, 사는 곳은 `account` 안에 있다.
+ */
+export interface MyInfo extends Omit<ProfileRequest, 'city' | 'district'> {
+  account: AccountInfo;
+  /** `YYYY-MM-DD` */
+  birthDate: string;
+  gender: string;
 }

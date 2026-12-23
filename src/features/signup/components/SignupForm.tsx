@@ -1,7 +1,7 @@
 /**
- * 회원가입 폼 (3단계)
+ * 회원가입 폼 (6단계)
  *
- * ① 계정·연락처 → ② 프로필 → ③ 약관 동의 순서로 입력한다.
+ * ① 계정·연락처 → ② 기본 프로필 → ③ 학력·직업 → ④ 생활·가족 → ⑤ 관심사·자기소개 → ⑥ 약관 동의
  *
  * - 폼은 하나(`useForm`)이고 단계마다 보이는 칸만 바뀐다. 이전 단계 값은 그대로 남는다.
  * - "다음" 을 누르면 지금 단계 칸만 검사한다 (`trigger`).
@@ -9,12 +9,13 @@
  * - 그 밖의 오류(이메일 중복 등)는 공통 오류 처리기가 경고창으로 보여 준다.
  *
  * @example
- * <SignupForm onSuccess={() => setDone(true)} />
+ * <SignupForm onSuccess={(response) => signInWith(response)} />
  */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import type { LoginResponse } from '@/features/auth';
 import { handleApiError } from '@/shared/api/errorHandler';
 import { applyServerViolations } from '@/shared/api/formErrors';
 import { isNovaApiError } from '@/shared/api/NovaApiError';
@@ -31,14 +32,17 @@ import {
 } from '../model/schema';
 import { AccountStep } from './AccountStep';
 import { AgreementStep } from './AgreementStep';
-import { ProfileStep } from './ProfileStep';
+import { BasicStep } from './BasicStep';
+import { CareerStep } from './CareerStep';
+import { IntroStep } from './IntroStep';
+import { LifeStep } from './LifeStep';
 import { StepIndicator } from './StepIndicator';
 
 const LAST_STEP = SIGNUP_STEPS.length - 1;
 
 export interface SignupFormProps {
-  /** 가입 성공 후 실행 (예: 완료 화면 보여 주기) */
-  onSuccess?: () => void;
+  /** 가입 성공. 서버는 가입과 동시에 로그인 응답(토큰 포함)을 준다 */
+  onSuccess?: (response: LoginResponse) => void;
 }
 
 export function SignupForm({ onSuccess }: SignupFormProps) {
@@ -66,24 +70,27 @@ export function SignupForm({ onSuccess }: SignupFormProps) {
   };
 
   const submit = handleSubmit(
-    (values) => {
-      signup.mutate(values, {
-        onSuccess: () => onSuccess?.(),
-        onError: (error) => {
-          const applied = applyServerViolations(error, setError, {
-            mapField: toSignupField,
-            shouldFocus: false,
-          });
-          if (!applied) {
-            handleApiError(error);
-            return;
-          }
-          // 첫 번째 오류 칸이 있는 단계로 이동 (포커스는 useEffect 가 한다)
-          const first = isNovaApiError(error) ? error.violations[0] : undefined;
-          const stepIndex = first ? findStepIndex(toSignupField(first.field)) : -1;
-          if (stepIndex >= 0) setStep(stepIndex);
-        },
-      });
+    async (values) => {
+      // mutate 의 onSuccess 는 화면이 바뀌면 불리지 않으므로 mutateAsync 를 쓴다
+      let response: LoginResponse;
+      try {
+        response = await signup.mutateAsync(values);
+      } catch (error) {
+        const applied = applyServerViolations(error, setError, {
+          mapField: toSignupField,
+          shouldFocus: false,
+        });
+        if (!applied) {
+          handleApiError(error);
+          return;
+        }
+        // 첫 번째 오류 칸이 있는 단계로 이동 (포커스는 useEffect 가 한다)
+        const first = isNovaApiError(error) ? error.violations[0] : undefined;
+        const stepIndex = first ? findStepIndex(toSignupField(first.field)) : -1;
+        if (stepIndex >= 0) setStep(stepIndex);
+        return;
+      }
+      onSuccess?.(response);
     },
     // 앞 단계에 오류가 남아 있으면 그 단계로 돌아간다
     (errors) => {
@@ -107,8 +114,11 @@ export function SignupForm({ onSuccess }: SignupFormProps) {
       </div>
       <form onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-6">
         {step === 0 && <AccountStep />}
-        {step === 1 && <ProfileStep />}
-        {step === 2 && <AgreementStep />}
+        {step === 1 && <BasicStep />}
+        {step === 2 && <CareerStep />}
+        {step === 3 && <LifeStep />}
+        {step === 4 && <IntroStep />}
+        {step === 5 && <AgreementStep />}
 
         <div className="flex gap-2">
           {step > 0 && (

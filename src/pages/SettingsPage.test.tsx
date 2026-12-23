@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import { useAuthStore } from '@/features/auth';
 import i18n from '@/shared/i18n';
 import { renderWithProviders } from '@/test/render';
 import SettingsPage from './SettingsPage';
@@ -26,5 +27,23 @@ describe('SettingsPage', () => {
     const { user } = renderWithProviders(<SettingsPage />);
     await user.selectOptions(screen.getByRole('combobox', { name: /언어/ }), 'en');
     expect(await screen.findByRole('heading', { name: 'Settings', level: 1 })).toBeInTheDocument();
+  });
+
+  it('로그인 전에는 선택 약관 구역을 숨긴다', () => {
+    useAuthStore.setState({ user: null, status: 'unauthenticated' });
+    renderWithProviders(<SettingsPage />);
+    expect(screen.queryByRole('region', { name: '선택 약관 동의' })).not.toBeInTheDocument();
+  });
+
+  it('로그인하면 서버에서 받은 선택 약관 동의 상태를 보여 준다', async () => {
+    useAuthStore.setState({
+      user: { email: 'hong@nova.com', name: '홍길동', gender: 'M' },
+      status: 'authenticated',
+    });
+    renderWithProviders(<SettingsPage />);
+    const region = screen.getByRole('region', { name: '선택 약관 동의' });
+    expect(await within(region).findByRole('switch', { name: /위치기반 서비스/ })).toBeChecked();
+    expect(within(region).getByRole('switch', { name: /마케팅 정보 수신/ })).not.toBeChecked();
+    useAuthStore.setState({ user: null, status: 'unauthenticated' });
   });
 });

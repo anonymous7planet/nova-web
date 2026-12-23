@@ -625,31 +625,34 @@ GenderCode.options(t); // 셀렉트 옵션
 
 ### 🪝 훅 `@/shared/hooks`
 
-| 훅                      | 용도                       |
-| ----------------------- | -------------------------- |
-| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경 |
-| 🔘 `useToggle`          | 열기·닫기 상태             |
-| 💾 `useLocalStorage`    | 새로고침해도 남는 상태     |
-| 📐 `useMediaQuery`      | 화면 크기 조건             |
-| 📋 `useCopyToClipboard` | 클립보드 복사              |
-| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜      |
+| 훅                      | 용도                         |
+| ----------------------- | ---------------------------- |
+| ⌛ `useDebounce`        | 입력이 멈췄을 때만 값 변경   |
+| 🔘 `useToggle`          | 열기·닫기 상태               |
+| 💾 `useLocalStorage`    | 새로고침해도 남는 상태       |
+| 📐 `useMediaQuery`      | 화면 크기 조건               |
+| 📋 `useCopyToClipboard` | 클립보드 복사                |
+| 🌐 `useFormatter`       | 현재 언어로 숫자·날짜        |
+| 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용) |
 
 ### 🎨 UI `@/shared/ui`
 
-| 컴포넌트            | 용도               |
-| ------------------- | ------------------ |
-| 🔘 `Button`         | 버튼               |
-| ✏️ `Input`          | 입력칸             |
-| 🔑 `PasswordInput`  | 비밀번호+보기 버튼 |
-| 🔽 `Select`         | 선택 상자          |
-| ☑️ `Checkbox`       | 체크박스           |
-| 🔛 `Switch`         | 켜기/끄기 (설정)   |
-| 🔘 `RadioGroup`     | 하나 고르기        |
-| 🏷️ `FormField`      | 라벨+입력칸+오류   |
-| 🌀 `Spinner`        | 로딩 표시          |
-| ⏳ `PageLoading`    | 화면 전체 로딩     |
-| 🌐 `LanguageSelect` | 언어 선택          |
-| 💬 `dialog`         | 경고창·확인창      |
+| 컴포넌트            | 용도                    |
+| ------------------- | ----------------------- |
+| 🔘 `Button`         | 버튼                    |
+| ✏️ `Input`          | 입력칸                  |
+| 📝 `Textarea`       | 여러 줄 입력+글자 수    |
+| ⚠️ `ErrorState`     | 불러오기 실패+다시 시도 |
+| 🔑 `PasswordInput`  | 비밀번호+보기 버튼      |
+| 🔽 `Select`         | 선택 상자               |
+| ☑️ `Checkbox`       | 체크박스                |
+| 🔛 `Switch`         | 켜기/끄기 (설정)        |
+| 🔘 `RadioGroup`     | 하나 고르기             |
+| 🏷️ `FormField`      | 라벨+입력칸+오류        |
+| 🌀 `Spinner`        | 로딩 표시               |
+| ⏳ `PageLoading`    | 화면 전체 로딩          |
+| 🌐 `LanguageSelect` | 언어 선택               |
+| 💬 `dialog`         | 경고창·확인창           |
 
 ```ts
 if (await dialog.confirm({ message: '삭제할까요?' })) { ... }

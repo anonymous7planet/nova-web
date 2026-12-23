@@ -1,26 +1,26 @@
 /**
- * 내 정보 API
+ * 내 정보 API (nova-api auth 서비스 `MemberProfileController`, 토큰 필요)
  *
- * ⚠️ **임시 주소**: nova-api에 아직 없는 API다. 지금은 테스트(MSW)에서만 동작한다.
- * 서버에 API가 생기면 아래 주소와 `model/types.ts` 만 맞추면 된다.
- *
- * | 이름 | 메서드·주소 | 인증 |
+ * | 이름 | 메서드·주소 | 응답 |
  * |---|---|---|
- * | updateMe | PUT /api/auth/v1/member/me | 필요 |
+ * | getMe | `GET /api/auth/v1/members/me` | `MyInfo` |
+ * | update | `PUT /api/auth/v1/members/me/profile` | `MyInfo` (바뀐 내 정보) |
  *
- * PATCH 가 아니라 PUT 을 쓰는 이유: 게이트웨이 CORS 가 PATCH 를 허용하지 않는다.
- *
- * @example
- * await profileApi.updateMe({ name: '홍길동', phoneNumber: null, city: null, district: null });
+ * 프로필 수정은 **전체 교체**다. 보내지 않은 선택 항목(학교 등)은 지워진다.
  */
+import type { ProfileRequest } from '@/features/signup';
 import { http } from '@/shared/api/http';
-import type { UpdateProfileRequest, UpdateProfileResponse } from '../model/types';
+import type { MyInfo } from '../model/types';
 
 export const PROFILE_API = {
-  ME: '/api/auth/v1/member/me',
+  ME: '/api/auth/v1/members/me',
+  PROFILE: '/api/auth/v1/members/me/profile',
 } as const;
 
 export const profileApi = {
-  updateMe: (request: UpdateProfileRequest) =>
-    http.put<UpdateProfileResponse, UpdateProfileRequest>(PROFILE_API.ME, request),
+  /** 내 정보 보기 */
+  getMe: () => http.get<MyInfo>(PROFILE_API.ME),
+  /** 프로필 수정 (전체 교체) */
+  update: (request: ProfileRequest) =>
+    http.put<MyInfo, ProfileRequest>(PROFILE_API.PROFILE, request),
 };

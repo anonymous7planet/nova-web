@@ -5,7 +5,9 @@
  * 테스트마다 다른 응답이 필요하면 테스트 안에서 `server.use(http.post(...))` 로 덮어쓴다.
  */
 import { http, HttpResponse } from 'msw';
+import { ENUM_CODES } from './codes';
 import { fail, ok, tokenInfo } from './fixtures';
+import { myInfo, PROFILE_IMAGES } from './member';
 
 export const API = (path: string) => `http://localhost${path}`;
 
@@ -31,17 +33,88 @@ export const handlers = [
 
   http.post(API('/api/auth/v1/logout/all'), () => HttpResponse.json(ok(null))),
 
-  http.post(API('/api/auth/v1/signup'), () => HttpResponse.json(ok(null))),
+  // 가입하면 바로 로그인된다 (응답 = 로그인 응답)
+  http.post(API('/api/auth/v1/signup'), async ({ request }) => {
+    const { body } = (await request.json()) as {
+      body: { email: string; name: string; gender: string };
+    };
+    return HttpResponse.json(
+      ok({ email: body.email, name: body.name, gender: body.gender, tokenInfo: tokenInfo() }),
+    );
+  }),
+
+  // 내 정보 (features/profile)
+  http.get(API('/api/auth/v1/members/me'), () => HttpResponse.json(ok(myInfo()))),
+  http.put(API('/api/auth/v1/members/me/profile'), async ({ request }) => {
+    const { body } = (await request.json()) as {
+      body: Record<string, unknown> & { city: string; district: string };
+    };
+    const base = myInfo();
+    return HttpResponse.json(
+      ok({
+        ...base,
+        ...body,
+        account: { ...base.account, city: body.city, district: body.district },
+      }),
+    );
+  }),
+
+  // 프로필 사진 (features/profile)
+  http.get(API('/api/auth/v1/members/me/profile-images'), () =>
+    HttpResponse.json(ok(PROFILE_IMAGES)),
+  ),
+  http.put(API('/api/auth/v1/members/me/profile-images'), () =>
+    HttpResponse.json(ok(PROFILE_IMAGES)),
+  ),
+  http.get(API('/api/auth/v1/members/:uuid/profile-images/:file'), () =>
+    HttpResponse.arrayBuffer(new Uint8Array([0xff, 0xd8, 0xff]).buffer, {
+      headers: { 'Content-Type': 'image/jpeg' },
+    }),
+  ),
+
+  // 계정 관리 (features/account)
+  http.put(API('/api/auth/v1/members/me/password'), async ({ request }) => {
+    const { body } = (await request.json()) as { body: { currentPassword: string } };
+    if (body.currentPassword !== 'password1!') {
+      return HttpResponse.json(
+        fail({ code: 'AUTH-400-06', message: '현재 비밀번호가 일치하지 않습니다.' }),
+        { status: 400 },
+      );
+    }
+    return HttpResponse.json(
+      ok({ email: 'hong@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo('changed') }),
+    );
+  }),
+  http.put(API('/api/auth/v1/members/me/agreements'), async ({ request }) => {
+    const { body } = (await request.json()) as {
+      body: { isLocationAgreed: string; isMarketingAgreed: string };
+    };
+    return HttpResponse.json(ok({ isTermsAgreed: 'Y', isPrivacyAgreed: 'Y', ...body }));
+  }),
+  http.post(API('/api/auth/v1/members/me/withdraw'), async ({ request }) => {
+    const { body } = (await request.json()) as { body: { password: string } };
+    if (body.password !== 'password1!') {
+      return HttpResponse.json(
+        fail({ code: 'AUTH-400-06', message: '현재 비밀번호가 일치하지 않습니다.' }),
+        { status: 400 },
+      );
+    }
+    return HttpResponse.json(ok(null));
+  }),
+
+  // 서버 코드 (shared/api/enumCodes.ts)
+  http.get(API('/api/system/v1/codes/enums/:name'), ({ params }) => {
+    const codes = ENUM_CODES[String(params.name)];
+    return codes
+      ? HttpResponse.json(ok(codes))
+      : HttpResponse.json(fail({ code: 'SYSTEM-404-01', message: '코드를 찾을 수 없습니다.' }), {
+          status: 404,
+        });
+  }),
 
   // ⚠️ nova-api에 아직 없는 임시 API (features/recovery/api/recoveryApi.ts)
-  http.post(API('/api/auth/v1/member/public/find-email'), () =>
+  http.post(API('/api/auth/v1/members/find-email'), () =>
     HttpResponse.json(ok({ maskedEmail: 'ho*****@nova.com' })),
   ),
-  http.post(API('/api/auth/v1/member/public/password-reset'), () => HttpResponse.json(ok(null))),
-
-  // ⚠️ nova-api에 아직 없는 임시 API (features/profile/api/profileApi.ts)
-  http.put(API('/api/auth/v1/member/me'), async ({ request }) => {
-    const { body } = (await request.json()) as { body: { name: string } };
-    return HttpResponse.json(ok({ name: body.name }));
-  }),
+  http.post(API('/api/auth/v1/members/password-reset'), () => HttpResponse.json(ok(null))),
 ];

@@ -48,6 +48,9 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   Object.entries(buildCommonHeaders()).forEach(([key, value]) => config.headers.set(key, value));
+  // 파일 업로드(FormData)는 JSON 기본 헤더를 지운다.
+  // 그대로 두면 axios 가 FormData 를 JSON 문자열로 바꿔 보내고, 지우면 브라우저가 multipart 경계(boundary)를 붙인다.
+  if (config.data instanceof FormData) config.headers.delete('Content-Type');
   const token = tokenStore.getAccessToken();
   if (token && !config.skipAuth) {
     config.headers.set(HEADER.AUTHORIZATION, `Bearer ${token}`);

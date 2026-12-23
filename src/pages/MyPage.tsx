@@ -1,25 +1,37 @@
 /**
- * 내 정보 화면 (`/me`, 로그인 필요)
+ * 내 정보 화면 (/me)
  *
- * - 기본 정보: 로그인할 때 받은 이메일·이름·성별을 보여 준다
- *   (nova-api에 "내 정보 조회" API가 생기면 useQuery로 바꾼다)
- * - 정보 변경: `/me/edit` 로 이동
- * - 로그인 관리: 이 기기 로그아웃, 모든 기기 로그아웃(확인 창을 거친다)
+ * - 사진·기본 정보: 서버 내 정보(`GET /members/me`)와 내 사진을 보여 준다
+ * - 프로필 수정, 사진 관리 바로가기
+ * - 계정: 비밀번호 변경, 이 기기 로그아웃, 모든 기기 로그아웃(확인 창), 회원 탈퇴
  */
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { GenderCode, useAuthStore, useLogout, useLogoutAll } from '@/features/auth';
+import { GenderCode, useLogout, useLogoutAll } from '@/features/auth';
+import { ProfilePhotoGrid, useMyInfo } from '@/features/profile';
 import { Button } from '@/shared/ui/Button';
 import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
+import { ErrorState } from '@/shared/ui/ErrorState';
+import { Spinner } from '@/shared/ui/Spinner';
+import { formatPhone } from '@/shared/utils/string';
+
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section aria-label={title} className="flex flex-col gap-3 rounded-xl bg-white p-5 shadow-sm">
+      <h2 className="text-sm font-semibold text-gray-500">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function MyPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
+  const { data: info, isPending, isError, refetch } = useMyInfo();
   const logout = useLogout();
   const logoutAll = useLogoutAll();
-  const gender = GenderCode.fromCode(user?.gender);
 
   const goLogin = () => void navigate('/login', { replace: true });
 
@@ -31,45 +43,55 @@ export default function MyPage() {
     if (confirmed) logoutAll.mutate(undefined, { onSuccess: goLogin });
   };
 
+  const gender = GenderCode.fromCode(info?.gender);
+
   return (
-    <section className="mx-auto flex w-full max-w-lg flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('me.title')}</h1>
 
-      {/* 기본 정보 */}
-      <div className="rounded-xl bg-white p-5 shadow-sm">
-        <div className="mb-4 flex items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-lg font-bold text-primary-foreground"
-          >
-            {user?.name.charAt(0)}
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-lg font-semibold">{user?.name}</p>
-            <p className="truncate text-sm text-gray-500">{user?.email}</p>
-          </div>
-        </div>
-        <h2 className="mb-2 text-sm font-semibold text-gray-500">{t('me.profile')}</h2>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-gray-500">{t('me.email')}</dt>
-          <dd className="break-all">{user?.email}</dd>
-          <dt className="text-gray-500">{t('me.name')}</dt>
-          <dd>{user?.name}</dd>
-          <dt className="text-gray-500">{t('me.gender')}</dt>
-          <dd>{gender ? t(gender.labelKey) : '-'}</dd>
-        </dl>
-        <Link
-          to="/me/edit"
-          className={buttonVariants({ variant: 'outline', className: 'mt-4 w-full' })}
-        >
-          {t('profile.title')}
-        </Link>
-      </div>
+      {isPending && <Spinner size="lg" className="mx-auto my-8" />}
+      {isError && <ErrorState onRetry={() => void refetch()} />}
 
-      {/* 로그인 관리 */}
-      <div className="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-semibold text-gray-500">{t('me.security')}</h2>
-        <div className="flex flex-col gap-2">
+      {info && (
+        <>
+          <Card title={t('me.photos')}>
+            <ProfilePhotoGrid />
+            <Link to="/me/photos" className={buttonVariants({ variant: 'outline' })}>
+              {t('me.managePhotos')}
+            </Link>
+          </Card>
+
+          <Card title={t('me.profile')}>
+            <div>
+              <p className="text-lg font-semibold">{info.nickname}</p>
+              <p className="truncate text-sm text-gray-500">{info.account.email}</p>
+            </div>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+              <dt className="text-gray-500">{t('me.name')}</dt>
+              <dd>{info.account.name}</dd>
+              <dt className="text-gray-500">{t('me.phoneNumber')}</dt>
+              <dd>{formatPhone(info.account.phoneNumber)}</dd>
+              <dt className="text-gray-500">{t('me.birthDate')}</dt>
+              <dd>{info.birthDate}</dd>
+              <dt className="text-gray-500">{t('me.gender')}</dt>
+              <dd>{gender ? t(gender.labelKey) : '-'}</dd>
+              <dt className="text-gray-500">{t('me.address')}</dt>
+              <dd>
+                {info.account.city} {info.account.district}
+              </dd>
+            </dl>
+            <Link to="/me/edit" className={buttonVariants({ variant: 'outline' })}>
+              {t('profile.title')}
+            </Link>
+          </Card>
+        </>
+      )}
+
+      <Card title={t('me.security')}>
+        <Link to="/me/password" className={buttonVariants({ variant: 'outline' })}>
+          {t('account.password.title')}
+        </Link>
+        <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
           <p className="text-sm text-gray-600">{t('me.logoutDesc')}</p>
           <Button
             variant="outline"
@@ -79,7 +101,7 @@ export default function MyPage() {
             {t('nav.logout')}
           </Button>
         </div>
-        <div className="flex flex-col gap-2 border-t border-gray-100 pt-4">
+        <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
           <p className="text-sm text-gray-600">{t('me.logoutAllDesc')}</p>
           <Button
             variant="danger"
@@ -89,7 +111,13 @@ export default function MyPage() {
             {t('me.logoutAll')}
           </Button>
         </div>
-      </div>
-    </section>
+      </Card>
+
+      <p className="text-center text-sm">
+        <Link to="/me/withdraw" className="text-gray-500 underline">
+          {t('account.withdraw.title')}
+        </Link>
+      </p>
+    </div>
   );
 }

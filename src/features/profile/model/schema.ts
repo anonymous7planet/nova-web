@@ -1,71 +1,59 @@
 /**
- * 내 정보 변경 폼 규칙
- *
- * nova-api에 "내 정보 조회" API가 없어 이름 말고는 지금 값을 모른다.
- * 그래서 이름만 필수이고, 나머지는 **비워 두면 바꾸지 않는다**(서버에 null로 보낸다).
- *
- * | 칸 | 규칙 |
- * |---|---|
- * | 이름 | 필수 |
- * | 휴대폰 | 비우거나, 휴대폰 번호 형식 |
- * | 시/도·구/군 | 둘 다 비우거나, 둘 다 입력 (주소는 함께 바꾼다) |
+ * 프로필 수정 폼 도우미. 검사 규칙은 회원가입과 같다 (`profileSchema`, features/signup).
  */
-import { z } from 'zod';
-import { KoreaCityCode } from '@/features/signup';
-import { MOBILE_PHONE_REGEX, rules } from '@/shared/utils/validation';
-import type { UpdateProfileRequest } from './types';
+import type { ProfileFormValues } from '@/features/signup';
+import { YesNoCode } from '@/shared/api/codes';
+import type { MyInfo } from './types';
 
-export const profileEditSchema = z
-  .object({
-    name: rules.required(),
-    phoneNumber: z
-      .string()
-      .trim()
-      .refine((value) => value === '' || MOBILE_PHONE_REGEX.test(value), 'validation.mobilePhone'),
-    city: z
-      .string()
-      // 반환 타입을 boolean 으로 적어 둔다 (안 적으면 TS 가 타입 가드로 추론해 폼 값 타입이 좁아진다)
-      .refine(
-        (value): boolean => value === '' || KoreaCityCode.isValid(value),
-        'validation.select',
-      ),
-    district: z.string().trim(),
-  })
-  // 시/도를 골랐으면 구/군도 입력해야 한다
-  .refine((values) => values.city === '' || values.district !== '', {
-    path: ['district'],
-    message: 'validation.required',
-  })
-  // 구/군만 입력하고 시/도를 비우면 안 된다
-  .refine((values) => values.district === '' || values.city !== '', {
-    path: ['city'],
-    message: 'validation.select',
-  });
-
-export type ProfileEditFormValues = z.infer<typeof profileEditSchema>;
-
-/** 폼 처음 값. 이름은 로그인 정보에서 채운다 */
-export function createProfileEditDefaults(name = ''): ProfileEditFormValues {
-  return { name, phoneNumber: '', city: '', district: '' };
-}
-
-/** 빈 문자열이면 null(바꾸지 않음) */
-function orNull(value: string): string | null {
-  return value.trim() === '' ? null : value.trim();
-}
+/** 숫자 → 입력칸 글자. 비었거나 0 이면 빈칸 (서버는 비운 양을 0 으로 저장한다) */
+const amountText = (value: number | null | undefined) => (value ? String(value) : '');
 
 /**
- * 폼 값 → 서버 요청. 빈 칸은 null(바꾸지 않음), 휴대폰은 숫자만 보낸다
+ * 서버 내 정보 → 프로필 수정 폼 기본값
+ *
+ * - `null` 은 빈 글자로 바꾼다
+ * - 흡연·음주가 "아니오" 면 상세 칸은 비운다
+ * - 자기소개가 없으면 빈 칸 1개를 둔다 (최소 1개)
  *
  * @example
- * toUpdateProfileRequest({ name: '홍길동', phoneNumber: '010-1234-5678', city: '', district: '' });
- * // { name: '홍길동', phoneNumber: '01012345678', city: null, district: null }
+ * useForm({ defaultValues: toProfileFormValues(myInfo) });
  */
-export function toUpdateProfileRequest(values: ProfileEditFormValues): UpdateProfileRequest {
+export function toProfileFormValues(info: MyInfo): ProfileFormValues {
+  const smoker = info.isSmoker === YesNoCode.YES.code;
+  const drinker = info.isDrinker === YesNoCode.YES.code;
+
   return {
-    name: values.name.trim(),
-    phoneNumber: values.phoneNumber ? values.phoneNumber.replaceAll(/\D/g, '') : null,
-    city: orNull(values.city),
-    district: orNull(values.district),
+    city: info.account.city ?? '',
+    district: info.account.district ?? '',
+    nickname: info.nickname ?? '',
+    height: info.height == null ? '' : String(info.height),
+    bodyType: info.bodyType ?? '',
+    mbti: info.mbti ?? '',
+    bloodType: info.bloodType ?? '',
+    educationLevel: info.educationLevel ?? '',
+    elementarySchool: info.elementarySchool ?? '',
+    middleSchool: info.middleSchool ?? '',
+    highSchool: info.highSchool ?? '',
+    university: info.university ?? '',
+    major: info.major ?? '',
+    jobCategory: info.jobCategory ?? '',
+    jobDetail: info.jobDetail ?? '',
+    incomeRange: info.incomeRange ?? '',
+    religion: info.religion ?? '',
+    isSmoker: info.isSmoker ?? '',
+    smokingAmount: smoker ? amountText(info.smokingAmount) : '',
+    smokeType: smoker ? (info.smokeType ?? '') : '',
+    isDrinker: info.isDrinker ?? '',
+    drinkingAmount: drinker ? amountText(info.drinkingAmount) : '',
+    drinkingType: drinker ? (info.drinkingType ?? '') : '',
+    maritalStatus: info.maritalStatus ?? '',
+    hasChildren: info.hasChildren ?? '',
+    marriagePlan: info.marriagePlan ?? '',
+    siblingOrder: info.siblingOrder ?? '',
+    hobbies: [...(info.hobbies ?? [])],
+    introductions:
+      info.introductions && info.introductions.length > 0
+        ? info.introductions.map(({ title, content }) => ({ title, content }))
+        : [{ title: '', content: '' }],
   };
 }

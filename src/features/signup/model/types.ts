@@ -8,6 +8,12 @@ import type { Gender } from '@/features/auth';
 import type { YesNo } from '@/shared/api/codes';
 import type { BloodType, EducationLevel, JobCategory, Mbti, Religion } from './codes';
 
+/** 자기소개 한 개 (`MemberSignupDto.IntroductionRequest`). 제목 100자, 내용 1000자까지 */
+export interface Introduction {
+  title: string;
+  content: string;
+}
+
 export interface SignupRequest {
   // 계정·연락처
   email: string;
@@ -32,9 +38,12 @@ export interface SignupRequest {
   /** cm (예: 175.5) */
   height: number;
   educationLevel: EducationLevel;
-  elementarySchool: string;
-  middleSchool: string;
-  highSchool: string;
+  /** 선택 */
+  elementarySchool: string | null;
+  /** 선택 */
+  middleSchool: string | null;
+  /** 선택 */
+  highSchool: string | null;
   university: string | null;
   major: string | null;
   jobCategory: JobCategory;
@@ -47,9 +56,48 @@ export interface SignupRequest {
   drinkingAmount: number | null;
   drinkingType: string | null;
 
+  // 결혼·가족·관심사 (코드 값은 서버 GET /api/system/v1/codes/enums/{이름} 으로 받는다)
+  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 AUTH-409-03 */
+  nickname: string;
+  /** 체형 (bodyType 코드) */
+  bodyType: string;
+  /** 소득 (incomeRange 코드) */
+  incomeRange: string;
+  /** 결혼 여부 (maritalStatus 코드) */
+  maritalStatus: string;
+  hasChildren: YesNo;
+  /** 결혼 계획 (marriagePlan 코드) */
+  marriagePlan: string;
+  /** 형제 순서 (siblingOrder 코드) */
+  siblingOrder: string;
+  /** 관심사 (hobby 코드) 1~5개 */
+  hobbies: string[];
+  /** 자기소개 1~3개 */
+  introductions: Introduction[];
+
   // 약관 동의
   isTermsAgreed: YesNo;
   isPrivacyAgreed: YesNo;
   isLocationAgreed: YesNo;
   isMarketingAgreed: YesNo;
 }
+
+/**
+ * 프로필 요청 (nova-api `MemberProfileDto.ProfileUpdateRequest`).
+ * 회원가입 요청에서 계정·생년월일·성별·약관을 뺀 항목과 같다. **전체 교체**라 비운 선택 항목은 지워진다.
+ */
+export type ProfileRequest = Omit<
+  SignupRequest,
+  | 'email'
+  | 'password'
+  | 'passwordConfirm'
+  | 'name'
+  | 'phoneNumber'
+  | 'ci'
+  | 'birthDate'
+  | 'gender'
+  | 'isTermsAgreed'
+  | 'isPrivacyAgreed'
+  | 'isLocationAgreed'
+  | 'isMarketingAgreed'
+>;

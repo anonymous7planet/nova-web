@@ -147,4 +147,43 @@ describe('LoginForm', () => {
     expect(await screen.findByText('홈')).toBeInTheDocument();
     await waitFor(() => expect(savedEmail.get()).toBe('user@nova.com'));
   });
+
+  it.each([
+    ['AUTH-400-03', 400, '아이디 또는 비밀번호가 올바르지 않습니다.'],
+    ['AUTH-410-01', 410, '이미 탈퇴한 회원입니다.'],
+  ])('%s 는 확인 창 대신 폼 안에 서버 문구로 보여 준다', async (code, status, message) => {
+    server.use(
+      mock.post(API('/api/auth/v1/login'), () =>
+        HttpResponse.json(fail({ code, message }), { status }),
+      ),
+    );
+    const { user } = renderWithProviders(<LoginForm />);
+    await user.type(emailInput(), 'user@nova.com');
+    await user.type(passwordInput(), 'password1!');
+    await user.click(screen.getByRole('button', { name: '로그인' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.queryByRole('link', { name: '비밀번호 찾기' })).not.toBeInTheDocument();
+  });
+
+  it('계정이 잠기면(AUTH-423-01) 비밀번호 찾기 링크를 함께 보여 준다', async () => {
+    server.use(
+      mock.post(API('/api/auth/v1/login'), () =>
+        HttpResponse.json(
+          fail({ code: 'AUTH-423-01', message: '로그인 시도 횟수를 초과하여 계정이 잠겼습니다.' }),
+          { status: 423 },
+        ),
+      ),
+    );
+    const { user } = renderWithProviders(<LoginForm />);
+    await user.type(emailInput(), 'user@nova.com');
+    await user.type(passwordInput(), 'password1!');
+    await user.click(screen.getByRole('button', { name: '로그인' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('계정이 잠겼습니다');
+    expect(screen.getByRole('link', { name: '비밀번호 찾기' })).toHaveAttribute(
+      'href',
+      '/reset-password',
+    );
+  });
 });

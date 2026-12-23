@@ -11,9 +11,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { z } from 'zod';
+import { ErrorCode } from '@/shared/api/errorCodes';
 import { applyServerViolations } from '@/shared/api/formErrors';
 import { handleApiError } from '@/shared/api/errorHandler';
+import { isNovaApiError } from '@/shared/api/NovaApiError';
 import { Button } from '@/shared/ui/Button';
 import { Checkbox } from '@/shared/ui/Checkbox';
 import { FormField } from '@/shared/ui/FormField';
@@ -31,6 +34,13 @@ const loginSchema = z.object({
 });
 export type LoginFormValues = z.infer<typeof loginSchema>;
 
+/** 로그인 칸 아래에 바로 보여 줄 오류 (확인 창 대신) */
+const INLINE_ERROR_CODES = new Set<string>([
+  ErrorCode.LOGIN_FAILED,
+  ErrorCode.USER_WITHDRAWN,
+  ErrorCode.ACCOUNT_LOCKED,
+]);
+
 export interface LoginFormProps {
   /** 로그인 성공 후 실행 (예: 원래 가려던 화면으로 이동) */
   onSuccess?: () => void;
@@ -41,6 +51,8 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   const login = useLogin();
   // 저장된 이메일은 처음 그릴 때 한 번만 읽는다
   const [initialEmail] = useState(() => savedEmail.get());
+  // 로그인 실패·탈퇴·잠김 안내 (서버 문구)
+  const [loginError, setLoginError] = useState<{ code: string; message: string } | null>(null);
   const {
     register,
     handleSubmit,
@@ -58,10 +70,15 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   const onSubmit = handleSubmit(async ({ rememberEmail, ...request }) => {
     // mutate 의 onSuccess 콜백은 쓰지 않는다: 로그인되자마자 화면이 바뀌어 이 폼이 사라지면
     // 콜백이 불리지 않는다. mutateAsync 의 Promise 는 화면이 바뀌어도 끝까지 이어진다.
+    setLoginError(null);
     try {
       await login.mutateAsync(request);
     } catch (error) {
-      if (!applyServerViolations(error, setError)) handleApiError(error);
+      if (isNovaApiError(error) && INLINE_ERROR_CODES.has(error.code)) {
+        setLoginError({ code: error.code, message: error.message });
+      } else if (!applyServerViolations(error, setError)) {
+        handleApiError(error);
+      }
       return;
     }
     if (rememberEmail) savedEmail.save(request.email);
@@ -94,6 +111,19 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         />
       </FormField>
       <Checkbox label={t('login.rememberEmail')} {...register('rememberEmail')} />
+      {loginError && (
+        <div role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+          <p>{loginError.message}</p>
+          {loginError.code === ErrorCode.ACCOUNT_LOCKED && (
+            <p className="mt-1">
+              {t('login.lockedHint')}{' '}
+              <Link to="/reset-password" className="font-medium underline">
+                {t('login.resetPassword')}
+              </Link>
+            </p>
+          )}
+        </div>
+      )}
       <Button type="submit" fullWidth loading={login.isPending}>
         {login.isPending ? t('login.submitting') : t('login.submit')}
       </Button>

@@ -12,7 +12,7 @@ import type { SignupFormValues } from '../model/schema';
 const AGREEMENTS = [
   { name: 'isTermsAgreed', labelKey: 'signup.agreement.terms', required: true },
   { name: 'isPrivacyAgreed', labelKey: 'signup.agreement.privacy', required: true },
-  { name: 'isLocationAgreed', labelKey: 'signup.agreement.location', required: true },
+  { name: 'isLocationAgreed', labelKey: 'signup.agreement.location', required: false },
   { name: 'isMarketingAgreed', labelKey: 'signup.agreement.marketing', required: false },
 ] as const;
 

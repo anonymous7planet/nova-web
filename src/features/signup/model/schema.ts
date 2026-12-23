@@ -22,7 +22,7 @@ import {
   MbtiCode,
   ReligionCode,
 } from './codes';
-import type { SignupRequest } from './types';
+import type { ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
 export const HEIGHT_RANGE = { min: 50, max: 250 } as const;
@@ -44,22 +44,95 @@ function optionalAmount(integer = false) {
     }, 'auth:signup.validation.amount');
 }
 
+/** 서버 코드 목록에서 골라야 하는 칸 (목록은 서버에서 받으므로 비었는지만 본다) */
+const serverCodeField = () => z.string().min(1, 'validation.select');
+
+/** 글자 수 제한이 있는 선택 칸 */
+const optionalText = (max: number) => z.string().trim().max(max, 'validation.tooLong');
+
+/** 닉네임: 2~10자, 한글·영문·숫자 (서버 `@Size(min=2,max=10)`, `@Pattern`) */
+export const NICKNAME_REGEX = /^[가-힣a-zA-Z0-9]{2,10}$/;
+
+/** 관심사 개수 (서버 `@Size(min=1, max=5)`) */
+export const HOBBY_RANGE = { min: 1, max: 5 } as const;
+/** 자기소개 개수와 글자 수 (서버 `@Size(min=1, max=3)`, 제목 100자, 내용 1000자) */
+export const INTRODUCTION_LIMIT = { min: 1, max: 3, title: 100, content: 1000 } as const;
+
+const introductionSchema = z.object({
+  title: rules.required().max(INTRODUCTION_LIMIT.title, 'validation.tooLong'),
+  content: rules.required().max(INTRODUCTION_LIMIT.content, 'validation.tooLong'),
+});
+
 /** 반드시 체크해야 하는 약관 */
 const requiredAgreement = z.boolean().refine(Boolean, 'auth:signup.validation.agreement');
 
+/**
+ * 프로필 칸 규칙. 회원가입과 프로필 수정이 함께 쓴다.
+ *
+ * nova-api `MemberProfileDto.ProfileUpdateRequest` 와 같은 항목이다
+ * (생년월일·성별·계정 정보는 가입 때만 받고 바꿀 수 없다).
+ *
+ * @example
+ * const profileSchema = z.object(profileShape);
+ */
+export const profileShape = {
+  city: codeField(KoreaCityCode),
+  district: rules.required(),
+  nickname: rules.required().regex(NICKNAME_REGEX, 'auth:signup.validation.nickname'),
+  height: rules.required().refine((value) => {
+    const height = Number(value);
+    return Number.isFinite(height) && height >= HEIGHT_RANGE.min && height <= HEIGHT_RANGE.max;
+  }, 'auth:signup.validation.height'),
+  bodyType: serverCodeField(),
+  mbti: codeField(MbtiCode),
+  bloodType: codeField(BloodTypeCode),
+  educationLevel: codeField(EducationLevelCode),
+  elementarySchool: optionalText(100),
+  middleSchool: optionalText(100),
+  highSchool: optionalText(100),
+  university: optionalText(100),
+  major: optionalText(100),
+  jobCategory: codeField(JobCategoryCode),
+  jobDetail: rules.required(),
+  incomeRange: serverCodeField(),
+  religion: codeField(ReligionCode),
+  isSmoker: codeField(YesNoCode),
+  smokingAmount: optionalAmount(true),
+  smokeType: z.string().trim(),
+  isDrinker: codeField(YesNoCode),
+  drinkingAmount: optionalAmount(),
+  drinkingType: z.string().trim(),
+  maritalStatus: serverCodeField(),
+  hasChildren: codeField(YesNoCode),
+  marriagePlan: serverCodeField(),
+  siblingOrder: serverCodeField(),
+  hobbies: z
+    .array(z.string())
+    .min(HOBBY_RANGE.min, 'auth:signup.validation.hobbies')
+    .max(HOBBY_RANGE.max, 'auth:signup.validation.hobbies'),
+  introductions: z
+    .array(introductionSchema)
+    .min(INTRODUCTION_LIMIT.min)
+    .max(INTRODUCTION_LIMIT.max),
+};
+
+/** 프로필 수정 폼 검사 규칙 */
+export const profileSchema = z.object(profileShape);
+
+/** 프로필 수정 폼 값 */
+export type ProfileFormValues = z.infer<typeof profileSchema>;
+
 export const signupSchema = z
   .object({
-    // ① 계정·연락처
+    // 계정·연락처
     email: rules.email(),
     password: rules.password(),
     passwordConfirm: rules.required(),
     name: rules.required(),
     phoneNumber: rules.mobilePhone(),
     ci: z.string().min(1, 'auth:signup.validation.identity'),
-    city: codeField(KoreaCityCode),
-    district: rules.required(),
 
-    // ② 프로필
+    // 가입 때만 받는 프로필 (바꿀 수 없음)
     birthDate: rules
       .required()
       .refine(
@@ -67,32 +140,14 @@ export const signupSchema = z
         'auth:signup.validation.birthDate',
       ),
     gender: codeField(GenderCode),
-    height: rules.required().refine((value) => {
-      const height = Number(value);
-      return Number.isFinite(height) && height >= HEIGHT_RANGE.min && height <= HEIGHT_RANGE.max;
-    }, 'auth:signup.validation.height'),
-    mbti: codeField(MbtiCode),
-    bloodType: codeField(BloodTypeCode),
-    educationLevel: codeField(EducationLevelCode),
-    elementarySchool: rules.required(),
-    middleSchool: rules.required(),
-    highSchool: rules.required(),
-    university: z.string().trim(),
-    major: z.string().trim(),
-    jobCategory: codeField(JobCategoryCode),
-    jobDetail: rules.required(),
-    religion: codeField(ReligionCode),
-    isSmoker: codeField(YesNoCode),
-    smokingAmount: optionalAmount(true),
-    smokeType: z.string().trim(),
-    isDrinker: codeField(YesNoCode),
-    drinkingAmount: optionalAmount(),
-    drinkingType: z.string().trim(),
 
-    // ③ 약관 동의
+    // 주소·프로필 (수정 화면과 같은 규칙)
+    ...profileShape,
+
+    // 약관 동의 (위치기반·마케팅은 선택)
     isTermsAgreed: requiredAgreement,
     isPrivacyAgreed: requiredAgreement,
-    isLocationAgreed: requiredAgreement,
+    isLocationAgreed: z.boolean(),
     isMarketingAgreed: z.boolean(),
   })
   .refine((values) => values.password === values.passwordConfirm, {
@@ -142,6 +197,15 @@ export const SIGNUP_DEFAULT_VALUES: SignupFormValues = {
   isDrinker: '',
   drinkingAmount: '',
   drinkingType: '',
+  nickname: '',
+  bodyType: '',
+  incomeRange: '',
+  maritalStatus: '',
+  hasChildren: '',
+  marriagePlan: '',
+  siblingOrder: '',
+  hobbies: [],
+  introductions: [{ title: '', content: '' }],
   isTermsAgreed: false,
   isPrivacyAgreed: false,
   isLocationAgreed: false,
@@ -164,21 +228,26 @@ export const SIGNUP_STEPS = [
     ],
   },
   {
-    key: 'profile',
+    key: 'basic',
+    fields: ['nickname', 'birthDate', 'gender', 'height', 'bodyType', 'mbti', 'bloodType'],
+  },
+  {
+    key: 'career',
     fields: [
-      'birthDate',
-      'gender',
-      'height',
-      'mbti',
-      'bloodType',
       'educationLevel',
-      'elementarySchool',
-      'middleSchool',
-      'highSchool',
       'university',
       'major',
+      'highSchool',
+      'middleSchool',
+      'elementarySchool',
       'jobCategory',
       'jobDetail',
+      'incomeRange',
+    ],
+  },
+  {
+    key: 'life',
+    fields: [
       'religion',
       'isSmoker',
       'smokingAmount',
@@ -186,7 +255,15 @@ export const SIGNUP_STEPS = [
       'isDrinker',
       'drinkingAmount',
       'drinkingType',
+      'maritalStatus',
+      'hasChildren',
+      'marriagePlan',
+      'siblingOrder',
     ],
+  },
+  {
+    key: 'intro',
+    fields: ['hobbies', 'introductions'],
   },
   {
     key: 'agreement',
@@ -198,21 +275,28 @@ export type SignupStepKey = (typeof SIGNUP_STEPS)[number]['key'];
 
 /**
  * 서버 오류의 필드 이름을 폼 필드 이름으로 바꾼다.
- * 서버의 비밀번호 일치 검사(`isPasswordMatch()`)는 `passwordMatch` 로 오므로 확인 칸에 붙인다.
+ * - 서버의 비밀번호 일치 검사(`isPasswordMatch()`)는 `passwordMatch` 로 오므로 확인 칸에 붙인다.
+ * - 목록 항목은 `introductions[0].title` 로 오므로 폼 경로 `introductions.0.title` 로 바꾼다.
  *
- * @example toSignupField('passwordMatch') // 'passwordConfirm'
+ * @example
+ * toSignupField('passwordMatch');          // 'passwordConfirm'
+ * toSignupField('introductions[0].title'); // 'introductions.0.title'
  */
 export function toSignupField(serverField: string): string {
-  return serverField === 'passwordMatch' ? 'passwordConfirm' : serverField;
+  if (serverField === 'passwordMatch') return 'passwordConfirm';
+  return serverField.replaceAll(/\[(\d+)\]/g, '.$1');
 }
 
 /**
  * 입력칸이 몇 번째 단계(0부터)에 있는지 돌려준다. 없으면 -1.
  *
  * @example findStepIndex('mbti') // 1
+ * findStepIndex('introductions.0.title') // 4
  */
 export function findStepIndex(field: string): number {
-  return SIGNUP_STEPS.findIndex((step) => (step.fields as readonly string[]).includes(field));
+  // 목록 항목(introductions.0.title)은 맨 앞 이름(introductions)으로 찾는다
+  const root = field.split(/[.[]/)[0] ?? field;
+  return SIGNUP_STEPS.findIndex((step) => (step.fields as readonly string[]).includes(root));
 }
 
 /** 빈 글자는 null 로 */
@@ -223,6 +307,8 @@ const emptyToNull = (value: string) => (value === '' ? null : value);
  * - 휴대폰 번호: 숫자만 남긴다 (`010-1234-5678` → `01012345678`)
  * - 키·흡연량·주량: 숫자로 바꾼다
  * - 흡연·음주를 "아니오" 로 고르면 상세 값은 보내지 않는다
+ * - 학교 등 선택 칸: 비었으면 null
+ * - 관심사: 같은 값은 한 번만, 자기소개: 앞뒤 공백 제거
  * - 약관 체크: `Y` / `N`
  *
  * 값은 `signupSchema` 검사를 통과했다고 본다.
@@ -231,9 +317,6 @@ const emptyToNull = (value: string) => (value === '' ? null : value);
  * signupApi.signup(toSignupRequest(values));
  */
 export function toSignupRequest(values: SignupFormValues): SignupRequest {
-  const smoker = values.isSmoker === YesNoCode.YES.code;
-  const drinker = values.isDrinker === YesNoCode.YES.code;
-
   return {
     email: values.email,
     password: values.password,
@@ -241,33 +324,62 @@ export function toSignupRequest(values: SignupFormValues): SignupRequest {
     name: values.name,
     phoneNumber: values.phoneNumber.replaceAll(/\D/g, ''),
     ci: values.ci,
-    city: values.city,
-    district: values.district,
-
     birthDate: values.birthDate,
     gender: values.gender as SignupRequest['gender'],
-    mbti: values.mbti as SignupRequest['mbti'],
-    bloodType: values.bloodType as SignupRequest['bloodType'],
-    height: Number(values.height),
-    educationLevel: values.educationLevel as SignupRequest['educationLevel'],
-    elementarySchool: values.elementarySchool,
-    middleSchool: values.middleSchool,
-    highSchool: values.highSchool,
-    university: emptyToNull(values.university),
-    major: emptyToNull(values.major),
-    jobCategory: values.jobCategory as SignupRequest['jobCategory'],
-    jobDetail: values.jobDetail,
-    religion: values.religion as SignupRequest['religion'],
-    isSmoker: values.isSmoker as SignupRequest['isSmoker'],
-    smokingAmount: smoker && values.smokingAmount !== '' ? Number(values.smokingAmount) : null,
-    smokeType: smoker ? emptyToNull(values.smokeType) : null,
-    isDrinker: values.isDrinker as SignupRequest['isDrinker'],
-    drinkingAmount: drinker && values.drinkingAmount !== '' ? Number(values.drinkingAmount) : null,
-    drinkingType: drinker ? emptyToNull(values.drinkingType) : null,
-
+    ...toProfileRequest(values),
     isTermsAgreed: toYesNo(values.isTermsAgreed),
     isPrivacyAgreed: toYesNo(values.isPrivacyAgreed),
     isLocationAgreed: toYesNo(values.isLocationAgreed),
     isMarketingAgreed: toYesNo(values.isMarketingAgreed),
+  };
+}
+
+/**
+ * 프로필 폼 값 → nova-api 프로필 요청 (가입·수정 공통)
+ *
+ * - 빈 학교·전공은 `null`
+ * - 흡연·음주가 "아니오" 면 상세 값은 `null`
+ * - 관심사는 같은 값을 한 번만, 자기소개는 앞뒤 공백 제거
+ *
+ * @example
+ * profileApi.update(toProfileRequest(values));
+ */
+export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
+  const smoker = values.isSmoker === YesNoCode.YES.code;
+  const drinker = values.isDrinker === YesNoCode.YES.code;
+
+  return {
+    city: values.city,
+    district: values.district,
+    nickname: values.nickname,
+    mbti: values.mbti as ProfileRequest['mbti'],
+    bloodType: values.bloodType as ProfileRequest['bloodType'],
+    height: Number(values.height),
+    educationLevel: values.educationLevel as ProfileRequest['educationLevel'],
+    elementarySchool: emptyToNull(values.elementarySchool),
+    middleSchool: emptyToNull(values.middleSchool),
+    highSchool: emptyToNull(values.highSchool),
+    university: emptyToNull(values.university),
+    major: emptyToNull(values.major),
+    jobCategory: values.jobCategory as ProfileRequest['jobCategory'],
+    jobDetail: values.jobDetail,
+    religion: values.religion as ProfileRequest['religion'],
+    isSmoker: values.isSmoker as ProfileRequest['isSmoker'],
+    smokingAmount: smoker && values.smokingAmount !== '' ? Number(values.smokingAmount) : null,
+    smokeType: smoker ? emptyToNull(values.smokeType) : null,
+    isDrinker: values.isDrinker as ProfileRequest['isDrinker'],
+    drinkingAmount: drinker && values.drinkingAmount !== '' ? Number(values.drinkingAmount) : null,
+    drinkingType: drinker ? emptyToNull(values.drinkingType) : null,
+    bodyType: values.bodyType,
+    incomeRange: values.incomeRange,
+    maritalStatus: values.maritalStatus,
+    hasChildren: values.hasChildren as ProfileRequest['hasChildren'],
+    marriagePlan: values.marriagePlan,
+    siblingOrder: values.siblingOrder,
+    hobbies: [...new Set(values.hobbies)],
+    introductions: values.introductions.map((item) => ({
+      title: item.title.trim(),
+      content: item.content.trim(),
+    })),
   };
 }

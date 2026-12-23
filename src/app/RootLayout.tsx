@@ -7,6 +7,7 @@
  *   언어 변경은 설정 화면, 로그아웃은 내 정보 화면에서 한다
  *   로그인·회원가입 화면에서는 오른쪽 버튼을 숨긴다 (router.tsx 의 handle.hideHeaderActions)
  */
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, useMatches, useNavigate } from 'react-router';
@@ -18,6 +19,7 @@ import { isRouteHandle } from './routeHandle';
 export function RootLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const status = useAuthBootstrap();
   const user = useAuthStore((s) => s.user);
   const hideHeaderActions = useMatches().some(
@@ -27,6 +29,7 @@ export function RootLayout() {
   useEffect(() => {
     const offExpired = eventBus.on('auth:sessionExpired', () => {
       useAuthStore.getState().signOut();
+      queryClient.clear(); // 이전 사용자의 내 정보 등 캐시 삭제
       void navigate('/login', { replace: true });
     });
     const offPage = eventBus.on('error:page', (payload) => {
@@ -36,7 +39,7 @@ export function RootLayout() {
       offExpired();
       offPage();
     };
-  }, [navigate]);
+  }, [navigate, queryClient]);
 
   return (
     <div className="flex min-h-dvh flex-col">

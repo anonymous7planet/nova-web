@@ -7,8 +7,19 @@ export {
   verifyIdentity,
   type IdentityVerificationResult,
 } from './api/identityVerification';
+export { ProfileFields } from './components/ProfileFields';
 export { SignupForm, type SignupFormProps } from './components/SignupForm';
 export { useSignup } from './hooks/useSignup';
 export * from './model/codes';
-export { SIGNUP_STEPS, signupSchema, toSignupRequest, type SignupFormValues } from './model/schema';
-export type { SignupRequest } from './model/types';
+export {
+  profileSchema,
+  profileShape,
+  SIGNUP_STEPS,
+  signupSchema,
+  toProfileRequest,
+  toSignupField,
+  toSignupRequest,
+  type ProfileFormValues,
+  type SignupFormValues,
+} from './model/schema';
+export type { Introduction, ProfileRequest, SignupRequest } from './model/types';

@@ -37,7 +37,8 @@
     "email": "Please enter a valid email address.",
     "password": "Password must be 8–25 characters and include uppercase, lowercase, a number and a symbol (!@#$%^&*).",
     "mobilePhone": "Please enter a valid mobile number.",
-    "select": "Please make a selection."
+    "select": "Please make a selection.",
+    "tooLong": "You have exceeded the maximum length."
   },
   "code": {
     "gender": {
@@ -138,7 +139,6 @@
   "me": {
     "title": "My page",
     "profile": "Profile",
-    "email": "Email",
     "name": "Name",
     "gender": "Gender",
     "security": "Sign-in",
@@ -146,7 +146,12 @@
     "logoutAll": "Log out of all devices",
     "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
     "logoutAllConfirmTitle": "Log out of all devices?",
-    "logoutAllConfirmMessage": "You will be logged out on every device, including this one."
+    "logoutAllConfirmMessage": "You will be logged out on every device, including this one.",
+    "photos": "My photos",
+    "managePhotos": "Manage photos",
+    "phoneNumber": "Phone",
+    "birthDate": "Date of birth",
+    "address": "Residence"
   },
   "settings": {
     "title": "Settings",
@@ -162,20 +167,50 @@
       "title": "App info",
       "name": "App name",
       "version": "Version"
+    },
+    "agreements": {
+      "title": "Optional consents",
+      "location": "Location-based services",
+      "locationDesc": "Your location is used for nearby recommendations.",
+      "marketing": "Marketing messages",
+      "marketingDesc": "Receive news about events and offers."
     }
   },
   "profile": {
     "title": "Edit profile",
-    "field": {
-      "name": "Name",
-      "phoneNumber": "Mobile number",
-      "city": "City/Province",
-      "district": "District"
-    },
-    "hint": "Fields left blank will not change. Enter city and district together.",
-    "saved": "Your profile has been updated."
+    "hint": "Email, name, phone, date of birth and gender can't be changed.",
+    "saved": "Your profile has been saved."
   },
   "password": {
     "show": "Show password"
+  },
+  "state": {
+    "loadFailed": "Couldn't load the information."
+  },
+  "account": {
+    "password": {
+      "title": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newPasswordConfirm": "Confirm new password",
+      "hint": "8–25 characters with uppercase, lowercase, a number and a symbol (!@#$%^&*)",
+      "notice": "Other devices will be logged out after the change.",
+      "submit": "Change",
+      "done": "Your password has been changed. Other devices need to log in again.",
+      "mismatch": "The new passwords do not match.",
+      "sameAsCurrent": "Enter a password different from the current one."
+    },
+    "withdraw": {
+      "title": "Delete account",
+      "notice1": "You will be logged out on all devices and your profile will no longer be shown.",
+      "notice2": "You can't sign up again with the same information for a set period.",
+      "password": "Confirm password",
+      "reason": "Reason (optional)",
+      "reasonPlaceholder": "Let us know how we can improve.",
+      "submit": "Delete account",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "This can't be undone.",
+      "done": "Your account has been deleted. Thank you for using our service."
+    }
   }
 }
