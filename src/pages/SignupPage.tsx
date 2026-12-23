@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { signInWithResponse, useAuthStore } from '@/features/auth';
 import { SignupForm } from '@/features/signup';
+import { Card } from '@/shared/ui/Card';
 
 export default function SignupPage() {
   const { t } = useTranslation('auth');
@@ -22,7 +23,7 @@ export default function SignupPage() {
   if (status === 'authenticated' && !signedUp) return <Navigate to="/" replace />;
 
   return (
-    <section className="mx-auto mt-4 w-full max-w-md rounded-xl bg-white p-6 shadow-sm">
+    <Card as="section" padding="lg" className="mx-auto mt-4 w-full max-w-md">
       <h1 className="mb-4 text-2xl font-bold">{t('signup.title')}</h1>
       <SignupForm
         onSignedUp={(response) => {
@@ -39,6 +40,6 @@ export default function SignupPage() {
           </Link>
         </p>
       )}
-    </section>
+    </Card>
   );
 }

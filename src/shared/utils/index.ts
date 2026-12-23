@@ -12,6 +12,7 @@ export * from './device';
 export * from './file';
 export * from './number';
 export * from './object';
+export * from './pagination';
 export * from './storage';
 export * from './string';
 export * from './url';

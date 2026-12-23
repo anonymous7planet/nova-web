@@ -48,3 +48,19 @@ if (!window.matchMedia) {
 // 사진 미리보기 주소: 테스트 환경에서는 jsdom File 을 읽지 못하므로 파일 이름으로 가짜 주소를 만든다
 URL.createObjectURL = (blob: Blob) => `blob:${(blob as File).name ?? 'file'}`;
 URL.revokeObjectURL = () => {};
+
+// jsdom 에는 <dialog> 의 showModal/close 가 없다 (Modal·DialogHost 가 쓴다).
+// Esc 키도 흉내 낸다: 브라우저처럼 cancel 이벤트를 보내고, 막지 않았으면 닫는다.
+if (!HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.open = false;
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const dialog = [...document.querySelectorAll('dialog')].findLast((el) => el.open);
+    if (dialog && dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
+  });
+}

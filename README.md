@@ -578,6 +578,7 @@ import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 | 💾 `storage`    | 브라우저 저장소      |
 | 🧱 `object`     | 빈 값·pick·omit      |
 | 📚 `array`      | 묶기·나누기·정렬     |
+| 🔢 `pagination` | 페이지 번호 계산     |
 | ⏱️ `async`      | 지연·debounce·재시도 |
 | 🔗 `url`        | 쿼리 문자열          |
 | 📎 `file`       | 다운로드·확장자      |
@@ -597,6 +598,7 @@ import { formatDate, maskEmail, isBlank } from '@/shared/utils';
 | `storage`    | `localStore` `sessionStore` `createStorage`                                                                      |
 | `object`     | `isEmpty` `pick` `omit` `compact` `deepClone` `typedKeys`                                                        |
 | `array`      | `groupBy` `chunk` `uniq` `uniqBy` `sortBy` `range`                                                               |
+| `pagination` | `getPageItems` `ELLIPSIS`                                                                                        |
 | `async`      | `sleep` `debounce` `throttle` `retry`                                                                            |
 | `url`        | `buildQueryString` `parseQueryString` `joinPath`                                                                 |
 | `file`       | `downloadBlob` `getFileExtension` `isAllowedExtension` `getFileNameFromDisposition`                              |
@@ -653,9 +655,25 @@ GenderCode.options(t); // 셀렉트 옵션
 | ⏳ `PageLoading`    | 화면 전체 로딩          |
 | 🌐 `LanguageSelect` | 언어 선택               |
 | 💬 `dialog`         | 경고창·확인창           |
+| 🗂️ `Card`           | 흰 카드 상자+제목       |
+| 📭 `EmptyState`     | 빈 목록 안내            |
+| 🏷️ `Badge`          | 작은 표시 딱지          |
+| ▒ `Skeleton`        | 로딩 중 회색 자리       |
+| 🪟 `Modal`          | 내용을 넣는 팝업        |
+| 📊 `DataTable`      | 목록 표 (로딩·빈 목록)  |
+| 🔢 `Pagination`     | 페이지 번호 (0부터)     |
+| 📑 `Tabs`           | 탭 (키보드 ← → 이동)    |
 
 ```ts
 if (await dialog.confirm({ message: '삭제할까요?' })) { ... }
+```
+
+목록 화면은 `DataTable` + `Pagination` 에 nova-api `NovaPagingResponse` 를 그대로 넣습니다.
+
+```tsx
+const { data, isPending } = usePosts(page); // NovaPagingResponse<Post>
+<DataTable caption="글 목록" columns={columns} rows={data?.content} rowKey={(p) => p.id} isLoading={isPending} />
+<Pagination page={data?.page ?? 0} totalPages={data?.totalPages ?? 0} onChange={setPage} />
 ```
 
 <details>

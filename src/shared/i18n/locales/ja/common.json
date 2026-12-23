@@ -185,7 +185,8 @@
     "show": "パスワードを表示"
   },
   "state": {
-    "loadFailed": "情報を読み込めませんでした。"
+    "loadFailed": "情報を読み込めませんでした。",
+    "empty": "表示する内容がありません。"
   },
   "account": {
     "password": {
@@ -212,5 +213,11 @@
       "confirmMessage": "退会すると元に戻せません。",
       "done": "退会が完了しました。ご利用ありがとうございました。"
     }
+  },
+  "pagination": {
+    "label": "ページ移動",
+    "prev": "前へ",
+    "next": "次へ",
+    "page": "{{page}} ページ"
   }
 }

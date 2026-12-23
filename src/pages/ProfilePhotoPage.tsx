@@ -7,13 +7,14 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { ProfileImageUploader, ProfilePhotoGrid } from '@/features/photo';
+import { Card } from '@/shared/ui/Card';
 
 export default function ProfilePhotoPage() {
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
 
   return (
-    <section className="mx-auto mt-4 w-full max-w-md rounded-xl bg-white p-6 shadow-sm">
+    <Card as="section" padding="lg" className="mx-auto mt-4 w-full max-w-md">
       <h1 className="mb-2 text-2xl font-bold">{t('photo.title')}</h1>
       <div className="mb-6 flex flex-col gap-2">
         <h2 className="text-sm font-semibold text-gray-500">{t('photo.current')}</h2>
@@ -21,6 +22,6 @@ export default function ProfilePhotoPage() {
         <p className="text-xs text-gray-500">{t('photo.replaceHint')}</p>
       </div>
       <ProfileImageUploader onUploaded={() => void navigate('/me', { replace: true })} />
-    </section>
+    </Card>
   );
 }

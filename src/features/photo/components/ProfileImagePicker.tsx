@@ -12,6 +12,7 @@
  */
 import { useEffect, useId, useRef, type ChangeEvent, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Badge } from '@/shared/ui/Badge';
 import { moveToFront, PROFILE_IMAGE_RULE, type ProfileImageError } from '../model/profileImage';
 
 export interface ProfileImagePickerProps {
@@ -60,9 +61,9 @@ export function ProfileImagePicker({
             <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
               <FilePreview file={file} alt={t('photo.preview', { number: index + 1 })} />
               {index === 0 && (
-                <span className="absolute top-1 left-1 rounded bg-primary px-1.5 py-0.5 text-xs text-white">
+                <Badge variant="solid" className="absolute top-1 left-1">
                   {t('photo.main')}
-                </span>
+                </Badge>
               )}
             </div>
             <div className="flex justify-between text-xs">

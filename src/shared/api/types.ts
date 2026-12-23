@@ -6,6 +6,7 @@
  * - `NovaResponse<T>`       → {@link NovaResponse}
  * - `NovaErrorResponse`     → {@link NovaErrorResponse}
  * - `DisplayTypeCode`       → {@link DisplayType}
+ * - `NovaPagingResponse<T>` → {@link NovaPagingResponse}
  *
  * 자세한 규칙: nova-api `docs/api-client-guide.md`
  */
@@ -61,6 +62,35 @@ export interface NovaResponse<T> {
   error: NovaErrorResponse | null;
   /** 서버 시각 (LocalDateTime 문자열) */
   timestamp: string;
+}
+
+/**
+ * 목록 한 페이지 응답 (nova-api `NovaPagingResponse<T>`). `NovaResponse.data` 에 담겨 온다.
+ *
+ * 페이지 번호는 **0부터** 센다 (Spring Data `Pageable` 과 같음). 화면에 보여 줄 때만 +1 한다.
+ *
+ * @example
+ * const page = await http.get<NovaPagingResponse<Post>>('/api/board/v1/posts', { params: { page: 0, size: 20 } });
+ * <DataTable rows={page.content} ... />
+ * <Pagination page={page.page} totalPages={page.totalPages} onChange={setPage} />
+ */
+export interface NovaPagingResponse<T> {
+  /** 현재 페이지 데이터 (없으면 빈 배열) */
+  content: T[];
+  /** 현재 페이지 번호 (0부터) */
+  page: number;
+  /** 요청한 페이지 크기 */
+  size: number;
+  /** 현재 페이지의 실제 데이터 수 */
+  numberOfElements: number;
+  /** 전체 데이터 수 */
+  totalElements: number;
+  /** 전체 페이지 수 */
+  totalPages: number;
+  first: boolean;
+  last: boolean;
+  hasNext: boolean;
+  hasPrevious: boolean;
 }
 
 /**

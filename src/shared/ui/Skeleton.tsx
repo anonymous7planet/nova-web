@@ -1,0 +1,44 @@
+/**
+ * 로딩 중 회색 자리 (스켈레톤)
+ *
+ * 데이터를 받는 동안 실제 모양과 비슷한 회색 상자를 보여 준다. 화면이 덜 흔들리고 덜 지루하다.
+ * 화면 읽기 프로그램에는 숨긴다(`aria-hidden`). 로딩 중임은 감싸는 곳에서 `aria-busy` 로 알린다.
+ *
+ * @example
+ * <Skeleton className="h-5 w-32" />
+ * <SkeletonText lines={3} />
+ *
+ * @example
+ * <div aria-busy={isPending}>{isPending ? <SkeletonText lines={4} /> : <InfoList />}</div>
+ */
+import type { HTMLAttributes } from 'react';
+import { cn } from '@/shared/utils/cn';
+
+export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn('animate-pulse rounded-md bg-gray-200', className)}
+      {...props}
+    />
+  );
+}
+
+export interface SkeletonTextProps {
+  /** 줄 수 (기본 3). 마지막 줄은 짧게 그린다 */
+  lines?: number;
+  className?: string;
+}
+
+export function SkeletonText({ lines = 3, className }: SkeletonTextProps) {
+  return (
+    <div aria-hidden="true" className={cn('flex flex-col gap-2', className)}>
+      {Array.from({ length: lines }, (_, index) => (
+        <Skeleton
+          key={index}
+          className={cn('h-4', index === lines - 1 && lines > 1 ? 'w-2/3' : 'w-full')}
+        />
+      ))}
+    </div>
+  );
+}

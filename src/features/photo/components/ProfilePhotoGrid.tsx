@@ -9,6 +9,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { YesNoCode } from '@/shared/api/codes';
+import { Badge } from '@/shared/ui/Badge';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useMyProfileImages, useProfileImage } from '../hooks/useProfileImages';
@@ -46,9 +47,9 @@ function PhotoTile({ image, label }: { image: ProfileImage; label: string }) {
         </div>
       )}
       {image.isMain === YesNoCode.YES.code && (
-        <span className="absolute top-1 left-1 rounded bg-primary px-1.5 py-0.5 text-xs text-primary-foreground">
+        <Badge variant="solid" className="absolute top-1 left-1">
           {t('photo.main')}
-        </span>
+        </Badge>
       )}
     </div>
   );

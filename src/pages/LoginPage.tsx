@@ -6,6 +6,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { LoginForm, useAuthStore } from '@/features/auth';
+import { Card } from '@/shared/ui/Card';
 
 /** 외부 사이트로 이동하는 것을 막기 위해 '/' 로 시작하는 내부 경로만 허용한다 */
 function safeRedirect(value: string | null): string {
@@ -22,7 +23,7 @@ export default function LoginPage() {
   if (status === 'authenticated') return <Navigate to={redirect} replace />;
 
   return (
-    <section className="mx-auto mt-8 w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
+    <Card as="section" padding="lg" className="mx-auto mt-8 w-full max-w-sm">
       <h1 className="mb-6 text-2xl font-bold">{t('login.title')}</h1>
       <LoginForm onSuccess={() => void navigate(redirect, { replace: true })} />
       <nav
@@ -45,6 +46,6 @@ export default function LoginPage() {
           {t('signup.title')}
         </Link>
       </p>
-    </section>
+    </Card>
   );
 }
