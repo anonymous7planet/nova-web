@@ -1,3 +1,4 @@
+import { env } from '@/shared/config/env';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -49,12 +50,12 @@ describe('RootLayout 상단 바', () => {
     expect(screen.queryByRole('button', { name: '로그인' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '설정' })).not.toBeInTheDocument();
     // 앱 이름(홈 링크)은 그대로 보인다
-    expect(screen.getByRole('link', { name: 'Nova' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: env.appName })).toBeInTheDocument();
   });
 
   it('왼쪽 위에 로고와 앱 이름을 보여 주고, 누르면 홈으로 간다', async () => {
     renderAt('/login');
-    const home = await screen.findByRole('link', { name: 'Nova' });
+    const home = await screen.findByRole('link', { name: env.appName });
     expect(home).toHaveAttribute('href', '/');
     expect(home.querySelector('img')).toHaveAttribute('src', '/favicon.svg');
   });

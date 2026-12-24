@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 앱으로 설치했을 때 상단 바 색 (src/index.css --color-primary), iPhone 홈 화면 아이콘 -->
-    <meta name="theme-color" content="#6d5bd0" />
+    <!-- 앱으로 설치했을 때 상단 바 색 (.env VITE_THEME_COLOR), iPhone 홈 화면 아이콘 -->
+    <meta name="theme-color" content="%VITE_THEME_COLOR%" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <title>%VITE_APP_NAME%</title>
     <!-- 저장된 테마(밝게·어둡게)를 화면이 그려지기 전에 적용한다 (깜빡임 방지) -->
-    <script src="/theme-init.js"></script>
+    <script src="/theme-init.js" data-storage-prefix="%APP_ID%:"></script>
   </head>
   <body>
     <div id="root"></div>

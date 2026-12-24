@@ -22,6 +22,11 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      // index.html 의 %APP_ID% 를 package.json name 으로 바꾼다 (theme-init.js 저장 키 앞머리)
+      {
+        name: 'nova-app-id-html',
+        transformIndexHtml: (html) => html.replaceAll('%APP_ID%', pkg.name),
+      },
       react(),
       tailwindcss(),
       VitePWA({
@@ -38,7 +43,7 @@ export default defineConfig(({ mode }) => {
           start_url: '/',
           scope: '/',
           display: 'standalone',
-          theme_color: '#6d5bd0', // src/index.css --color-primary 와 맞춘다
+          theme_color: env.VITE_THEME_COLOR || '#6d5bd0', // .env VITE_THEME_COLOR (src/index.css --color-primary 와 맞춘다)
           background_color: '#f9fafb',
           icons: [
             { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -74,6 +79,8 @@ export default defineConfig(({ mode }) => {
     define: {
       // 앱 버전: X-App-Version 헤더에 쓴다 (package.json의 version)
       __APP_VERSION__: JSON.stringify(pkg.version),
+      // 앱 ID: 저장소 키 앞머리(`shop-web:`)에 쓴다 (package.json의 name). 같은 주소에서 여러 앱을 띄워도 값이 섞이지 않는다
+      __APP_ID__: JSON.stringify(pkg.name),
     },
     server: {
       port: Number(env.VITE_DEV_PORT ?? 3000),

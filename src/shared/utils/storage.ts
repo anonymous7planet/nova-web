@@ -2,7 +2,7 @@
  * 브라우저 저장소(localStorage·sessionStorage) 유틸
  *
  * - 값을 JSON 으로 저장·복원한다 (객체도 그대로 저장 가능).
- * - 키 앞에 접두사(`nova:`)를 붙여 다른 앱과 섞이지 않게 한다.
+ * - 키 앞에 접두사(`STORAGE_PREFIX`, 예: `nova-web:`)를 붙여 다른 앱과 섞이지 않게 한다.
  * - 만료 시간(ttl)을 줄 수 있다. 만료되면 읽을 때 자동으로 지운다.
  * - 저장소를 쓸 수 없는 환경(사파리 비공개 모드 등)에서도 오류 없이 동작한다.
  *
@@ -33,8 +33,12 @@ export interface AppStorage {
   clear(): void;
 }
 
-/** 앱 공통 키 접두사 */
-export const STORAGE_PREFIX = 'nova:';
+/**
+ * 앱 공통 키 접두사: `package.json` 의 name + `:` (예: `nova-web:`)
+ * 이름을 바꾸면 접두사도 바뀌므로, 같은 주소(localhost:3000)에서 여러 프로젝트를 띄워도 값이 섞이지 않는다.
+ * `public/theme-init.js` 도 index.html 을 통해 같은 값을 받는다.
+ */
+export const STORAGE_PREFIX = `${typeof __APP_ID__ === 'string' ? __APP_ID__ : 'app'}:`;
 
 /**
  * 저장소를 만든다. 보통은 아래의 `localStore`, `sessionStore` 를 바로 쓴다.

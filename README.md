@@ -342,7 +342,8 @@ flowchart TD
 
 | 변수                    | 설명                        |
 | ----------------------- | --------------------------- |
-| `VITE_APP_NAME`         | 앱 이름 (탭 제목)           |
+| `VITE_APP_NAME`         | 앱 이름 (탭 제목·상단 바)   |
+| `VITE_THEME_COLOR`      | 브랜드 색 (휴대폰 상단 바)  |
 | `VITE_API_BASE_URL`     | API 주소 (비우면 같은 주소) |
 | `VITE_NOVA_SECRET`      | `X-Nova-Secret` 헤더 값     |
 | `VITE_API_TIMEOUT`      | 요청 제한 시간(ms)          |
@@ -633,7 +634,7 @@ tAuth('login.title'); // 로그인
    | `pwa-192x192.png`, `pwa-512x512.png` | 앱 아이콘 (로고 그대로)                        |
    | `maskable-icon-512x512.png`          | Android (바탕을 가득 채우고 그림은 70%로 줄임) |
    | `apple-touch-icon-180x180.png`       | iPhone 홈 화면 (바탕을 가득 채움)              |
-3. 색은 `vite.config.ts`의 `theme_color`와 `index.html`의 `theme-color`를 `--color-primary`와 같게 맞춥니다.
+3. 색은 `.env`의 `VITE_THEME_COLOR`를 `src/index.css`의 `--color-primary`와 같게 맞춥니다. (`index.html`·앱 정보가 이 값을 씁니다)
 
 ---
 
@@ -961,14 +962,45 @@ E2E 테스트(`e2e/*.e2e.ts`)도 같은 방법입니다. `test(...)` 왼쪽 ▶ 
 
 ## 📦 새 프로젝트로 가져가기
 
-- [ ] 📋 저장소 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)
-- [ ] 🏷️ `package.json`의 `name`, `description` 변경
-- [ ] 🪧 `.env`의 `VITE_APP_NAME` 변경
-- [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로 (어두운 테마용 `.dark`의 값도)
-- [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
-- [ ] 🖼️ `public/favicon.svg`(로고) 교체 → `npm run icons`
-- [ ] 🐳 `docker-compose.yml`의 이름·네트워크, `Dockerfile`의 `NOVA_API_UPSTREAM` 확인
-- [ ] ✅ `npm install` → `npm run verify`
+> [!TIP]
+> 아래 순서는 실제로 빈 폴더에 복사해 새 프로젝트(`shop-web`)를 만들어 보며 확인했습니다.
+
+### ✅ 시작 체크리스트
+
+| 순서 | 할 일                                                                                                                  | 바뀌는 곳                                                                                         |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1    | 📋 저장소 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)                                                | —                                                                                                 |
+| 2    | 🏷️ `package.json`의 `name`·`description`, `version`은 `0.1.0`                                                          | `name`은 **저장 키 앞머리**(`shop-web:`)로도 쓰여 같은 주소에서 여러 앱을 띄워도 값이 섞이지 않음 |
+| 3    | 🪧 `.env`의 `VITE_APP_NAME`                                                                                            | 탭 제목·상단 바·설정 > 앱 정보·앱 설치 이름                                                       |
+| 4    | 🎨 `.env`의 `VITE_THEME_COLOR="#0f766e"`(따옴표 필수) + `src/index.css`의 `--color-primary` (어두운 테마 `.dark` 값도) | 두 값을 같게 맞춤. 휴대폰 상단 바 색과 버튼·링크 색                                               |
+| 5    | 🖼️ `public/favicon.svg`(로고) 교체 → `npm run icons`                                                                   | 탭 아이콘·상단 바 로고·앱 아이콘 4종                                                              |
+| 6    | 🧹 `src/pages/HomePage.tsx` 정리, 필요 없는 기능 지우기 (아래 표)                                                      | —                                                                                                 |
+| 7    | 🐳 `docker-compose.yml`의 서비스·컨테이너·네트워크 이름, `Dockerfile`의 `NOVA_API_UPSTREAM`                            | —                                                                                                 |
+| 8    | 🤖 `CLAUDE.md`의 "프로젝트 개요"                                                                                       | Claude Code가 읽는 안내서                                                                         |
+| 9    | ▶️ `npm install` → `npm run verify` → `npm run build`                                                                  | 모두 통과하면 완료                                                                                |
+
+### 🧩 기능 묶음과 지우는 방법
+
+기능끼리 아래처럼 이어져 있습니다. **화살표 왼쪽을 지우면 오른쪽도 고쳐야 합니다.**
+
+```
+auth(로그인) ─▶ signup(회원가입) ─▶ profile(내 정보·수정) ─▶ account(비밀번호·약관·탈퇴)
+                    ▲                     │
+photo(프로필 사진) ──┘                     └─▶ 설정 화면(선택 약관)
+```
+
+| 묶음        | 지울 폴더·파일 (`src/` 아래)                                     | 화면 주소        | 같이 고칠 곳                                                                                             |
+| ----------- | ---------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
+| 목록 예제   | `features/examples`, `pages/ExampleListPage.tsx`                 | `/examples/list` | `app/router.tsx`, `pages/HomePage.tsx`(개발용 링크), `e2e/a11y.e2e.ts`                                   |
+| 프로필 사진 | `features/photo`, `pages/ProfilePhotoPage.tsx`                   | `/me/photos`     | 회원가입 `PhotoStep`·`SignupForm`·`model/schema.ts`(사진 단계), `pages/MyPage.tsx`, `test/msw/member.ts` |
+| 이메일 찾기 | `features/recovery`의 `FindEmailForm`, `pages/FindEmailPage.tsx` | `/find-email`    | `app/router.tsx`, `features/auth` 로그인 폼 링크                                                         |
+
+> [!IMPORTANT]
+> **회원가입 항목(MBTI·흡연 등)은 지우지 말고 바꾸세요.** 회원가입 칸은 내 정보 수정 화면이 그대로 다시 씁니다(`ProfileFields`).
+> 바꿀 곳: `features/signup/model/types.ts`(서버 요청 형식) → `model/schema.ts`(입력 규칙·단계) → `components/*Step.tsx`(화면) → 번역 `auth.signup.*`.
+> 백엔드가 nova-api가 아니라면 `shared/`·`app/`만 가져가고, `features/`는 새로 만드는 편이 빠릅니다.
+
+지운 뒤에는 `npm run verify`가 알려 주는 곳(타입 오류·테스트)을 따라 고치면 됩니다. 번역 키는 4개 언어에서 함께 지웁니다(`i18n.test.ts`가 검사).
 
 ### 🔒 남겨 둘 것 / ✏️ 바꿀 것
 
