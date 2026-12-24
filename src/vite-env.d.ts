@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="vite-plugin-pwa/react" />
 
 /**
  * 환경 변수 타입 선언: `import.meta.env.VITE_*` 를 쓸 때 자동완성·타입 검사가 된다.

@@ -10,6 +10,7 @@ export * from './useCodeLanguage';
 export * from './useEnumCodes';
 export * from './useFormatter';
 export * from './useGroupCodes';
+export * from './useInstallPrompt';
 export * from './useListParams';
 export * from './useLocalStorage';
 export * from './useMediaQuery';

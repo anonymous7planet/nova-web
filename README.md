@@ -30,6 +30,7 @@
 - 🔌 [nova-api 연동](#-nova-api-연동) — API 호출·토큰
 - 🌐 [다국어](#-다국어-i18n) — ko·en·ja·zh
 - 🌗 [테마 (다크 모드)](#-테마-다크-모드) — 밝게·어둡게
+- 📱 [앱으로 설치 (PWA)](#-앱으로-설치-pwa) — 홈 화면에 추가
 - 🧩 [공통 유틸·훅·UI](#-공통-유틸훅ui) — 가져다 쓰는 코드
 - 🧪 [테스트](#-테스트) — Vitest·MSW
 - 📝 [코드 규칙·Git](#-코드-규칙git) — 커밋 형식
@@ -599,6 +600,32 @@ tAuth('login.title'); // 로그인
 
 ---
 
+## 📱 앱으로 설치 (PWA)
+
+**PWA**(Progressive Web App)는 웹사이트를 휴대폰 **홈 화면에 앱처럼 추가**하는 표준 기술입니다.
+앱 스토어 등록·비용 없이, 지금 배포한 웹 그대로 설치됩니다. (`vite-plugin-pwa`)
+
+| 기능         | 내용                                                                               |
+| ------------ | ---------------------------------------------------------------------------------- |
+| 📲 설치      | 설정 > **앱 설치** 버튼 (Android Chrome 등). iPhone은 Safari 공유 → 홈 화면에 추가 |
+| 🖼️ 앱 정보   | 이름·아이콘·색: `vite.config.ts`의 `manifest`, 아이콘: `public/*.png`              |
+| ⚡ 빠른 실행 | 화면 파일을 기기에 저장해 두고 바로 띄움 (서비스 워커)                             |
+| 🔔 새 버전   | 배포하면 "새 버전이 있습니다 [새로고침]" 토스트 (`app/PwaUpdatePrompt.tsx`)        |
+| 🔒 API       | `/api`·`env.js`는 저장하지 않고 항상 서버에서 받음                                 |
+
+> [!NOTE]
+>
+> - 서비스 워커(Service Worker)는 브라우저 안에서 도는 "작은 문지기"입니다. 화면 파일을 기기에 저장해 두고, 새 버전이 오면 알려 줍니다.
+> - **운영 빌드에서만** 켜집니다. `npm run dev`에서는 꺼져 있으니 확인은 `npm run build && npm run preview`로 합니다.
+> - 설치는 **HTTPS**(또는 `localhost`)에서만 됩니다.
+
+**아이콘·색 바꾸기**
+
+1. `public/pwa-192x192.png`, `pwa-512x512.png`, `maskable-icon-512x512.png`(가장자리 여백 넉넉히), `apple-touch-icon-180x180.png`를 같은 이름으로 바꿉니다.
+2. 색은 `vite.config.ts`의 `theme_color`와 `index.html`의 `theme-color`를 `--color-primary`와 같게 맞춥니다.
+
+---
+
 ## 🧩 공통 유틸·훅·UI
 
 > [!TIP]
@@ -679,6 +706,7 @@ GenderCode.options(t); // 셀렉트 옵션
 | 📐 `useMediaQuery`      | 화면 크기 조건                                  |
 | 📋 `useCopyToClipboard` | 클립보드 복사                                   |
 | ⏳ `useCountdown`       | 남은 초 타이머 (인증번호 남은 시간 등)          |
+| 📱 `useInstallPrompt`   | 앱 설치(홈 화면에 추가) 버튼                    |
 | 🔎 `useListParams`      | 목록 검색·필터·정렬·페이지를 주소에 담기        |
 | 🌐 `useFormatter`       | 현재 언어로 숫자·날짜                           |
 | 🗂️ `useEnumCodes`       | 서버 코드 목록 (선택 상자용, 화면 언어로)       |

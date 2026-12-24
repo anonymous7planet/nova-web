@@ -64,6 +64,7 @@ docker run -d -p 3000:8080 -e NOVA_API_UPSTREAM=https://api.example.com nova-web
 | 기반 이미지  | 보안 패치를 받으려면 주기적으로 다시 빌드합니다 (`docker build --pull`)                                                                                                       |
 | 읽기 전용 FS | 쿠버네티스에서 `readOnlyRootFilesystem`을 쓰면 `env.js`를 쓸 수 없습니다. 이 경우 `/usr/share/nginx/html/env.js`, `/etc/nginx/conf.d`, `/tmp`에 쓰기 가능한 볼륨이 필요합니다 |
 | CSP          | Content-Security-Policy는 화면마다 필요한 출처가 달라서 넣지 않았습니다. 필요하면 `security-headers.conf`에 추가합니다                                                        |
+| PWA          | `sw.js`·`manifest.webmanifest`는 nginx에서 캐시 금지(`no-cache`)로 둡니다. CDN을 앞에 두면 이 두 파일도 캐시하지 않게 설정해야 새 버전 알림이 옵니다                          |
 
 ## 5. 문제 해결
 

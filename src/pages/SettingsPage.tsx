@@ -4,6 +4,7 @@
  * - 언어: 화면 언어 바꾸기 (이 기기에 저장)
  * - 화면 테마: 밝게·어둡게·기기 설정 따르기 (이 기기에 저장)
  * - 알림: 전체·공지·이벤트 알림 켜기/끄기 (이 기기에 저장)
+ * - 앱 설치: 홈 화면에 추가 (PWA, 브라우저가 지원할 때 버튼, iPhone 은 방법 안내)
  * - 앱 정보: 앱 이름·버전 (버전은 package.json 의 version)
  */
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,8 @@ import { useAuthStore } from '@/features/auth';
 import { useMyInfo } from '@/features/profile';
 import { NotificationSettings, ThemeSettings } from '@/features/settings';
 import { env } from '@/shared/config/env';
+import { useInstallPrompt } from '@/shared/hooks/useInstallPrompt';
+import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LanguageSelect } from '@/shared/ui/LanguageSelect';
@@ -38,6 +41,8 @@ export default function SettingsPage() {
 
       <MyAgreements />
 
+      <AppInstall />
+
       <Card as="section" title={t('settings.appInfo.title')}>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           <dt className="text-muted-foreground">{t('settings.appInfo.name')}</dt>
@@ -47,6 +52,27 @@ export default function SettingsPage() {
         </dl>
       </Card>
     </div>
+  );
+}
+
+/** 앱 설치: 설치됨 / 설치 버튼 / (버튼을 못 띄우는 브라우저) 직접 추가 방법 */
+function AppInstall() {
+  const { t } = useTranslation();
+  const { canInstall, isInstalled, install } = useInstallPrompt();
+
+  return (
+    <Card as="section" title={t('settings.install.title')}>
+      {isInstalled ? (
+        <p className="text-sm text-muted-foreground">✓ {t('settings.install.installed')}</p>
+      ) : canInstall ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">{t('settings.install.description')}</p>
+          <Button onClick={() => void install()}>{t('settings.install.button')}</Button>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t('settings.install.manual')}</p>
+      )}
+    </Card>
   );
 }
 
