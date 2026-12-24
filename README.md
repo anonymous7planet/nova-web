@@ -249,6 +249,7 @@ Node 설치 후 터미널을 다시 열지 않았습니다. → IntelliJ 다시 
 | `npm run e2e`           | E2E 테스트 (내 PC에서만)         |
 | `npm run e2e:ui`        | E2E를 화면으로 보며 실행         |
 | `npm run e2e:install`   | E2E용 브라우저 설치 (처음 한 번) |
+| `npm run icons`         | 로고로 앱 아이콘 PNG 만들기      |
 
 `verify` = 타입 검사 + 린트 + 포맷 검사 + 테스트
 
@@ -619,10 +620,20 @@ tAuth('login.title'); // 로그인
 > - **운영 빌드에서만** 켜집니다. `npm run dev`에서는 꺼져 있으니 확인은 `npm run build && npm run preview`로 합니다.
 > - 설치는 **HTTPS**(또는 `localhost`)에서만 됩니다.
 
-**아이콘·색 바꾸기**
+**로고·아이콘·색 바꾸기**
 
-1. `public/pwa-192x192.png`, `pwa-512x512.png`, `maskable-icon-512x512.png`(가장자리 여백 넉넉히), `apple-touch-icon-180x180.png`를 같은 이름으로 바꿉니다.
-2. 색은 `vite.config.ts`의 `theme_color`와 `index.html`의 `theme-color`를 `--color-primary`와 같게 맞춥니다.
+1. 로고 `public/favicon.svg`를 바꿉니다. 탭 아이콘과 상단 바 로고에 그대로 쓰입니다.
+   - 규칙: **첫 번째 `<rect>`가 바탕**(둥근 사각형)이고, 나머지가 그림입니다.
+2. 앱 아이콘 PNG 4종을 다시 만듭니다 (`scripts/generate-icons.mjs`, E2E용 브라우저 사용):
+   ```bash
+   npm run icons
+   ```
+   | 파일                                 | 용도                                           |
+   | ------------------------------------ | ---------------------------------------------- |
+   | `pwa-192x192.png`, `pwa-512x512.png` | 앱 아이콘 (로고 그대로)                        |
+   | `maskable-icon-512x512.png`          | Android (바탕을 가득 채우고 그림은 70%로 줄임) |
+   | `apple-touch-icon-180x180.png`       | iPhone 홈 화면 (바탕을 가득 채움)              |
+3. 색은 `vite.config.ts`의 `theme_color`와 `index.html`의 `theme-color`를 `--color-primary`와 같게 맞춥니다.
 
 ---
 
@@ -955,7 +966,7 @@ E2E 테스트(`e2e/*.e2e.ts`)도 같은 방법입니다. `test(...)` 왼쪽 ▶ 
 - [ ] 🪧 `.env`의 `VITE_APP_NAME` 변경
 - [ ] 🎨 `src/index.css`의 `--color-primary`를 브랜드 색으로 (어두운 테마용 `.dark`의 값도)
 - [ ] 🧹 예시 화면 정리: `src/pages/HomePage.tsx`
-- [ ] 🖼️ `public/favicon.svg` 교체
+- [ ] 🖼️ `public/favicon.svg`(로고) 교체 → `npm run icons`
 - [ ] 🐳 `docker-compose.yml`의 이름·네트워크, `Dockerfile`의 `NOVA_API_UPSTREAM` 확인
 - [ ] ✅ `npm install` → `npm run verify`
 

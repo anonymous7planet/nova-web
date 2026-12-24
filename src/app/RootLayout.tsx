@@ -45,7 +45,9 @@ export function RootLayout() {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 border-b border-border bg-card/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
-          <Link to="/" className="text-lg font-bold text-primary">
+          <Link to="/" className="flex items-center gap-2 text-lg font-bold text-primary">
+            {/* 로고는 꾸밈용(alt="")이라 링크 이름은 앱 이름만 읽힌다 */}
+            <img src="/favicon.svg" alt="" width={28} height={28} className="size-7" />
             {t('app.name')}
           </Link>
           {!hideHeaderActions && (
