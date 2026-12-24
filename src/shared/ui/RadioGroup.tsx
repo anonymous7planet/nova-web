@@ -58,7 +58,13 @@ export function RadioGroup({
       className={cn('flex flex-wrap gap-x-4 gap-y-1', invalid && 'text-danger', className)}
     >
       {options.map((option) => (
-        <label key={option.value} className="flex min-h-10 cursor-pointer items-center gap-2">
+        <label
+          key={option.value}
+          className={cn(
+            'flex min-h-10 cursor-pointer items-center gap-2',
+            option.disabled && 'cursor-not-allowed text-muted-foreground',
+          )}
+        >
           <input
             type="radio"
             name={name}
@@ -67,9 +73,9 @@ export function RadioGroup({
             {...(value === undefined ? {} : { checked: value === option.value })}
             onChange={onChange}
             onBlur={onBlur}
-            disabled={disabled}
+            disabled={disabled || option.disabled}
             ref={ref}
-            className="size-5 cursor-pointer accent-primary"
+            className="size-5 cursor-pointer accent-primary disabled:cursor-not-allowed"
           />
           <span>{option.label}</span>
         </label>

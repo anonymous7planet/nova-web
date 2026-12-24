@@ -126,3 +126,18 @@ export interface SignupEmailVerifyResponse {
   /** 1시간 유효. 가입 요청의 `emailVerificationToken` 에 넣는다 */
   emailVerificationToken: string;
 }
+
+/**
+ * 가입 가능 여부 (nova-api `SignupLimitDto.AvailabilityResponse`)
+ * 정원·인원수는 알려 주지 않고, 지금 가입할 수 있는지만 준다.
+ */
+export interface SignupAvailability {
+  /** 남성이 지금 가입할 수 있는지 */
+  maleAvailable: boolean;
+  /** 여성이 지금 가입할 수 있는지 */
+  femaleAvailable: boolean;
+  /** 성별 기타가 지금 가입할 수 있는지 */
+  otherAvailable: boolean;
+  /** 오늘 가입자 수에 자리가 있는지. false 면 성별과 관계없이 오늘은 가입할 수 없다 */
+  dailyAvailable: boolean;
+}

@@ -33,6 +33,18 @@ export const handlers = [
 
   http.post(API('/api/auth/v1/logout/all'), () => HttpResponse.json(ok(null))),
 
+  // 가입 가능 여부 (features/signup). 기본은 모두 자리 있음
+  http.get(API('/api/auth/v1/signup/availability'), () =>
+    HttpResponse.json(
+      ok({
+        maleAvailable: true,
+        femaleAvailable: true,
+        otherAvailable: true,
+        dailyAvailable: true,
+      }),
+    ),
+  ),
+
   // 가입 이메일 인증 (features/signup). 테스트용 인증번호는 123456
   http.post(API('/api/auth/v1/signup/email/code'), () => HttpResponse.json(ok(null))),
   http.post(API('/api/auth/v1/signup/email/verify'), async ({ request }) => {

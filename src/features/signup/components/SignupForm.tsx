@@ -18,6 +18,7 @@
  * <SignupForm onSignedUp={signInWithResponse} onComplete={() => navigate('/')} />
  */
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +33,7 @@ import { applyServerViolations } from '@/shared/api/formErrors';
 import { isNovaApiError } from '@/shared/api/NovaApiError';
 import { Button } from '@/shared/ui/Button';
 import { SIGNUP_ERROR } from '../api/signupApi';
-import { useSignup } from '../hooks/useSignup';
+import { signupKeys, useSignup } from '../hooks/useSignup';
 import {
   findStepIndex,
   SIGNUP_DEFAULT_VALUES,
@@ -63,6 +64,7 @@ export interface SignupFormProps {
 export function SignupForm({ onSignedUp, onComplete }: SignupFormProps) {
   const { t } = useTranslation('auth');
   const signup = useSignup();
+  const queryClient = useQueryClient();
   const upload = useUploadProfileImages();
   const [step, setStep] = useState(0);
   // 가입은 됐는데 사진 올리기가 실패한 경우, 다시 올릴 사진
@@ -99,6 +101,19 @@ export function SignupForm({ onSignedUp, onComplete }: SignupFormProps) {
           setValue('emailVerificationToken', '');
           setError('emailVerificationToken', { message: error.message });
           setStep(0);
+          return;
+        }
+        // 고른 성별의 정원이 참 → ② 단계 성별 칸에 알리고, 가입 가능 여부를 다시 받아 그 성별을 막는다
+        if (isNovaApiError(error) && error.code === SIGNUP_ERROR.QUOTA_FULL) {
+          void queryClient.invalidateQueries({ queryKey: signupKeys.availability });
+          setStep(1);
+          setError('gender', { message: error.message });
+          return;
+        }
+        // 오늘 인원이 참 → 서버 문구로 경고창 + 다시 받기 (가입 화면이 마감 안내로 바뀜)
+        if (isNovaApiError(error) && error.code === SIGNUP_ERROR.DAILY_LIMIT_EXCEEDED) {
+          void queryClient.invalidateQueries({ queryKey: signupKeys.availability });
+          handleApiError(error);
           return;
         }
         const applied = applyServerViolations(error, setError, {
