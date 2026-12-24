@@ -112,4 +112,23 @@ describe('회원가입 이메일 인증', () => {
     expect(requestButton()).toBeEnabled();
     expect(screen.queryByLabelText(/^인증번호/)).not.toBeInTheDocument();
   });
+
+  it('가입이 마감됐으면(AUTH-409-06) 이메일 인증 칸에 서버 문구를 보여 준다', async () => {
+    server.use(
+      http.post(CODE_URL, () =>
+        HttpResponse.json(
+          fail({ code: 'AUTH-409-06', message: '오늘 가입할 수 있는 인원이 모두 찼습니다.' }),
+          { status: 409 },
+        ),
+      ),
+    );
+    const { user } = renderWithProviders(<SignupForm />);
+    await user.type(emailInput(), 'new@nova.com');
+    await user.click(requestButton());
+
+    expect(
+      await screen.findByText('오늘 가입할 수 있는 인원이 모두 찼습니다.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText(/^인증번호/)).not.toBeInTheDocument();
+  });
 });

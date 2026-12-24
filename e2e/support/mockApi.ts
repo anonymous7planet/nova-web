@@ -67,6 +67,18 @@ export async function mockNovaApi(page: Page) {
   await page.route('**/api/auth/v1/logout/all', (route) => json(route, ok(null)));
 
   // 가입하면 바로 로그인된다 (응답 = 로그인 응답)
+  // 가입 가능 여부: 모두 자리 있음
+  await page.route('**/api/auth/v1/signup/availability', (route) =>
+    json(
+      route,
+      ok({
+        maleAvailable: true,
+        femaleAvailable: true,
+        otherAvailable: true,
+        dailyAvailable: true,
+      }),
+    ),
+  );
   // 가입 이메일 인증: 아무 번호나 통과
   await page.route('**/api/auth/v1/signup/email/code', (route) => json(route, ok(null)));
   await page.route('**/api/auth/v1/signup/email/verify', (route) =>

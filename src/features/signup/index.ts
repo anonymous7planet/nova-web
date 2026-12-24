@@ -9,7 +9,18 @@ export {
 } from './api/identityVerification';
 export { ProfileFields } from './components/ProfileFields';
 export { SignupForm, type SignupFormProps } from './components/SignupForm';
-export { useRequestSignupEmailCode, useSignup, useVerifySignupEmail } from './hooks/useSignup';
+export {
+  signupKeys,
+  useRequestSignupEmailCode,
+  useSignup,
+  useSignupAvailability,
+  useVerifySignupEmail,
+} from './hooks/useSignup';
+export {
+  isGenderAvailable,
+  signupClosedReason,
+  type SignupClosedReason,
+} from './model/availability';
 export * from './model/codes';
 export {
   profileSchema,
@@ -25,6 +36,7 @@ export {
 export type {
   Introduction,
   ProfileRequest,
+  SignupAvailability,
   SignupEmailCodeRequest,
   SignupEmailVerifyRequest,
   SignupEmailVerifyResponse,

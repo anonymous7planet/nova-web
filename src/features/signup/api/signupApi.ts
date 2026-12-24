@@ -7,6 +7,7 @@
  * - 이메일·CI 가 이미 있으면 `AUTH-409-01`, 휴대폰 번호가 있으면 `AUTH-409-02` (경고창).
  *
  * 가입 이메일 인증 (nova-api `SignupEmailController`, 로그인 없이 호출)
+ * 0. `getAvailability`: 가입 화면을 열 때 자리가 있는지 확인 (가입할 때 서버가 다시 검사)
  * 1. `requestEmailCode`: 가입할 이메일로 숫자 6자리 인증번호 발송 (5분 유효, 60초 간격·하루 5번)
  * 2. `verifyEmailCode`: 번호가 맞으면 확인증(`emailVerificationToken`, 1시간 유효)을 준다
  * 3. 가입 요청에 확인증을 넣는다. 서버 설정(`email-verification-required`)을 켜면 없거나 만료됐을 때 `AUTH-400-10`
@@ -20,6 +21,7 @@ import type {
   SignupEmailCodeRequest,
   SignupEmailVerifyRequest,
   SignupEmailVerifyResponse,
+  SignupAvailability,
   SignupRequest,
 } from '../model/types';
 
@@ -27,9 +29,10 @@ export const SIGNUP_API = {
   SIGNUP: '/api/auth/v1/signup',
   EMAIL_CODE: '/api/auth/v1/signup/email/code',
   EMAIL_VERIFY: '/api/auth/v1/signup/email/verify',
+  AVAILABILITY: '/api/auth/v1/signup/availability',
 } as const;
 
-/** 서버 오류 코드 (가입 이메일 인증) */
+/** 서버 오류 코드 (가입 이메일 인증·가입 인원 제한) */
 export const SIGNUP_ERROR = {
   /** 이미 가입한 이메일 */
   EMAIL_ALREADY_EXISTS: 'AUTH-409-01',
@@ -43,9 +46,15 @@ export const SIGNUP_ERROR = {
   EMAIL_NOT_VERIFIED: 'AUTH-400-10',
   /** 인증번호 요청이 너무 잦음 */
   TOO_MANY_REQUESTS: 'AUTH-429-01',
+  /** 고른 성별의 가입 정원이 참 */
+  QUOTA_FULL: 'AUTH-409-05',
+  /** 오늘 가입할 수 있는 인원이 참 */
+  DAILY_LIMIT_EXCEEDED: 'AUTH-409-06',
 } as const;
 
 export const signupApi = {
+  /** 가입 가능 여부 (성별별 자리·오늘 자리). 인원수는 알려 주지 않는다 */
+  getAvailability: () => http.get<SignupAvailability>(SIGNUP_API.AVAILABILITY, { skipAuth: true }),
   signup: (request: SignupRequest) =>
     http.post<LoginResponse, SignupRequest>(SIGNUP_API.SIGNUP, request, { skipAuth: true }),
   requestEmailCode: (request: SignupEmailCodeRequest) =>

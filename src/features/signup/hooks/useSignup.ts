@@ -8,7 +8,7 @@
  * const signup = useSignup();
  * signup.mutate(values, { onSuccess: () => setDone(true) });
  */
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { signupApi } from '../api/signupApi';
 import { toSignupRequest, type SignupFormValues } from '../model/schema';
 
@@ -32,6 +32,26 @@ export function useVerifySignupEmail() {
   return useMutation({
     mutationFn: ({ email, code }: { email: string; code: string }) =>
       signupApi.verifyEmailCode({ email, code }),
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+export const signupKeys = {
+  availability: ['signup', 'availability'] as const,
+};
+
+/**
+ * 가입 가능 여부 조회. 가입 화면을 열 때마다 새로 받는다 (자리는 금방 바뀜).
+ * 마감 오류(AUTH-409-05·06)를 받으면 `queryClient.invalidateQueries({ queryKey: signupKeys.availability })` 로 다시 받는다.
+ */
+export function useSignupAvailability() {
+  return useQuery({
+    queryKey: signupKeys.availability,
+    queryFn: signupApi.getAvailability,
+    staleTime: 0,
+    refetchOnMount: 'always',
+    // 받지 못하면 다시 시도하지 않고 바로 가입을 진행한다 (가입할 때 서버가 다시 검사). 오류창도 띄우지 않는다
+    retry: false,
     meta: { skipGlobalErrorHandler: true },
   });
 }

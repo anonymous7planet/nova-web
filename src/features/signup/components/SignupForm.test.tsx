@@ -382,6 +382,69 @@ describe('SignupForm', () => {
     expect(screen.getByRole('button', { name: '자기소개 추가 (2/3)' })).toBeInTheDocument();
   });
 
+  it('정원이 찬 성별은 "(마감)"으로 보이고 고를 수 없다', async () => {
+    server.use(
+      mock.get(API('/api/auth/v1/signup/availability'), () =>
+        HttpResponse.json(
+          ok({
+            maleAvailable: true,
+            femaleAvailable: false,
+            otherAvailable: true,
+            dailyAvailable: true,
+          }),
+        ),
+      ),
+    );
+    const { user } = renderWithProviders(<SignupForm />);
+    await fillAccount(user);
+    await next(user);
+    await screen.findByText('2. 기본 프로필');
+
+    expect(await screen.findByRole('radio', { name: '여성 (마감)' })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: '남성' })).toBeEnabled();
+  });
+
+  it('가입 때 성별 정원이 차면(AUTH-409-05) 2단계 성별 칸에 서버 문구를 보여 준다', async () => {
+    const handleApiErrorSpy = vi.spyOn(errorHandler, 'handleApiError').mockImplementation(() => {});
+    server.use(
+      mock.post(SIGNUP_URL, () =>
+        HttpResponse.json(
+          fail({
+            code: 'AUTH-409-05',
+            message: '가입 정원이 모두 찼습니다. 다음 모집을 기다려주세요.',
+          }),
+          { status: 409 },
+        ),
+      ),
+    );
+    const { user } = renderWithProviders(<SignupForm />);
+    await fillUntilAgreement(user);
+    await agreeAndSubmit(user);
+
+    expect(await screen.findByText('2. 기본 프로필')).toHaveAttribute('aria-current', 'step');
+    expect(
+      screen.getByText('가입 정원이 모두 찼습니다. 다음 모집을 기다려주세요.'),
+    ).toBeInTheDocument();
+    expect(handleApiErrorSpy).not.toHaveBeenCalled();
+  });
+
+  it('가입 때 오늘 인원이 차면(AUTH-409-06) 공통 오류 처리기(경고창)로 넘긴다', async () => {
+    const handleApiErrorSpy = vi.spyOn(errorHandler, 'handleApiError').mockImplementation(() => {});
+    server.use(
+      mock.post(SIGNUP_URL, () =>
+        HttpResponse.json(
+          fail({ code: 'AUTH-409-06', message: '오늘 가입할 수 있는 인원이 모두 찼습니다.' }),
+          { status: 409 },
+        ),
+      ),
+    );
+    const { user } = renderWithProviders(<SignupForm />);
+    await fillUntilAgreement(user);
+    await agreeAndSubmit(user);
+
+    await waitFor(() => expect(handleApiErrorSpy).toHaveBeenCalledOnce());
+  });
+
   it('이메일 확인증이 만료되면(AUTH-400-10) 1단계로 돌아가 다시 인증하게 한다', async () => {
     server.use(
       mock.post(SIGNUP_URL, () =>

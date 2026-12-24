@@ -21,6 +21,8 @@ import { cn } from '@/shared/utils/cn';
 export interface SelectOption {
   value: string;
   label: string;
+  /** true 면 보이지만 고를 수 없다 (예: 마감된 항목) */
+  disabled?: boolean;
 }
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
@@ -47,7 +49,7 @@ export function Select({ className, options, placeholder, invalid, ...props }: S
     >
       {placeholder !== undefined && <option value="">{placeholder}</option>}
       {options.map((option) => (
-        <option key={option.value} value={option.value}>
+        <option key={option.value} value={option.value} disabled={option.disabled}>
           {option.label}
         </option>
       ))}

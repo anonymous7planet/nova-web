@@ -9,12 +9,14 @@
  * - 이미 가입한 이메일(`AUTH-409-01`)·다시 가입할 수 없는 이메일(`AUTH-403-01`) → 이메일 칸
  * - 번호 틀림(`AUTH-400-04`)·만료(`AUTH-400-05`) → 인증번호 칸
  * - 요청이 너무 잦음(`AUTH-429-01`) → 이메일 인증 칸
+ * - 가입 마감(`AUTH-409-05`·`06`) → 이메일 인증 칸 + 가입 가능 여부를 다시 받는다 (마감이면 화면이 마감 안내로 바뀜)
  *
  * @example
  * // SignupForm 의 FormProvider 안에서
  * <EmailVerificationField />
  */
 import { useState, type KeyboardEvent } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useController, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -27,7 +29,7 @@ import { FormField } from '@/shared/ui/FormField';
 import { Input } from '@/shared/ui/Input';
 import { rules, VERIFICATION_CODE_RULE } from '@/shared/utils/validation';
 import { SIGNUP_ERROR } from '../api/signupApi';
-import { useRequestSignupEmailCode, useVerifySignupEmail } from '../hooks/useSignup';
+import { signupKeys, useRequestSignupEmailCode, useVerifySignupEmail } from '../hooks/useSignup';
 import type { SignupFormValues } from '../model/schema';
 import { TextField } from './fields';
 
@@ -41,6 +43,11 @@ const EMAIL_ERRORS: readonly string[] = [
 ];
 /** 인증번호 칸에 보여 줄 서버 오류 */
 const CODE_ERRORS: readonly string[] = [SIGNUP_ERROR.CODE_INVALID, SIGNUP_ERROR.CODE_EXPIRED];
+/** 가입 마감 (정원·오늘 인원) */
+const LIMIT_ERRORS: readonly string[] = [
+  SIGNUP_ERROR.QUOTA_FULL,
+  SIGNUP_ERROR.DAILY_LIMIT_EXCEEDED,
+];
 
 export function EmailVerificationField() {
   const { t } = useTranslation('auth');
@@ -48,6 +55,7 @@ export function EmailVerificationField() {
     useFormContext<SignupFormValues>();
   // 확인증은 입력칸이 없어 컨트롤러로 연결한다. ref 는 "인증번호 받기" 버튼에 붙여 오류 때 그곳으로 이동한다
   const { field } = useController({ control, name: 'emailVerificationToken' });
+  const queryClient = useQueryClient();
   const requestCode = useRequestSignupEmailCode();
   const verify = useVerifySignupEmail();
   const validity = useCountdown();
@@ -81,6 +89,9 @@ export function EmailVerificationField() {
         setError('email', { message: error.message }, { shouldFocus: true });
       } else if (isNovaApiError(error) && error.code === SIGNUP_ERROR.TOO_MANY_REQUESTS) {
         setError('emailVerificationToken', { message: error.message });
+      } else if (isNovaApiError(error) && LIMIT_ERRORS.includes(error.code)) {
+        setError('emailVerificationToken', { message: error.message });
+        void queryClient.invalidateQueries({ queryKey: signupKeys.availability });
       } else if (!applyServerViolations(error, setError)) {
         handleApiError(error);
       }
