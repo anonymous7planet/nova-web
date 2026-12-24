@@ -33,6 +33,17 @@ export const handlers = [
 
   http.post(API('/api/auth/v1/logout/all'), () => HttpResponse.json(ok(null))),
 
+  // 가입 이메일 인증 (features/signup). 테스트용 인증번호는 123456
+  http.post(API('/api/auth/v1/signup/email/code'), () => HttpResponse.json(ok(null))),
+  http.post(API('/api/auth/v1/signup/email/verify'), async ({ request }) => {
+    const { body } = (await request.json()) as { body: { code: string } };
+    return body.code === '123456'
+      ? HttpResponse.json(ok({ emailVerificationToken: 'test-email-token' }))
+      : HttpResponse.json(fail({ code: 'AUTH-400-04', message: '인증번호가 올바르지 않습니다.' }), {
+          status: 400,
+        });
+  }),
+
   // 가입하면 바로 로그인된다 (응답 = 로그인 응답)
   http.post(API('/api/auth/v1/signup'), async ({ request }) => {
     const { body } = (await request.json()) as {

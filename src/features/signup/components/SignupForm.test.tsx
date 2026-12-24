@@ -33,8 +33,16 @@ function captureSignup() {
 
 const next = (user: UserEvent) => user.click(screen.getByRole('button', { name: '다음' }));
 
+/** 이메일 인증: 인증번호 받기 → 123456 입력 → 확인 */
+async function verifyEmail(user: UserEvent, code = '123456') {
+  await user.click(screen.getByRole('button', { name: '인증번호 받기' }));
+  await user.type(await screen.findByLabelText(/^인증번호/), code);
+  await user.click(screen.getByRole('button', { name: '확인' }));
+}
+
 async function fillAccount(user: UserEvent) {
-  await user.type(screen.getByLabelText(/^이메일/), 'new@nova.com');
+  await user.type(screen.getByLabelText(/^이메일\s*\*/), 'new@nova.com');
+  await verifyEmail(user);
   await user.type(screen.getByLabelText(/^비밀번호\s*\*/), 'Nova1234!');
   await user.type(screen.getByLabelText(/^비밀번호 확인/), 'Nova1234!');
   await user.type(screen.getByLabelText(/^이름/), '홍길동');
@@ -203,6 +211,7 @@ describe('SignupForm', () => {
       email: 'new@nova.com',
       phoneNumber: '01012345678',
       ci: 'test-ci',
+      emailVerificationToken: 'test-email-token',
       city: '서울특별시',
       height: 175.5,
       bloodType: 'A+',
@@ -371,6 +380,27 @@ describe('SignupForm', () => {
     expect(screen.queryByRole('button', { name: /자기소개 추가/ })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '자기소개 3 삭제' }));
     expect(screen.getByRole('button', { name: '자기소개 추가 (2/3)' })).toBeInTheDocument();
+  });
+
+  it('이메일 확인증이 만료되면(AUTH-400-10) 1단계로 돌아가 다시 인증하게 한다', async () => {
+    server.use(
+      mock.post(SIGNUP_URL, () =>
+        HttpResponse.json(fail({ code: 'AUTH-400-10', message: '이메일 인증이 필요합니다.' }), {
+          status: 400,
+        }),
+      ),
+    );
+    const { user } = renderWithProviders(<SignupForm />);
+    await fillUntilAgreement(user);
+    await agreeAndSubmit(user);
+
+    expect(await screen.findByText('1. 계정 정보')).toHaveAttribute('aria-current', 'step');
+    expect(screen.getByText('이메일 인증이 필요합니다.')).toBeInTheDocument();
+    expect(screen.queryByText(/이메일 인증 완료/)).not.toBeInTheDocument();
+    // 다시 인증할 수 있다
+    expect(
+      screen.getByRole('button', { name: /인증번호 (다시 )?받기|초 뒤 다시 받기/ }),
+    ).toBeInTheDocument();
   });
 
   it('입력 오류가 아닌 오류(이메일 중복 등)는 공통 오류 처리기로 넘긴다', async () => {

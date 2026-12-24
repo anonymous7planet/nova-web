@@ -53,6 +53,9 @@ export function isUrl(value: string): boolean {
  * @example
  * const schema = z.object({ email: rules.email(), password: rules.required() });
  */
+/** 이메일 인증번호: 숫자 6자리 (nova-api `@Pattern(regexp = "[0-9]{6}")`) */
+export const VERIFICATION_CODE_REGEX = /^\d{6}$/;
+
 export const rules = {
   /** 필수 입력 (공백만 있으면 안 된다) */
   required: (message = 'validation.required') => z.string().trim().min(1, message),
@@ -65,4 +68,23 @@ export const rules = {
   /** 필수 + 휴대폰 번호 */
   mobilePhone: (message = 'validation.mobilePhone') =>
     z.string().trim().min(1, 'validation.required').regex(MOBILE_PHONE_REGEX, message),
+  /** 필수 + 이메일 인증번호 (숫자 6자리) */
+  verificationCode: (message = 'validation.verificationCode') =>
+    z.string().trim().min(1, 'validation.required').regex(VERIFICATION_CODE_REGEX, message),
 };
+
+/**
+ * 이메일 인증번호 규칙 (nova-api 이메일 인증: 가입 인증·비밀번호 찾기 공통)
+ *
+ * @example
+ * const validity = useCountdown(VERIFICATION_CODE_RULE.VALID_SECONDS);
+ * const resend = useCountdown(VERIFICATION_CODE_RULE.RESEND_COOLDOWN_SECONDS);
+ */
+export const VERIFICATION_CODE_RULE = {
+  /** 자릿수 */
+  LENGTH: 6,
+  /** 유효 시간 (초). 서버 5분 */
+  VALID_SECONDS: 300,
+  /** 다시 받기까지 기다리는 시간 (초). 서버 60초 */
+  RESEND_COOLDOWN_SECONDS: 60,
+} as const;

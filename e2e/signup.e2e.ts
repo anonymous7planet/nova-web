@@ -33,7 +33,11 @@ test('7단계를 채워 가입하면 사진을 올리고 홈으로 간다', asyn
 
   // 1. 계정 정보
   await expectStep(page, '1. 계정 정보');
-  await page.getByLabel(/^이메일/).fill('new@nova.com');
+  await page.getByLabel(/^이메일\s*\*/).fill('new@nova.com');
+  await page.getByRole('button', { name: '인증번호 받기' }).click();
+  await page.getByLabel(/^인증번호/).fill('123456');
+  await page.getByRole('button', { name: '확인' }).click();
+  await expect(page.getByText(/이메일 인증 완료/)).toBeVisible();
   await page.getByLabel(/^비밀번호\s*\*/).fill('Nova1234!');
   await page.getByLabel(/^비밀번호 확인/).fill('Nova1234!');
   await page.getByLabel(/^이름/).fill('홍길동');

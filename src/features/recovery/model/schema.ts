@@ -21,11 +21,7 @@ export type ResetCodeRequestFormValues = z.infer<typeof resetCodeRequestSchema>;
 /** 인증번호 + 새 비밀번호 (서버 `PasswordResetDto.ResetRequest` 검사와 같음) */
 export const resetPasswordSchema = z
   .object({
-    code: z
-      .string()
-      .trim()
-      .min(1, 'validation.required')
-      .regex(/^\d{6}$/, 'validation.verificationCode'),
+    code: rules.verificationCode(),
     newPassword: rules.password(),
     newPasswordConfirm: rules.required(),
   })

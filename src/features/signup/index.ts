@@ -1,7 +1,7 @@
 /**
  * 회원가입 기능 (공개 API: 밖에서는 이 파일에서만 import 한다)
  */
-export { SIGNUP_API, signupApi } from './api/signupApi';
+export { SIGNUP_API, SIGNUP_ERROR, signupApi } from './api/signupApi';
 export {
   IdentityVerificationError,
   verifyIdentity,
@@ -9,7 +9,7 @@ export {
 } from './api/identityVerification';
 export { ProfileFields } from './components/ProfileFields';
 export { SignupForm, type SignupFormProps } from './components/SignupForm';
-export { useSignup } from './hooks/useSignup';
+export { useRequestSignupEmailCode, useSignup, useVerifySignupEmail } from './hooks/useSignup';
 export * from './model/codes';
 export {
   profileSchema,
@@ -22,4 +22,11 @@ export {
   type ProfileFormValues,
   type SignupFormValues,
 } from './model/schema';
-export type { Introduction, ProfileRequest, SignupRequest } from './model/types';
+export type {
+  Introduction,
+  ProfileRequest,
+  SignupEmailCodeRequest,
+  SignupEmailVerifyRequest,
+  SignupEmailVerifyResponse,
+  SignupRequest,
+} from './model/types';

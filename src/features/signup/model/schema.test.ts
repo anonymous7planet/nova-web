@@ -13,6 +13,7 @@ import {
 export const VALID_VALUES: SignupFormValues = {
   ...SIGNUP_DEFAULT_VALUES,
   email: 'new@nova.com',
+  emailVerificationToken: 'email-token',
   password: 'Nova1234!',
   passwordConfirm: 'Nova1234!',
   name: '홍길동',
@@ -80,6 +81,12 @@ describe('signupSchema', () => {
   it('비밀번호는 nova-api 규칙을 따른다 (대문자 필수)', () => {
     expect(issuesOf({ password: 'nova1234!', passwordConfirm: 'nova1234!' })).toEqual({
       password: 'validation.password',
+    });
+  });
+
+  it('이메일 인증을 하지 않으면(확인증 없음) 오류', () => {
+    expect(issuesOf({ emailVerificationToken: '' })).toEqual({
+      emailVerificationToken: 'auth:signup.validation.emailVerification',
     });
   });
 
@@ -248,6 +255,7 @@ describe('toSignupRequest', () => {
       name: '홍길동',
       phoneNumber: '01012345678',
       ci: 'dev-ci-1',
+      emailVerificationToken: 'email-token',
       city: '서울특별시',
       district: '강남구',
       birthDate: '1990-01-01',

@@ -1,5 +1,5 @@
 /**
- * 회원가입 ① 계정·연락처 단계: 이메일, 비밀번호, 이름, 휴대폰, 본인인증, 주소
+ * 회원가입 ① 계정·연락처 단계: 이메일(+인증), 비밀번호, 이름, 휴대폰, 본인인증, 주소
  */
 import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -10,6 +10,7 @@ import { FormField } from '@/shared/ui/FormField';
 import { verifyIdentity } from '../api/identityVerification';
 import type { SignupFormValues } from '../model/schema';
 import { AddressFields } from './AddressFields';
+import { EmailVerificationField } from './EmailVerificationField';
 import { TextField } from './fields';
 
 export function AccountStep() {
@@ -17,7 +18,7 @@ export function AccountStep() {
 
   return (
     <div className="flex flex-col gap-4">
-      <TextField name="email" type="email" autoComplete="email" required />
+      <EmailVerificationField />
       <TextField
         name="password"
         type="password"

@@ -48,6 +48,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expectNoA11yViolations(page);
       });
 
+      test('/signup 이메일 인증번호 입력 상태', async ({ page }) => {
+        await page.goto('/signup');
+        await page.getByLabel(/^이메일\s*\*/).fill('new@nova.com');
+        await page.getByRole('button', { name: '인증번호 받기' }).click();
+        await expect(page.getByLabel(/^인증번호/)).toBeVisible();
+        await expectNoA11yViolations(page);
+      });
+
       test('/signup 오류 표시 상태', async ({ page }) => {
         await page.goto('/signup');
         await page.getByRole('button', { name: '다음' }).click();

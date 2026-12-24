@@ -23,6 +23,8 @@ export interface SignupRequest {
   phoneNumber: string;
   /** 본인인증 CI 값 */
   ci: string;
+  /** 가입 이메일 인증 확인증 (`verifyEmailCode` 응답). 서버 설정(`email-verification-required`)을 켜면 필수 */
+  emailVerificationToken: string | null;
   /** 시/도 (예: 서울특별시) */
   city: string;
   /** 구/군 (예: 강남구) */
@@ -98,6 +100,7 @@ export type ProfileRequest = Omit<
   | 'name'
   | 'phoneNumber'
   | 'ci'
+  | 'emailVerificationToken'
   | 'birthDate'
   | 'gender'
   | 'isTermsAgreed'
@@ -105,3 +108,21 @@ export type ProfileRequest = Omit<
   | 'isLocationAgreed'
   | 'isMarketingAgreed'
 >;
+
+/** 가입 인증번호 요청 (서버 `SignupEmailDto.CodeRequest`) */
+export interface SignupEmailCodeRequest {
+  email: string;
+}
+
+/** 가입 인증번호 확인 요청 (서버 `SignupEmailDto.VerifyRequest`) */
+export interface SignupEmailVerifyRequest {
+  email: string;
+  /** 숫자 6자리 */
+  code: string;
+}
+
+/** 가입 인증번호 확인 응답 (서버 `SignupEmailDto.VerifyResponse`) */
+export interface SignupEmailVerifyResponse {
+  /** 1시간 유효. 가입 요청의 `emailVerificationToken` 에 넣는다 */
+  emailVerificationToken: string;
+}
