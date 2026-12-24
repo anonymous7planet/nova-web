@@ -52,6 +52,13 @@ describe('RootLayout 상단 바', () => {
     expect(screen.getByRole('link', { name: 'Nova' })).toBeInTheDocument();
   });
 
+  it('왼쪽 위에 로고와 앱 이름을 보여 주고, 누르면 홈으로 간다', async () => {
+    renderAt('/login');
+    const home = await screen.findByRole('link', { name: 'Nova' });
+    expect(home).toHaveAttribute('href', '/');
+    expect(home.querySelector('img')).toHaveAttribute('src', '/favicon.svg');
+  });
+
   it('로그인 전 화면(AuthLayout)에는 아래에 언어 선택이 있다', async () => {
     renderAt('/login');
     expect(await screen.findByRole('combobox', { name: /언어/ })).toBeInTheDocument();
