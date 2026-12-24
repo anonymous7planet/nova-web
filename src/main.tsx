@@ -1,13 +1,14 @@
 /**
  * 앱 시작점 (Spring 의 `main()` + `SpringApplication.run()` 같은 곳)
  *
- * 순서: 전역 CSS → 다국어 초기화 → Provider 로 감싸기 → 라우터 그리기
+ * 순서: 전역 CSS → 다국어 초기화(지금 언어 번역 파일 받기) → Provider 로 감싸기 → 라우터 그리기
+ * 번역 파일을 받는 동안에는 index.html 의 첫 화면 뼈대(상단 바)가 보인다.
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import './index.css';
-import '@/shared/i18n';
+import { i18nReady } from '@/shared/i18n';
 import { env } from '@/shared/config/env';
 import { startThemeSync } from '@/shared/theme';
 import { AppProviders } from './app/providers/AppProviders';
@@ -23,11 +24,16 @@ document.title = env.appName;
 // 밝게·어둡게 테마를 화면에 맞추고, 설정·기기 변경을 따라간다
 startThemeSync();
 
-createRoot(root).render(
-  <StrictMode>
-    <AppProviders>
-      <RouterProvider router={router} />
-      <PwaUpdatePrompt />
-    </AppProviders>
-  </StrictMode>,
-);
+// 번역 파일을 받은 뒤 그린다 (받지 못해도 그린다: 화면에 번역 키가 보이는 편이 빈 화면보다 낫다)
+void i18nReady
+  .catch(() => {})
+  .then(() => {
+    createRoot(root).render(
+      <StrictMode>
+        <AppProviders>
+          <RouterProvider router={router} />
+          <PwaUpdatePrompt />
+        </AppProviders>
+      </StrictMode>,
+    );
+  });

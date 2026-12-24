@@ -31,6 +31,7 @@
 - 🌐 [다국어](#-다국어-i18n) — ko·en·ja·zh
 - 🌗 [테마 (다크 모드)](#-테마-다크-모드) — 밝게·어둡게
 - 📱 [앱으로 설치 (PWA)](#-앱으로-설치-pwa) — 홈 화면에 추가
+- ⚡ [성능](#-성능) — Lighthouse 점수·적용한 방법
 - 🧩 [공통 유틸·훅·UI](#-공통-유틸훅ui) — 가져다 쓰는 코드
 - 🧪 [테스트](#-테스트) — Vitest·MSW
 - 📝 [코드 규칙·Git](#-코드-규칙git) — 커밋 형식
@@ -340,16 +341,17 @@ flowchart TD
 <details>
 <summary>📋 변수 목록</summary>
 
-| 변수                    | 설명                        |
-| ----------------------- | --------------------------- |
-| `VITE_APP_NAME`         | 앱 이름 (탭 제목·상단 바)   |
-| `VITE_THEME_COLOR`      | 브랜드 색 (휴대폰 상단 바)  |
-| `VITE_API_BASE_URL`     | API 주소 (비우면 같은 주소) |
-| `VITE_NOVA_SECRET`      | `X-Nova-Secret` 헤더 값     |
-| `VITE_API_TIMEOUT`      | 요청 제한 시간(ms)          |
-| `VITE_DEFAULT_LANGUAGE` | 기본 언어                   |
-| `VITE_DEV_PORT`         | 개발 서버 포트              |
-| `VITE_DEV_PROXY_TARGET` | 프록시 대상 (게이트웨이)    |
+| 변수                    | 설명                         |
+| ----------------------- | ---------------------------- |
+| `VITE_APP_NAME`         | 앱 이름 (탭 제목·상단 바)    |
+| `VITE_APP_DESCRIPTION`  | 앱 설명 (검색 결과·미리보기) |
+| `VITE_THEME_COLOR`      | 브랜드 색 (휴대폰 상단 바)   |
+| `VITE_API_BASE_URL`     | API 주소 (비우면 같은 주소)  |
+| `VITE_NOVA_SECRET`      | `X-Nova-Secret` 헤더 값      |
+| `VITE_API_TIMEOUT`      | 요청 제한 시간(ms)           |
+| `VITE_DEFAULT_LANGUAGE` | 기본 언어                    |
+| `VITE_DEV_PORT`         | 개발 서버 포트               |
+| `VITE_DEV_PROXY_TARGET` | 프록시 대상 (게이트웨이)     |
 
 </details>
 
@@ -535,12 +537,13 @@ sequenceDiagram
 
 🇰🇷 한국어(기본) · 🇺🇸 영어 · 🇯🇵 일본어 · 🇨🇳 중국어 간체 — nova-api와 같은 4개
 
-| 항목              | 내용                                     |
-| ----------------- | ---------------------------------------- |
-| 📄 번역 파일      | `shared/i18n/locales/{언어}/{기능}.json` |
-| 🎯 언어 결정      | 저장된 선택 → 브라우저 언어 → 한국어     |
-| 💬 서버 오류 문구 | 같은 언어로 받음 (`Accept-Language`)     |
-| 📅 날짜 표시      | 언어에 맞춰 자동 변경                    |
+| 항목              | 내용                                                              |
+| ----------------- | ----------------------------------------------------------------- |
+| 📄 번역 파일      | `shared/i18n/locales/{언어}/{기능}.json`                          |
+| 🎯 언어 결정      | 저장된 선택 → 브라우저 언어 → 한국어                              |
+| 💬 서버 오류 문구 | 같은 언어로 받음 (`Accept-Language`)                              |
+| 📅 날짜 표시      | 언어에 맞춰 자동 변경                                             |
+| ⚡ 받는 방식      | 한국어는 앱에 포함, 다른 언어는 쓸 때만 받음 (`BUNDLED_LANGUAGE`) |
 
 ```tsx
 const { t } = useTranslation(); // common
@@ -563,7 +566,7 @@ tAuth('login.title'); // 로그인
 <summary>➕ 새 기능(네임스페이스) 추가</summary>
 
 1. 4개 언어에 `locales/{언어}/{기능}.json` 생성
-2. `src/shared/i18n/index.ts`의 `resources`와 `ns`에 등록
+2. `src/shared/i18n/index.ts`의 `NAMESPACES`에 등록 (번역 파일은 자동으로 찾음)
 
 </details>
 
@@ -635,6 +638,29 @@ tAuth('login.title'); // 로그인
    | `maskable-icon-512x512.png`          | Android (바탕을 가득 채우고 그림은 70%로 줄임) |
    | `apple-touch-icon-180x180.png`       | iPhone 홈 화면 (바탕을 가득 채움)              |
 3. 색은 `.env`의 `VITE_THEME_COLOR`를 `src/index.css`의 `--color-primary`와 같게 맞춥니다. (`index.html`·앱 정보가 이 값을 씁니다)
+
+---
+
+## ⚡ 성능
+
+Lighthouse(구글의 웹 품질 점수 도구)로 운영 빌드를 잰 결과입니다 (로그인·회원가입·내 정보·설정 화면, gzip 압축).
+
+| 항목                    | 모바일    | 데스크톱  |
+| ----------------------- | --------- | --------- |
+| 성능                    | 89~92     | 100       |
+| 접근성 · 검색 노출(SEO) | 100 · 100 | 100 · 100 |
+
+| 적용한 방법                                               | 효과                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------ |
+| 첫 화면 뼈대 (`index.html`의 상단 바)                     | JS를 받는 동안 흰 화면 대신 상단 바가 먼저 보임                    |
+| 번역은 지금 언어만 (`BUNDLED_LANGUAGE`)                   | 다른 언어 번역을 처음에 받지 않음                                  |
+| 라이브러리 묶음 나누기 (`vite.config.ts` `codeSplitting`) | 라이브러리가 바뀌지 않으면 브라우저 캐시를 다시 씀                 |
+| 화면별 나눠 받기 (`router.tsx`의 `lazy`)                  | 들어간 화면 코드만 받음                                            |
+| 기다리는 동안 화면이 밀리지 않게                          | 데이터를 기다리는 동안 자리 표시 대신 폼을 먼저 보여 줌 (회원가입) |
+
+> [!TIP]
+> 직접 재 보기: `npm run build` → `npm run preview` → Chrome 개발자 도구(F12) → **Lighthouse** 탭 → 분석.
+> `preview`는 압축을 하지 않아 점수가 실제보다 조금 낮게 나옵니다.
 
 ---
 
@@ -971,7 +997,7 @@ E2E 테스트(`e2e/*.e2e.ts`)도 같은 방법입니다. `test(...)` 왼쪽 ▶ 
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 1    | 📋 저장소 복사 (GitHub **Use this template** 또는 clone 후 `.git` 삭제)                                                | —                                                                                                 |
 | 2    | 🏷️ `package.json`의 `name`·`description`, `version`은 `0.1.0`                                                          | `name`은 **저장 키 앞머리**(`shop-web:`)로도 쓰여 같은 주소에서 여러 앱을 띄워도 값이 섞이지 않음 |
-| 3    | 🪧 `.env`의 `VITE_APP_NAME`                                                                                            | 탭 제목·상단 바·설정 > 앱 정보·앱 설치 이름                                                       |
+| 3    | 🪧 `.env`의 `VITE_APP_NAME`·`VITE_APP_DESCRIPTION`                                                                     | 탭 제목·상단 바·설정 > 앱 정보·앱 설치 이름                                                       |
 | 4    | 🎨 `.env`의 `VITE_THEME_COLOR="#0f766e"`(따옴표 필수) + `src/index.css`의 `--color-primary` (어두운 테마 `.dark` 값도) | 두 값을 같게 맞춤. 휴대폰 상단 바 색과 버튼·링크 색                                               |
 | 5    | 🖼️ `public/favicon.svg`(로고) 교체 → `npm run icons`                                                                   | 탭 아이콘·상단 바 로고·앱 아이콘 4종                                                              |
 | 6    | 🧹 `src/pages/HomePage.tsx` 정리, 필요 없는 기능 지우기 (아래 표)                                                      | —                                                                                                 |
