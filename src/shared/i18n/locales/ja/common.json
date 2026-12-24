@@ -1,6 +1,5 @@
 {
   "app": {
-    "name": "Nova",
     "description": "React + TypeScript 標準プロジェクト"
   },
   "nav": {

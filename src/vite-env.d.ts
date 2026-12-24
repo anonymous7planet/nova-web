@@ -27,3 +27,6 @@ interface Window {
 
 /** 앱 버전 (vite.config.ts 의 define 으로 package.json version 이 들어간다) */
 declare const __APP_VERSION__: string;
+
+/** 앱 ID (vite.config.ts 의 define 으로 package.json name 이 들어간다). 저장소 키 앞머리에 쓴다 */
+declare const __APP_ID__: string;

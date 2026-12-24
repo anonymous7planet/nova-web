@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { startThemeSync, useThemeStore } from '@/shared/theme';
+import { startThemeSync, THEME_STORAGE_KEY, useThemeStore } from '@/shared/theme';
 import { ThemeSettings } from './ThemeSettings';
 
 describe('ThemeSettings', () => {
@@ -27,7 +27,7 @@ describe('ThemeSettings', () => {
     await user.click(screen.getByRole('radio', { name: '어둡게' }));
 
     expect(document.documentElement).toHaveClass('dark');
-    expect(localStorage.getItem('nova:settings.theme')).toContain('"mode":"dark"');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toContain('"mode":"dark"');
 
     await user.click(screen.getByRole('radio', { name: '밝게' }));
     expect(document.documentElement).not.toHaveClass('dark');

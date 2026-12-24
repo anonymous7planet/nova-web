@@ -5,6 +5,7 @@ import {
   isNotificationOn,
   useNotificationStore,
 } from '../model/notificationStore';
+import { STORAGE_PREFIX } from '@/shared/utils/storage';
 import { NotificationSettings } from './NotificationSettings';
 
 describe('알림 설정', () => {
@@ -25,7 +26,9 @@ describe('알림 설정', () => {
     await userEvent.click(screen.getByRole('switch', { name: '이벤트·혜택 알림' }));
 
     expect(useNotificationStore.getState().event).toBe(true);
-    expect(localStorage.getItem('nova:settings.notification')).toContain('"event":true');
+    expect(localStorage.getItem(`${STORAGE_PREFIX}settings.notification`)).toContain(
+      '"event":true',
+    );
   });
 
   it('전체 알림을 끄면 항목 스위치가 비활성화된다', async () => {

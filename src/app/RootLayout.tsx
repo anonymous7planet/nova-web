@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, useMatches, useNavigate } from 'react-router';
 import { useAuthBootstrap, useAuthStore } from '@/features/auth';
+import { env } from '@/shared/config/env';
 import { eventBus } from '@/shared/lib/eventBus';
 import { Button } from '@/shared/ui/Button';
 import { isRouteHandle } from './routeHandle';
@@ -48,7 +49,7 @@ export function RootLayout() {
           <Link to="/" className="flex items-center gap-2 text-lg font-bold text-primary">
             {/* 로고는 꾸밈용(alt="")이라 링크 이름은 앱 이름만 읽힌다 */}
             <img src="/favicon.svg" alt="" width={28} height={28} className="size-7" />
-            {t('app.name')}
+            {env.appName}
           </Link>
           {!hideHeaderActions && (
             <div className="flex items-center gap-1">

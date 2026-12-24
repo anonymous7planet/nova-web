@@ -12,7 +12,7 @@
  */
 import { localStore } from '@/shared/utils/storage';
 
-/** localStorage 키 (실제 키: `nova:auth.savedEmail`) */
+/** localStorage 키 (실제 키: `{STORAGE_PREFIX}auth.savedEmail`, 예: `nova-web:auth.savedEmail`) */
 export const SAVED_EMAIL_KEY = 'auth.savedEmail';
 
 export const savedEmail = {

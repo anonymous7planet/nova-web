@@ -1,6 +1,6 @@
 /**
  * localStorage 와 연결된 상태. 새로고침해도 값이 남는다.
- * (내부적으로 `localStore` 를 써서 키 앞에 `nova:` 가 붙는다)
+ * (내부적으로 `localStore` 를 써서 키 앞에 `STORAGE_PREFIX`(예: `nova-web:`)가 붙는다)
  *
  * @example
  * const [viewMode, setViewMode] = useLocalStorage<'list' | 'grid'>('viewMode', 'list');
