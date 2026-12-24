@@ -1,7 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { createQueryClient } from '@/app/queryClient';
 import { useAuthStore } from '@/features/auth';
@@ -112,6 +112,17 @@ describe('SignupPage', () => {
 
     it('일부 성별만 차면 가입 폼을 보여 준다', async () => {
       availability({ femaleAvailable: false });
+      renderAt('/signup');
+      expect(await screen.findByRole('button', { name: '가입 성공' })).toBeInTheDocument();
+    });
+
+    it('가입 가능 여부를 받는 중에도 폼을 바로 보여 준다 (화면이 밀리지 않게)', async () => {
+      server.use(
+        http.get(API('/api/auth/v1/signup/availability'), async () => {
+          await delay('infinite');
+          return HttpResponse.json({});
+        }),
+      );
       renderAt('/signup');
       expect(await screen.findByRole('button', { name: '가입 성공' })).toBeInTheDocument();
     });

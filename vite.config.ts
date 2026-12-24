@@ -33,12 +33,12 @@ export default defineConfig(({ mode }) => {
         // 새 버전이 있으면 바로 바꾸지 않고 사용자에게 묻는다 (app/PwaUpdatePrompt.tsx)
         registerType: 'prompt',
         injectRegister: false,
-        includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
+        includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png', 'robots.txt'],
         // 홈 화면에 추가했을 때의 앱 정보 (이름·아이콘·색)
         manifest: {
           name: env.VITE_APP_NAME || 'Nova Web',
           short_name: env.VITE_APP_NAME || 'Nova Web',
-          description: env.VITE_APP_NAME || 'Nova Web',
+          description: env.VITE_APP_DESCRIPTION || env.VITE_APP_NAME || 'Nova Web',
           lang: env.VITE_DEFAULT_LANGUAGE || 'ko',
           start_url: '/',
           scope: '/',
