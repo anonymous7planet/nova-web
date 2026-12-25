@@ -7,7 +7,7 @@ Claude Code가 이 저장소에서 작업할 때 따르는 안내서입니다.
 **소통**
 
 - 모든 답변·문서·코드 주석은 **한국어**로 작성합니다. 코드, 경로, 명령어는 원문 그대로 둡니다.
-- 소스를 수정·생성하면 **IntelliJ에서 테스트를 실행하는 방법**을 함께 안내합니다 (README 11장).
+- 소스를 수정·생성하면 **IntelliJ에서 테스트를 실행하는 방법**을 함께 안내합니다 (README "IntelliJ 설정").
 
 **Git**
 
@@ -34,9 +34,13 @@ Claude Code가 이 저장소에서 작업할 때 따르는 안내서입니다.
 
 ## 2. 프로젝트 개요
 
-- nova-api(Spring Cloud MSA)와 연동하는 **React + TypeScript 표준 프로젝트**입니다.
-  새 프론트 프로젝트를 시작할 때 복사해서 쓰는 것이 목적이므로, **다른 프로젝트에 그대로 가져갈 수 있는 구조와 표준 기술**을 우선합니다.
-- 기술: React 19, TypeScript 7, Vite 8, React Router 8, TanStack Query 5, Zustand 5, axios, React Hook Form + Zod, i18next, dayjs, Tailwind CSS 4, shadcn/ui 방식, oxlint, Prettier, Vitest + Testing Library + MSW.
+- **Nova 서비스(친구 찾기·맞선 매칭)를 알리는 광고(소개) 사이트**입니다.
+  - 지금 화면: 소개 페이지(`/`), 오류, 없는 주소
+  - 앞으로: 공지사항처럼 **nova-api(Spring Cloud MSA)를 호출하는 화면**이 추가됩니다. `shared/api` 연동 코드는 남겨 둡니다.
+  - 로그인·회원가입 같은 회원 기능은 없습니다. 회원 기능이 있는 표준 템플릿은 `anonymous7planet/react-web-template` 저장소에 있습니다.
+- 광고 문구는 **확인된 사실만** 씁니다. 없는 기능·수치·후기를 지어내지 않고, "100% 보장" 같은 과장 표현은 쓰지 않습니다.
+- 소개 페이지는 빌드할 때 HTML로 미리 만듭니다(`src/prerender.tsx`). 홈 화면은 그릴 때 `window` 같은 브라우저 전용 값을 쓰지 않습니다.
+- 기술: React 19, TypeScript 7, Vite 8, React Router 8, TanStack Query 5, Zustand 5, axios, React Hook Form + Zod, i18next, dayjs, Tailwind CSS 4, shadcn/ui 방식, oxlint, Prettier, Vitest + Testing Library + MSW, Playwright.
 - Node 24 LTS (`.nvmrc`).
 
 ## 3. 명령어
@@ -44,14 +48,17 @@ Claude Code가 이 저장소에서 작업할 때 따르는 안내서입니다.
 ```
 npm run dev            # 개발 서버 (3000, /api → 8080 프록시)
 npm run verify         # 타입 + 린트 + 포맷 + 테스트
-npm run build          # 운영 빌드
+npm run build          # 운영 빌드 (소개 페이지 프리렌더 포함)
+npm run e2e            # E2E (내 PC에서만, CI에서는 돌리지 않음)
+npm run icons          # 로고로 아이콘·링크 미리보기 그림 만들기
 npm run test:run -- src/shared/utils/string.test.ts   # 파일 하나
 docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
 ```
 
 ## 4. 구조와 규칙
 
-- 폴더 구조·의존 방향: README 4장 (`app → pages → features → shared`, 역방향·순환 금지)
+- 폴더 구조·의존 방향: README "폴더 구조" (`app → pages → features → shared`, 역방향·순환 금지)
+  - `features/`는 지금 비어 있어 폴더가 없습니다. 공지사항처럼 기능이 생기면 `features/{기능}`에 만듭니다.
 - 코드 규칙: `docs/conventions.md`
 - 배포(Docker + nginx): `docs/deployment.md`. 환경 값은 실행할 때 `env.js`로 넣습니다 (`src/shared/config/env.ts`)
 - nova-api 연동 규칙: `docs/api-integration.md`
@@ -59,4 +66,4 @@ docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
   - 공통 타입(`NovaResponse` 등)은 nova-api `nova-core`와 1:1로 맞춥니다.
 - 다국어: 4개 언어(ko·en·ja·zh) 번역 키가 모두 같아야 합니다 (`i18n.test.ts`가 검사).
   화면 문구는 직접 쓰지 않고 번역 키를 씁니다.
-- 새 유틸·훅·컴포넌트를 추가하면 TSDoc 주석(`@example` 포함)과 테스트를 작성하고, README 8장 표에도 추가합니다.
+- 새 유틸·훅·컴포넌트를 추가하면 TSDoc 주석(`@example` 포함)과 테스트를 작성하고, README "공통 유틸·훅·UI" 표에도 추가합니다.
