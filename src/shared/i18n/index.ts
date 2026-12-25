@@ -3,7 +3,7 @@
  *
  * 비유: Spring 의 `MessageSource` + `messages_ko.properties` 와 같다.
  * - 번역 파일: `src/shared/i18n/locales/{언어}/{네임스페이스}.json`
- * - 네임스페이스: 파일 하나 = 기능 하나 (common, auth …). 새 기능은 4개 언어에 JSON 파일을 추가하고 아래 `NAMESPACES` 에 등록한다.
+ * - 네임스페이스: 파일 하나 = 기능 하나 (common …). 새 기능은 4개 언어에 JSON 파일을 추가하고 아래 `NAMESPACES` 에 등록한다.
  * - 기준 언어(`BUNDLED_LANGUAGE`, ko) 번역은 앱에 포함하고, 다른 언어는 **그 언어를 쓸 때만** 받는다 (첫 화면을 가볍게).
  *   앱은 `i18nReady` 를 기다린 뒤 그린다 (`src/main.tsx`). 대부분의 사용자 언어로 기준 언어를 바꾸려면 아래 두 곳만 고친다.
  * - 언어 결정 순서: ① 사용자가 고른 언어(localStorage) → ② 브라우저 언어 → ③ 기본 언어
@@ -14,8 +14,7 @@
  * // 컴포넌트
  * const { t } = useTranslation();          // common 네임스페이스
  * t('button.save')                         // '저장'
- * const { t } = useTranslation('auth');
- * t('login.title')                         // '로그인'
+ * t('language.label')                      // '언어'
  * // 변수 넣기: "greeting": "{{name}}님 환영합니다"
  * t('greeting', { name: '홍길동' })
  */
@@ -28,7 +27,7 @@ import { STORAGE_PREFIX } from '@/shared/utils/storage';
 import { SUPPORTED_LANGUAGES, toSupportedLanguage, type Language } from './languages';
 
 /** 네임스페이스 목록 (번역 파일 이름). 새 기능의 번역 파일을 만들면 여기에 추가한다 */
-export const NAMESPACES = ['common', 'auth'] as const;
+export const NAMESPACES = ['common'] as const;
 
 /**
  * 앱에 포함하는 기준 언어. 사용자 대부분이 쓰는 언어로 둔다 (그 사용자는 번역 파일을 따로 받지 않아 첫 화면이 빠르다).
@@ -48,7 +47,7 @@ const localeFiles = import.meta.glob<{ default: Record<string, unknown> }>([
   '!./locales/ko/*.json',
 ]);
 
-/** 기준 언어 번역: { ko: { common: {...}, auth: {...} } } */
+/** 기준 언어 번역: { ko: { common: {...} } } */
 const bundledResources = {
   [BUNDLED_LANGUAGE]: Object.fromEntries(
     Object.entries(bundledFiles).map(([path, file]) => [

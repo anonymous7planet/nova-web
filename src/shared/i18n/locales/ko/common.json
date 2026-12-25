@@ -2,14 +2,6 @@
   "app": {
     "description": "React + TypeScript 표준 프로젝트"
   },
-  "nav": {
-    "home": "홈",
-    "login": "로그인",
-    "logout": "로그아웃",
-    "signup": "회원가입",
-    "me": "내 정보",
-    "settings": "설정"
-  },
   "button": {
     "confirm": "확인",
     "cancel": "취소",
@@ -71,73 +63,10 @@
     }
   },
   "home": {
-    "welcome": "{{name}}님, 환영합니다",
-    "guest": "로그인이 필요합니다.",
-    "subtitle": "오늘도 좋은 하루 보내세요.",
-    "today": "오늘",
-    "shortcut": "바로가기",
-    "meDesc": "계정 정보와 로그인을 관리합니다."
+    "comingSoon": "서비스 소개를 준비하고 있습니다."
   },
   "select": {
     "placeholder": "선택하세요"
-  },
-  "me": {
-    "title": "내 정보",
-    "profile": "기본 정보",
-    "name": "이름",
-    "gender": "성별",
-    "security": "로그인 관리",
-    "logoutDesc": "이 기기에서만 로그아웃합니다.",
-    "logoutAll": "모든 기기에서 로그아웃",
-    "logoutAllDesc": "다른 휴대폰·PC에 로그인된 것까지 모두 로그아웃합니다.",
-    "logoutAllConfirmTitle": "모든 기기에서 로그아웃할까요?",
-    "logoutAllConfirmMessage": "이 기기를 포함해 로그인된 모든 기기에서 로그아웃됩니다.",
-    "photos": "내 사진",
-    "managePhotos": "사진 관리",
-    "phoneNumber": "휴대폰",
-    "birthDate": "생년월일",
-    "address": "거주지"
-  },
-  "settings": {
-    "title": "설정",
-    "language": "언어",
-    "theme": {
-      "title": "화면 테마",
-      "light": "밝게",
-      "dark": "어둡게",
-      "system": "기기 설정 따르기"
-    },
-    "notification": {
-      "title": "알림",
-      "enabled": "알림 받기",
-      "enabledDesc": "끄면 모든 알림을 받지 않습니다.",
-      "notice": "공지사항 알림",
-      "event": "이벤트·혜택 알림"
-    },
-    "install": {
-      "title": "앱 설치",
-      "description": "홈 화면에 추가하면 앱처럼 바로 열 수 있습니다.",
-      "button": "홈 화면에 추가",
-      "installed": "앱으로 실행 중입니다.",
-      "manual": "브라우저 메뉴에서 '홈 화면에 추가'를 눌러 설치할 수 있습니다. (iPhone: 공유 → 홈 화면에 추가)"
-    },
-    "appInfo": {
-      "title": "앱 정보",
-      "name": "앱 이름",
-      "version": "버전"
-    },
-    "agreements": {
-      "title": "선택 약관 동의",
-      "location": "위치기반 서비스",
-      "locationDesc": "가까운 회원 추천 등에 위치를 사용합니다.",
-      "marketing": "마케팅 정보 수신",
-      "marketingDesc": "이벤트·혜택 소식을 받습니다."
-    }
-  },
-  "profile": {
-    "title": "프로필 수정",
-    "hint": "이메일·이름·휴대폰·생년월일·성별은 바꿀 수 없습니다.",
-    "saved": "프로필을 저장했습니다."
   },
   "password": {
     "show": "비밀번호 보기"
@@ -147,69 +76,11 @@
     "empty": "표시할 내용이 없습니다.",
     "loading": "불러오는 중…"
   },
-  "account": {
-    "password": {
-      "title": "비밀번호 변경",
-      "currentPassword": "지금 비밀번호",
-      "newPassword": "새 비밀번호",
-      "newPasswordConfirm": "새 비밀번호 확인",
-      "hint": "8~25자, 영문 대·소문자·숫자·특수문자(!@#$%^&*) 포함",
-      "notice": "변경하면 다른 기기에서는 로그아웃됩니다.",
-      "submit": "변경하기",
-      "done": "비밀번호를 변경했습니다. 다른 기기에서는 다시 로그인해야 합니다.",
-      "mismatch": "새 비밀번호가 서로 다릅니다.",
-      "sameAsCurrent": "지금과 다른 비밀번호를 입력하세요."
-    },
-    "withdraw": {
-      "title": "회원 탈퇴",
-      "notice1": "탈퇴하면 모든 기기에서 로그아웃되고 프로필이 더 이상 보이지 않습니다.",
-      "notice2": "정해진 기간 동안 같은 정보로 다시 가입할 수 없습니다.",
-      "password": "비밀번호 확인",
-      "reason": "탈퇴 사유 (선택)",
-      "reasonPlaceholder": "더 나은 서비스를 위해 알려 주세요.",
-      "submit": "탈퇴하기",
-      "confirmTitle": "정말 탈퇴할까요?",
-      "confirmMessage": "탈퇴하면 되돌릴 수 없습니다.",
-      "done": "탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다."
-    }
-  },
   "pagination": {
     "label": "페이지 이동",
     "prev": "이전",
     "next": "다음",
     "page": "{{page}} 페이지"
-  },
-  "exampleList": {
-    "title": "목록 화면 예제",
-    "description": "개발 모드에서만 보이는 예제입니다. 데이터는 앱 안 가짜 데이터입니다.",
-    "caption": "게시글 목록",
-    "search": "검색",
-    "searchPlaceholder": "제목으로 검색",
-    "category": "분류",
-    "categoryAll": "전체",
-    "categories": {
-      "NOTICE": "공지",
-      "EVENT": "이벤트",
-      "UPDATE": "업데이트"
-    },
-    "sort": "정렬",
-    "sorts": {
-      "newest": "최신순",
-      "oldest": "오래된순",
-      "views": "조회수순",
-      "title": "제목순"
-    },
-    "columns": {
-      "id": "번호",
-      "title": "제목",
-      "category": "분류",
-      "views": "조회수",
-      "createdAt": "작성일"
-    },
-    "total": "총 {{count}}건",
-    "noResult": "조건에 맞는 글이 없습니다.",
-    "resetFilters": "조건 초기화",
-    "homeDesc": "검색·필터·정렬·페이지 예제 (개발 모드)"
   },
   "pwa": {
     "updateReady": "새 버전이 있습니다.",

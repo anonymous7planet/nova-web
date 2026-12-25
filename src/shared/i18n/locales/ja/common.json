@@ -2,14 +2,6 @@
   "app": {
     "description": "React + TypeScript 標準プロジェクト"
   },
-  "nav": {
-    "home": "ホーム",
-    "login": "ログイン",
-    "logout": "ログアウト",
-    "signup": "会員登録",
-    "me": "マイページ",
-    "settings": "設定"
-  },
   "button": {
     "confirm": "確認",
     "cancel": "キャンセル",
@@ -71,73 +63,10 @@
     }
   },
   "home": {
-    "welcome": "{{name}}さん、ようこそ",
-    "guest": "ログインが必要です。",
-    "subtitle": "今日も良い一日を。",
-    "today": "今日",
-    "shortcut": "ショートカット",
-    "meDesc": "アカウント情報とログインを管理します。"
+    "comingSoon": "サービス紹介を準備しています。"
   },
   "select": {
     "placeholder": "選択してください"
-  },
-  "me": {
-    "title": "マイページ",
-    "profile": "基本情報",
-    "name": "氏名",
-    "gender": "性別",
-    "security": "ログイン管理",
-    "logoutDesc": "この端末だけからログアウトします。",
-    "logoutAll": "すべての端末からログアウト",
-    "logoutAllDesc": "他のスマートフォン・PCのログインもすべて解除します。",
-    "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
-    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。",
-    "photos": "マイ写真",
-    "managePhotos": "写真の管理",
-    "phoneNumber": "携帯電話",
-    "birthDate": "生年月日",
-    "address": "居住地"
-  },
-  "settings": {
-    "title": "設定",
-    "language": "言語",
-    "theme": {
-      "title": "画面テーマ",
-      "light": "ライト",
-      "dark": "ダーク",
-      "system": "端末の設定に合わせる"
-    },
-    "notification": {
-      "title": "通知",
-      "enabled": "通知を受け取る",
-      "enabledDesc": "オフにするとすべての通知を受け取りません。",
-      "notice": "お知らせ通知",
-      "event": "イベント・特典通知"
-    },
-    "install": {
-      "title": "アプリのインストール",
-      "description": "ホーム画面に追加すると、アプリのようにすぐ開けます。",
-      "button": "ホーム画面に追加",
-      "installed": "アプリとして実行中です。",
-      "manual": "ブラウザのメニューから「ホーム画面に追加」でインストールできます。(iPhone: 共有 → ホーム画面に追加)"
-    },
-    "appInfo": {
-      "title": "アプリ情報",
-      "name": "アプリ名",
-      "version": "バージョン"
-    },
-    "agreements": {
-      "title": "任意の同意",
-      "location": "位置情報サービス",
-      "locationDesc": "近くの会員のおすすめなどに位置情報を使います。",
-      "marketing": "マーケティング情報の受信",
-      "marketingDesc": "イベント・特典のお知らせを受け取ります。"
-    }
-  },
-  "profile": {
-    "title": "プロフィール編集",
-    "hint": "メールアドレス・氏名・携帯電話・生年月日・性別は変更できません。",
-    "saved": "プロフィールを保存しました。"
   },
   "password": {
     "show": "パスワードを表示"
@@ -147,69 +76,11 @@
     "empty": "表示する内容がありません。",
     "loading": "読み込み中…"
   },
-  "account": {
-    "password": {
-      "title": "パスワード変更",
-      "currentPassword": "現在のパスワード",
-      "newPassword": "新しいパスワード",
-      "newPasswordConfirm": "新しいパスワード（確認）",
-      "hint": "8〜25文字、英大文字・英小文字・数字・記号(!@#$%^&*)を含む",
-      "notice": "変更すると他の端末ではログアウトされます。",
-      "submit": "変更する",
-      "done": "パスワードを変更しました。他の端末では再ログインが必要です。",
-      "mismatch": "新しいパスワードが一致しません。",
-      "sameAsCurrent": "現在と異なるパスワードを入力してください。"
-    },
-    "withdraw": {
-      "title": "退会",
-      "notice1": "退会するとすべての端末でログアウトされ、プロフィールは表示されなくなります。",
-      "notice2": "一定期間、同じ情報で再登録できません。",
-      "password": "パスワード確認",
-      "reason": "退会理由（任意）",
-      "reasonPlaceholder": "サービス改善のためにお聞かせください。",
-      "submit": "退会する",
-      "confirmTitle": "本当に退会しますか？",
-      "confirmMessage": "退会すると元に戻せません。",
-      "done": "退会が完了しました。ご利用ありがとうございました。"
-    }
-  },
   "pagination": {
     "label": "ページ移動",
     "prev": "前へ",
     "next": "次へ",
     "page": "{{page}} ページ"
-  },
-  "exampleList": {
-    "title": "一覧画面の例",
-    "description": "開発モードでのみ表示される例です。データはアプリ内の仮データです。",
-    "caption": "投稿一覧",
-    "search": "検索",
-    "searchPlaceholder": "タイトルで検索",
-    "category": "分類",
-    "categoryAll": "すべて",
-    "categories": {
-      "NOTICE": "お知らせ",
-      "EVENT": "イベント",
-      "UPDATE": "アップデート"
-    },
-    "sort": "並び順",
-    "sorts": {
-      "newest": "新しい順",
-      "oldest": "古い順",
-      "views": "閲覧数順",
-      "title": "タイトル順"
-    },
-    "columns": {
-      "id": "番号",
-      "title": "タイトル",
-      "category": "分類",
-      "views": "閲覧数",
-      "createdAt": "作成日"
-    },
-    "total": "全{{count}}件",
-    "noResult": "条件に合う投稿がありません。",
-    "resetFilters": "条件をリセット",
-    "homeDesc": "検索・絞り込み・並び替え・ページの例（開発モード）"
   },
   "pwa": {
     "updateReady": "新しいバージョンがあります。",
