@@ -58,7 +58,7 @@ describe('i18n', () => {
   });
 
   it('변수 넣기', () => {
-    expect(i18n.t('home.welcome', { name: '홍길동' })).toBe('홍길동님, 환영합니다');
+    expect(i18n.t('pagination.page', { page: 3 })).toBe('3 페이지');
   });
 
   // 기본 언어(VITE_DEFAULT_LANGUAGE)가 실제 언어 결정에 쓰이는지 새 i18next 인스턴스로 확인한다

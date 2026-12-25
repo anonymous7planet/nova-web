@@ -2,13 +2,12 @@
  * Playwright 설정 (E2E 테스트: 실제 브라우저를 자동으로 조작해 화면 흐름을 검사)
  *
  * - 💰 CI 에서는 돌리지 않는다. 내 PC 에서만 `npm run e2e` 로 실행한다.
- * - 개발 서버(3100 포트)를 자동으로 띄우고, API 는 `e2e/support/mockApi.ts` 가 가로챈다.
- *   (nova-api 를 실행하지 않아도 된다)
+ * - 개발 서버(3100 포트)를 자동으로 띄운다.
  * - 처음 한 번 브라우저 설치: `npm run e2e:install`
  *
  * @example
  * npm run e2e                     // 전체 실행
- * npm run e2e -- e2e/auth.e2e.ts  // 파일 하나
+ * npm run e2e -- e2e/a11y.e2e.ts  // 파일 하나
  * npm run e2e:ui                  // 화면을 보며 실행 (단계별 확인)
  */
 import { defineConfig, devices } from '@playwright/test';

@@ -2,14 +2,6 @@
   "app": {
     "description": "React + TypeScript 标准项目"
   },
-  "nav": {
-    "home": "首页",
-    "login": "登录",
-    "logout": "退出登录",
-    "signup": "注册",
-    "me": "我的信息",
-    "settings": "设置"
-  },
   "button": {
     "confirm": "确定",
     "cancel": "取消",
@@ -71,73 +63,10 @@
     }
   },
   "home": {
-    "welcome": "{{name}}，欢迎您",
-    "guest": "请先登录。",
-    "subtitle": "祝您今天愉快。",
-    "today": "今天",
-    "shortcut": "快捷方式",
-    "meDesc": "管理账号信息和登录状态。"
+    "comingSoon": "服务介绍正在准备中。"
   },
   "select": {
     "placeholder": "请选择"
-  },
-  "me": {
-    "title": "我的信息",
-    "profile": "基本信息",
-    "name": "姓名",
-    "gender": "性别",
-    "security": "登录管理",
-    "logoutDesc": "仅从此设备退出登录。",
-    "logoutAll": "从所有设备退出登录",
-    "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
-    "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
-    "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。",
-    "photos": "我的照片",
-    "managePhotos": "管理照片",
-    "phoneNumber": "手机",
-    "birthDate": "出生日期",
-    "address": "居住地"
-  },
-  "settings": {
-    "title": "设置",
-    "language": "语言",
-    "theme": {
-      "title": "显示主题",
-      "light": "浅色",
-      "dark": "深色",
-      "system": "跟随设备设置"
-    },
-    "notification": {
-      "title": "通知",
-      "enabled": "接收通知",
-      "enabledDesc": "关闭后将不再接收任何通知。",
-      "notice": "公告通知",
-      "event": "活动·优惠通知"
-    },
-    "install": {
-      "title": "安装应用",
-      "description": "添加到主屏幕后，可以像应用一样直接打开。",
-      "button": "添加到主屏幕",
-      "installed": "正在以应用方式运行。",
-      "manual": "可在浏览器菜单中选择“添加到主屏幕”进行安装。(iPhone：分享 → 添加到主屏幕)"
-    },
-    "appInfo": {
-      "title": "应用信息",
-      "name": "应用名称",
-      "version": "版本"
-    },
-    "agreements": {
-      "title": "可选同意",
-      "location": "位置服务",
-      "locationDesc": "用于推荐附近的会员等。",
-      "marketing": "接收营销信息",
-      "marketingDesc": "接收活动和优惠消息。"
-    }
-  },
-  "profile": {
-    "title": "编辑资料",
-    "hint": "邮箱、姓名、手机、出生日期和性别不可修改。",
-    "saved": "资料已保存。"
   },
   "password": {
     "show": "显示密码"
@@ -147,69 +76,11 @@
     "empty": "暂无内容。",
     "loading": "加载中…"
   },
-  "account": {
-    "password": {
-      "title": "修改密码",
-      "currentPassword": "当前密码",
-      "newPassword": "新密码",
-      "newPasswordConfirm": "确认新密码",
-      "hint": "8~25位，包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)",
-      "notice": "修改后其他设备将退出登录。",
-      "submit": "修改",
-      "done": "密码已修改。其他设备需要重新登录。",
-      "mismatch": "两次输入的新密码不一致。",
-      "sameAsCurrent": "请输入与当前不同的密码。"
-    },
-    "withdraw": {
-      "title": "注销账号",
-      "notice1": "注销后所有设备将退出登录，资料将不再显示。",
-      "notice2": "在规定期间内无法使用相同信息重新注册。",
-      "password": "确认密码",
-      "reason": "注销原因（选填）",
-      "reasonPlaceholder": "请告诉我们如何改进。",
-      "submit": "注销",
-      "confirmTitle": "确定要注销吗？",
-      "confirmMessage": "注销后无法恢复。",
-      "done": "账号已注销。感谢您的使用。"
-    }
-  },
   "pagination": {
     "label": "分页",
     "prev": "上一页",
     "next": "下一页",
     "page": "第 {{page}} 页"
-  },
-  "exampleList": {
-    "title": "列表页面示例",
-    "description": "仅在开发模式下显示的示例。数据为应用内的模拟数据。",
-    "caption": "帖子列表",
-    "search": "搜索",
-    "searchPlaceholder": "按标题搜索",
-    "category": "分类",
-    "categoryAll": "全部",
-    "categories": {
-      "NOTICE": "公告",
-      "EVENT": "活动",
-      "UPDATE": "更新"
-    },
-    "sort": "排序",
-    "sorts": {
-      "newest": "最新",
-      "oldest": "最早",
-      "views": "浏览量",
-      "title": "标题"
-    },
-    "columns": {
-      "id": "编号",
-      "title": "标题",
-      "category": "分类",
-      "views": "浏览量",
-      "createdAt": "创建日期"
-    },
-    "total": "共{{count}}条",
-    "noResult": "没有符合条件的帖子。",
-    "resetFilters": "重置条件",
-    "homeDesc": "搜索、筛选、排序、分页示例（开发模式）"
   },
   "pwa": {
     "updateReady": "有新版本可用。",

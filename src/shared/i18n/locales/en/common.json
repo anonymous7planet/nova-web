@@ -2,14 +2,6 @@
   "app": {
     "description": "React + TypeScript starter project"
   },
-  "nav": {
-    "home": "Home",
-    "login": "Log in",
-    "logout": "Log out",
-    "signup": "Sign up",
-    "me": "My page",
-    "settings": "Settings"
-  },
   "button": {
     "confirm": "OK",
     "cancel": "Cancel",
@@ -71,73 +63,10 @@
     }
   },
   "home": {
-    "welcome": "Welcome, {{name}}",
-    "guest": "Please log in.",
-    "subtitle": "Have a great day.",
-    "today": "Today",
-    "shortcut": "Shortcuts",
-    "meDesc": "Manage your account and sign-ins."
+    "comingSoon": "Our service introduction is coming soon."
   },
   "select": {
     "placeholder": "Select"
-  },
-  "me": {
-    "title": "My page",
-    "profile": "Profile",
-    "name": "Name",
-    "gender": "Gender",
-    "security": "Sign-in",
-    "logoutDesc": "Log out of this device only.",
-    "logoutAll": "Log out of all devices",
-    "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
-    "logoutAllConfirmTitle": "Log out of all devices?",
-    "logoutAllConfirmMessage": "You will be logged out on every device, including this one.",
-    "photos": "My photos",
-    "managePhotos": "Manage photos",
-    "phoneNumber": "Phone",
-    "birthDate": "Date of birth",
-    "address": "Residence"
-  },
-  "settings": {
-    "title": "Settings",
-    "language": "Language",
-    "theme": {
-      "title": "Theme",
-      "light": "Light",
-      "dark": "Dark",
-      "system": "Use device setting"
-    },
-    "notification": {
-      "title": "Notifications",
-      "enabled": "Receive notifications",
-      "enabledDesc": "Turn off to stop all notifications.",
-      "notice": "Announcements",
-      "event": "Events & offers"
-    },
-    "install": {
-      "title": "Install app",
-      "description": "Add it to your home screen to open it like an app.",
-      "button": "Add to home screen",
-      "installed": "Running as an app.",
-      "manual": "Use 'Add to Home screen' in your browser menu to install. (iPhone: Share → Add to Home Screen)"
-    },
-    "appInfo": {
-      "title": "App info",
-      "name": "App name",
-      "version": "Version"
-    },
-    "agreements": {
-      "title": "Optional consents",
-      "location": "Location-based services",
-      "locationDesc": "Your location is used for nearby recommendations.",
-      "marketing": "Marketing messages",
-      "marketingDesc": "Receive news about events and offers."
-    }
-  },
-  "profile": {
-    "title": "Edit profile",
-    "hint": "Email, name, phone, date of birth and gender can't be changed.",
-    "saved": "Your profile has been saved."
   },
   "password": {
     "show": "Show password"
@@ -147,69 +76,11 @@
     "empty": "Nothing to show.",
     "loading": "Loading…"
   },
-  "account": {
-    "password": {
-      "title": "Change password",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "newPasswordConfirm": "Confirm new password",
-      "hint": "8–25 characters with uppercase, lowercase, a number and a symbol (!@#$%^&*)",
-      "notice": "Other devices will be logged out after the change.",
-      "submit": "Change",
-      "done": "Your password has been changed. Other devices need to log in again.",
-      "mismatch": "The new passwords do not match.",
-      "sameAsCurrent": "Enter a password different from the current one."
-    },
-    "withdraw": {
-      "title": "Delete account",
-      "notice1": "You will be logged out on all devices and your profile will no longer be shown.",
-      "notice2": "You can't sign up again with the same information for a set period.",
-      "password": "Confirm password",
-      "reason": "Reason (optional)",
-      "reasonPlaceholder": "Let us know how we can improve.",
-      "submit": "Delete account",
-      "confirmTitle": "Delete your account?",
-      "confirmMessage": "This can't be undone.",
-      "done": "Your account has been deleted. Thank you for using our service."
-    }
-  },
   "pagination": {
     "label": "Pagination",
     "prev": "Previous",
     "next": "Next",
     "page": "Page {{page}}"
-  },
-  "exampleList": {
-    "title": "List page example",
-    "description": "Shown only in development mode. The data is fake data inside the app.",
-    "caption": "Post list",
-    "search": "Search",
-    "searchPlaceholder": "Search by title",
-    "category": "Category",
-    "categoryAll": "All",
-    "categories": {
-      "NOTICE": "Notice",
-      "EVENT": "Event",
-      "UPDATE": "Update"
-    },
-    "sort": "Sort",
-    "sorts": {
-      "newest": "Newest",
-      "oldest": "Oldest",
-      "views": "Most viewed",
-      "title": "Title"
-    },
-    "columns": {
-      "id": "No.",
-      "title": "Title",
-      "category": "Category",
-      "views": "Views",
-      "createdAt": "Created"
-    },
-    "total": "{{count}} items",
-    "noResult": "No posts match your filters.",
-    "resetFilters": "Clear filters",
-    "homeDesc": "Search, filter, sort and paging example (dev mode)"
   },
   "pwa": {
     "updateReady": "A new version is available.",
