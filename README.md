@@ -4,7 +4,7 @@
 
 **Nova 서비스 소개(광고) 사이트**
 
-소개팅·맞선 서비스 Nova를 알리는 웹 페이지
+친구 찾기·소개팅·맞선 서비스 Nova를 알리는 웹 페이지
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
