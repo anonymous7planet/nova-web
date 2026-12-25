@@ -18,10 +18,12 @@ import pkg from './package.json' with { type: 'json' };
 
 /**
  * 소개 페이지 프리렌더 결과를 index.html 에 넣는다 (`src/prerender.tsx` 참고).
+ * `/notices` 같은 다른 주소에는 뼈대만 있는 app.html 을 준다 (첫 화면이 잠깐 보이지 않게).
  * 먼저 `vite build --ssr src/prerender.tsx` 로 만든 파일이 있어야 한다 (`npm run build` 가 순서대로 한다).
  */
 function prerenderHtml(): Plugin {
   let isSsr = false;
+  let shell = '';
   return {
     name: 'nova-prerender',
     apply: 'build',
@@ -34,7 +36,16 @@ function prerenderHtml(): Plugin {
       const { render } = (await import(file.href)) as { render: () => Promise<string> };
       const content = await render();
       // 바꿀 내용에 `$` 가 있어도 그대로 들어가도록 함수로 넘긴다
-      return html.replace(/<!--prerender-->[\s\S]*<!--\/prerender-->/, () => content);
+      const marker = /<!--prerender-->[\s\S]*<!--\/prerender-->/;
+      // 다른 주소용: 첫 화면 내용 대신 상단 바 뼈대만 있는 HTML (generateBundle 에서 app.html 로 저장)
+      shell = html;
+      return html.replace(marker, () => content);
+    },
+    generateBundle: {
+      order: 'post',
+      handler() {
+        if (shell) this.emitFile({ type: 'asset', fileName: 'app.html', source: shell });
+      },
     },
   };
 }
@@ -85,6 +96,7 @@ export default defineConfig(({ mode }) => {
           // env.js 는 실행할 때 바뀌는 값이라 미리 저장하지 않는다 (아래 runtimeCaching 으로 네트워크 우선)
           // og-image.png 는 링크 미리보기 전용이라 방문자가 저장할 필요가 없다
           globIgnores: ['env.js', 'og-image.png'],
+          navigateFallback: '/app.html',
           // API·헬스 체크는 화면(index.html)으로 바꾸지 않는다
           navigateFallbackDenylist: [/^\/api\//, /^\/healthz/],
           runtimeCaching: [

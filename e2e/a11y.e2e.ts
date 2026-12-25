@@ -8,8 +8,18 @@
  */
 import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from './support/a11y';
+import { mockApi } from './support/mockApi';
 
-const pages = ['/', '/error', '/no-such-page'];
+const pages = [
+  '/',
+  '/notices',
+  '/notices/2',
+  '/faq',
+  '/inquiry',
+  '/inquiry/lookup',
+  '/error',
+  '/no-such-page',
+];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} 테마`, () => {
@@ -17,6 +27,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
     for (const path of pages) {
       test(`${path}`, async ({ page }) => {
+        await mockApi(page);
         await page.goto(path);
         await expect(page.locator('main h1, main h2').first()).toBeVisible();
         await expectNoA11yViolations(page);

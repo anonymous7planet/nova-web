@@ -77,6 +77,6 @@ server {
     location / {
         add_header Cache-Control "no-cache" always;
         include /etc/nginx/snippets/security-headers.conf;
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/ /app.html;
     }
 }

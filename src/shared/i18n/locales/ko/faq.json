@@ -1,0 +1,14 @@
+{
+  "title": "자주 묻는 질문",
+  "categoryLabel": "질문 분류",
+  "category": {
+    "ALL": "전체",
+    "SERVICE": "서비스 소개",
+    "ACCOUNT": "가입·계정",
+    "MATCHING": "매칭",
+    "SAFETY": "안전·신고",
+    "OTHER": "기타"
+  },
+  "empty": "등록된 질문이 없습니다.",
+  "askInquiry": "1:1 문의하기"
+}

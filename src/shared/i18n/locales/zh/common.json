@@ -29,7 +29,9 @@
     "mobilePhone": "手机号码格式不正确。",
     "select": "请选择。",
     "tooLong": "已超过可输入的字数。",
-    "verificationCode": "验证码为6位数字。"
+    "verificationCode": "验证码为6位数字。",
+    "lookupPassword": "请输入6~20个字符。",
+    "agree": "同意后才能提交咨询。"
   },
   "code": {
     "gender": {
@@ -81,5 +83,11 @@
   "pwa": {
     "updateReady": "有新版本可用。",
     "reload": "刷新"
+  },
+  "nav": {
+    "label": "主菜单",
+    "notices": "公告",
+    "faq": "FAQ",
+    "inquiry": "咨询"
   }
 }

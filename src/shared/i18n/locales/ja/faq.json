@@ -1,0 +1,14 @@
+{
+  "title": "よくある質問",
+  "categoryLabel": "カテゴリー",
+  "category": {
+    "ALL": "すべて",
+    "SERVICE": "サービス",
+    "ACCOUNT": "登録・アカウント",
+    "MATCHING": "マッチング",
+    "SAFETY": "安全・通報",
+    "OTHER": "その他"
+  },
+  "empty": "質問はまだありません。",
+  "askInquiry": "お問い合わせ"
+}

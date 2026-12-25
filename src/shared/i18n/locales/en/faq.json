@@ -1,0 +1,14 @@
+{
+  "title": "Frequently asked questions",
+  "categoryLabel": "Categories",
+  "category": {
+    "ALL": "All",
+    "SERVICE": "Service",
+    "ACCOUNT": "Account",
+    "MATCHING": "Matching",
+    "SAFETY": "Safety",
+    "OTHER": "Other"
+  },
+  "empty": "No questions yet.",
+  "askInquiry": "Contact us"
+}

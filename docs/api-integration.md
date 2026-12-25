@@ -1,7 +1,7 @@
 # nova-api 연동 상세
 
 > [!NOTE]
-> 지금 nova-web은 소개 페이지라 API를 부르는 화면이 없습니다. 공지사항 화면에서 아래 코드를 쓸 예정입니다.
+> 공지·FAQ·팝업·1:1 문의 화면이 아래 코드를 씁니다.
 > 로그인·토큰 연동 예시는 [react-web-template](https://github.com/anonymous7planet/react-web-template)에 있습니다.
 
 nova-api [`docs/api-client-guide.md`](https://github.com/anonymous7planet/nova-api/blob/main/docs/api-client-guide.md)를 프론트 코드에 어떻게 옮겼는지 정리한 문서입니다.
@@ -139,16 +139,15 @@ onError: (e) => {
 - 그룹 코드는 `{ codeId, codeName, children }` 트리입니다. 최상위는 `options`, 하위는 `childOptionsOf(코드 ID)`로 고릅니다.
 - 테스트의 가짜 응답: `src/test/msw/codes.ts` (서버 값과 같게 유지).
 
-## 7. 공지사항 (예정)
+## 7. 화면에서 쓰는 API
 
-nova-api 작업이 끝나면 만듭니다. 현재 안내 문서 기준 주소는 아래와 같고, 로그인 없이 호출합니다.
-
-| 기능 | 주소                                                   |
-| ---- | ------------------------------------------------------ |
-| 목록 | `GET /api/system/v1/notices?site=NOVA_APP&page=&size=` |
-| 상세 | `GET /api/system/v1/notices/{noticeId}`                |
-
-만들 때 웹에서 쓸 `site` 값과 게이트웨이의 로그인 없이 허용하는 주소를 다시 확인합니다.
+| 기능      | 주소                                                                  | 알아 둘 것                                                          |
+| --------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 공지      | `GET /api/system/v1/notices?site=NOVA_WEB&page=&size=`, `/{noticeId}` | 없는 공지 404 `SYSTEM-404-04`                                       |
+| 팝업·배너 | `GET /api/system/v1/displays?site=NOVA_WEB`                           | 실패해도 소개 화면은 보임. 링크는 `/...`·https 만                   |
+| FAQ       | `GET /api/system/v1/faqs?site=NOVA_WEB`                               | 전체를 받아 화면에서 분류                                           |
+| 문의      | `POST /api/auth/v1/guest-inquiries`                                   | 하루 5건 초과 429 `AUTH-429-02`                                     |
+| 답변 확인 | `POST /api/auth/v1/guest-inquiries/lookup`                            | 404 `AUTH-404-11`, 429 `AUTH-429-03`. 번호·비밀번호를 저장하지 않음 |
 
 ## 8. 보안
 
