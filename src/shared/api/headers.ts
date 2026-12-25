@@ -11,13 +11,11 @@
  * | X-Os-Type | userAgent 로 추정 (Windows, Android, iOS …) |
  * | X-App-Version | package.json version |
  * | Accept-Language | 현재 언어 (ko·en·ja·zh) |
- *
- * `Authorization` 은 인터셉터(`client.ts`)가 따로 붙인다.
  */
-import { getDeviceId } from '@/shared/auth/deviceId';
 import { env } from '@/shared/config/env';
 import { getCurrentLanguage } from '@/shared/i18n';
 import { getOsType } from '@/shared/utils/device';
+import { getDeviceId } from './deviceId';
 
 export const HEADER = {
   NOVA_SECRET: 'X-Nova-Secret',
@@ -26,7 +24,6 @@ export const HEADER = {
   OS_TYPE: 'X-Os-Type',
   APP_VERSION: 'X-App-Version',
   ACCEPT_LANGUAGE: 'Accept-Language',
-  AUTHORIZATION: 'Authorization',
   TRACE_ID: 'X-Trace-Id',
   RETRY_AFTER: 'Retry-After',
 } as const;

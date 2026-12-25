@@ -5,6 +5,6 @@ describe('프리렌더', () => {
     const html = await render();
     expect(html).toContain('<header');
     expect(html).toContain('믿을 수 있는 만남을 준비합니다');
-    expect(html).toContain('운영자 승인 가입');
+    expect(html).toContain('아무나 볼 수 없는 프로필');
   });
 });

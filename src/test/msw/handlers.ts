@@ -6,16 +6,11 @@
  */
 import { http, HttpResponse } from 'msw';
 import { ENUM_CODES, ENUM_CODES_EN, GROUP_CODES, localizeGroupCodes } from './codes';
-import { fail, ok, tokenInfo } from './fixtures';
+import { fail, ok } from './fixtures';
 
 export const API = (path: string) => `http://localhost${path}`;
 
 export const handlers = [
-  // 토큰 갱신 (shared/api 의 http 클라이언트가 401 일 때 부른다)
-  http.post(API('/api/auth/v1/token/refresh'), () =>
-    HttpResponse.json(ok({ tokenInfo: tokenInfo('refreshed') })),
-  ),
-
   // 서버 코드 (shared/api/enumCodes.ts). 이름은 Accept-Language 언어로 준다
   http.get(API('/api/system/v1/codes/enums/:name'), ({ params, request }) => {
     const name = String(params.name);

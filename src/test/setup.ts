@@ -3,12 +3,11 @@
  *
  * - jest-dom: `expect(el).toBeInTheDocument()` 같은 DOM 검사 함수 추가
  * - MSW: 가짜 API 서버를 켜고, 테스트마다 초기화한다
- * - 저장소·토큰·언어를 테스트마다 초기 상태로 되돌린다
+ * - 저장소·언어를 테스트마다 초기 상태로 되돌린다
  */
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import i18n from '@/shared/i18n';
-import { tokenStore } from '@/shared/auth/tokenStore';
 import { eventBus } from '@/shared/lib/eventBus';
 import { server } from './msw/server';
 
@@ -21,7 +20,6 @@ beforeAll(async () => {
 afterEach(async () => {
   cleanup();
   server.resetHandlers();
-  tokenStore.clear();
   eventBus.clear();
   localStorage.clear();
   sessionStorage.clear();

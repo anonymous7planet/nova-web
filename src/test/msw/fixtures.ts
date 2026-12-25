@@ -2,7 +2,6 @@
  * 테스트용 가짜 응답 데이터와 NovaResponse 생성 도우미
  */
 import type { NovaErrorResponse, NovaResponse } from '@/shared/api/types';
-import type { TokenInfo } from '@/shared/auth/tokenStore';
 
 /** 성공 응답을 만든다 */
 export function ok<T>(data: T): NovaResponse<T> {
@@ -29,15 +28,5 @@ export function fail(error: Partial<NovaErrorResponse> & { code: string }): Nova
     path: null,
     error: { message: '오류', displayType: 'TOAST', violations: [], ...error },
     timestamp: '2026-12-21T09:00:00',
-  };
-}
-
-export function tokenInfo(suffix = '1'): TokenInfo {
-  return {
-    accessToken: `access-${suffix}`,
-    tokenType: 'Bearer',
-    expiresIn: 1800,
-    refreshToken: `refresh-${suffix}`,
-    refreshTokenExpiresIn: 1_209_600,
   };
 }

@@ -1,14 +1,12 @@
 /**
  * http·axios 클라이언트 통합 테스트 (MSW 가짜 서버 사용)
  *
- * 공통 헤더, 본문 감싸기, 응답 data 꺼내기, 오류 변환, 토큰 자동 재발급을 검사한다.
+ * 공통 헤더, 본문 감싸기, 응답 data 꺼내기, 오류 변환, 429 재시도를 검사한다.
  */
 import type { InternalAxiosRequestConfig } from 'axios';
 import { http as mock, HttpResponse } from 'msw';
-import { tokenStore } from '@/shared/auth/tokenStore';
-import { eventBus } from '@/shared/lib/eventBus';
 import { API } from '@/test/msw/handlers';
-import { fail, ok, tokenInfo } from '@/test/msw/fixtures';
+import { fail, ok } from '@/test/msw/fixtures';
 import { server } from '@/test/msw/server';
 import { apiClient } from './client';
 import { ErrorCode } from './errorCodes';
@@ -49,19 +47,6 @@ describe('http', () => {
     expect(url?.search).toBe('?page=1');
   });
 
-  it('access token 이 있으면 Authorization 헤더를 붙인다', async () => {
-    tokenStore.setTokens(tokenInfo('A'));
-    let auth: string | null = null;
-    server.use(
-      mock.get(API('/api/test'), ({ request }) => {
-        auth = request.headers.get('Authorization');
-        return HttpResponse.json(ok(null));
-      }),
-    );
-    await http.get('/api/test');
-    expect(auth).toBe('Bearer access-A');
-  });
-
   it('실패 응답은 NovaApiError 로 바꿔 던진다', async () => {
     server.use(
       mock.get(API('/api/test'), () =>
@@ -96,77 +81,16 @@ describe('http', () => {
     expect(error.message).toBe('네트워크 연결을 확인해 주세요.');
   });
 
-  describe('토큰 자동 재발급', () => {
-    it('GATEWAY-401-04 면 재발급 후 원래 요청을 새 토큰으로 다시 보낸다', async () => {
-      tokenStore.setTokens(tokenInfo('old'));
-      const authHeaders: (string | null)[] = [];
-      server.use(
-        mock.get(API('/api/me'), ({ request }) => {
-          const auth = request.headers.get('Authorization');
-          authHeaders.push(auth);
-          if (auth === 'Bearer access-old') {
-            return HttpResponse.json(fail({ code: 'GATEWAY-401-04' }), { status: 401 });
-          }
-          return HttpResponse.json(ok({ name: '홍길동' }));
-        }),
-      );
-
-      await expect(http.get('/api/me')).resolves.toEqual({ name: '홍길동' });
-      expect(authHeaders).toEqual(['Bearer access-old', 'Bearer access-refreshed']);
-      expect(tokenStore.getRefreshToken()).toBe('refresh-refreshed');
-    });
-
-    it('동시에 여러 요청이 만료돼도 재발급은 1번만 한다', async () => {
-      tokenStore.setTokens(tokenInfo('old'));
-      let refreshCount = 0;
-      server.use(
-        mock.post(API('/api/auth/v1/token/refresh'), () => {
-          refreshCount++;
-          return HttpResponse.json(ok({ tokenInfo: tokenInfo('new') }));
-        }),
-        mock.get(API('/api/item/:id'), ({ request, params }) =>
-          request.headers.get('Authorization') === 'Bearer access-new'
-            ? HttpResponse.json(ok(params.id))
-            : HttpResponse.json(fail({ code: 'GATEWAY-401-04' }), { status: 401 }),
-        ),
-      );
-
-      const results = await Promise.all(['1', '2', '3'].map((id) => http.get(`/api/item/${id}`)));
-      expect(results).toEqual(['1', '2', '3']);
-      expect(refreshCount).toBe(1);
-    });
-
-    it('재발급에 실패하면 토큰을 지우고 sessionExpired 이벤트를 발행한다', async () => {
-      tokenStore.setTokens(tokenInfo('old'));
-      const onExpired = vi.fn();
-      eventBus.on('auth:sessionExpired', onExpired);
-      server.use(
-        mock.get(API('/api/me'), () =>
-          HttpResponse.json(fail({ code: 'GATEWAY-401-04' }), { status: 401 }),
-        ),
-        mock.post(API('/api/auth/v1/token/refresh'), () =>
-          HttpResponse.json(fail({ code: 'AUTH-401-04' }), { status: 401 }),
-        ),
-      );
-
-      const error = (await http.get('/api/me').catch((e: unknown) => e)) as NovaApiError;
-      expect(error.code).toBe('AUTH-401-04');
-      expect(tokenStore.getAccessToken()).toBeNull();
-      expect(tokenStore.getRefreshToken()).toBeNull();
-      expect(onExpired).toHaveBeenCalledWith({ reason: 'AUTH-401-04' });
-    });
-
-    it('토큰 오류(GATEWAY-401-02)는 재발급 없이 세션을 끝낸다', async () => {
-      const onExpired = vi.fn();
-      eventBus.on('auth:sessionExpired', onExpired);
-      server.use(
-        mock.get(API('/api/me'), () =>
-          HttpResponse.json(fail({ code: 'GATEWAY-401-02' }), { status: 401 }),
-        ),
-      );
-      await expect(http.get('/api/me')).rejects.toBeInstanceOf(NovaApiError);
-      expect(onExpired).toHaveBeenCalledOnce();
-    });
+  it('401 응답은 다시 보내지 않고 그대로 오류로 던진다', async () => {
+    let count = 0;
+    server.use(
+      mock.get(API('/api/test'), () => {
+        count++;
+        return HttpResponse.json(fail({ code: 'GATEWAY-401-03' }), { status: 401 });
+      }),
+    );
+    await expect(http.get('/api/test')).rejects.toMatchObject({ code: 'GATEWAY-401-03' });
+    expect(count).toBe(1);
   });
 
   it('429 + GET: Retry-After 초만큼 기다렸다가 1번 다시 보낸다', async () => {
