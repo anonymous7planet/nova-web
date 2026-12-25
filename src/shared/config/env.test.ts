@@ -4,7 +4,7 @@ describe('createEnv', () => {
   it('값이 없으면 기본값을 쓴다', () => {
     const env = createEnv({});
 
-    expect(env.appName).toBe('Nova Web');
+    expect(env.appName).toBe('Nova');
     expect(env.apiBaseUrl).toBe('');
     expect(env.apiTimeout).toBe(15_000);
     expect(env.defaultLanguage).toBe('ko');
@@ -59,5 +59,13 @@ describe('readRuntimeEnv', () => {
     window.__NOVA_ENV__ = { VITE_NOVA_SECRET: 'runtime' };
 
     expect(readRuntimeEnv()).toEqual({ VITE_NOVA_SECRET: 'runtime' });
+  });
+
+  it('가입 주소는 비우거나 http(s) 주소만 받는다', () => {
+    expect(createEnv({}).signupUrl).toBe('');
+    expect(createEnv({ VITE_SIGNUP_URL: 'https://app.example.com' }).signupUrl).toBe(
+      'https://app.example.com',
+    );
+    expect(() => createEnv({ VITE_SIGNUP_URL: 'javascript:alert(1)' })).toThrow();
   });
 });

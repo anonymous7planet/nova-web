@@ -61,8 +61,8 @@ export const noticeApi = {
 
 ### 목록 화면
 
-예제: `/examples/list` (개발 모드에서만 열림), 코드: `src/pages/ExampleListPage.tsx`, `src/features/examples/`.
-새 목록 화면은 이 예제를 복사해 이름·필드·API만 바꿉니다.
+예제 코드는 [react-web-template](https://github.com/anonymous7planet/react-web-template)의 `src/features/examples/`에 있습니다.
+새 목록 화면은 아래 순서로 만듭니다.
 
 | 순서 | 할 일                                                                               | 쓰는 것                                          |
 | ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------ |

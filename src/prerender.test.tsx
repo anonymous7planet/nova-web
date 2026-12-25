@@ -1,0 +1,10 @@
+import { render } from './prerender';
+
+describe('프리렌더', () => {
+  it('JS 없이 읽을 수 있게 상단 바·제목·본문이 들어 있는 HTML 을 만든다', async () => {
+    const html = await render();
+    expect(html).toContain('<header');
+    expect(html).toContain('믿을 수 있는 만남을 준비합니다');
+    expect(html).toContain('운영자 승인 가입');
+  });
+});

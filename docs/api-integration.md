@@ -1,5 +1,9 @@
 # nova-api 연동 상세
 
+> [!NOTE]
+> 지금 nova-web은 소개 페이지라 API를 부르는 화면이 없습니다. 이 문서는 `shared/`에 남아 있는 연동 코드의 설명이며,
+> 로그인·회원가입 화면 예시는 [react-web-template](https://github.com/anonymous7planet/react-web-template)에 있습니다.
+
 nova-api [`docs/api-client-guide.md`](https://github.com/anonymous7planet/nova-api/blob/main/docs/api-client-guide.md)를 프론트 코드에 어떻게 옮겼는지 정리한 문서입니다.
 서버 규칙이 바뀌면 그 문서를 먼저 확인하고 여기와 코드를 함께 고칩니다.
 

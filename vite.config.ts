@@ -11,10 +11,33 @@
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
+
+/**
+ * 소개 페이지 프리렌더 결과를 index.html 에 넣는다 (`src/prerender.tsx` 참고).
+ * 먼저 `vite build --ssr src/prerender.tsx` 로 만든 파일이 있어야 한다 (`npm run build` 가 순서대로 한다).
+ */
+function prerenderHtml(): Plugin {
+  let isSsr = false;
+  return {
+    name: 'nova-prerender',
+    apply: 'build',
+    configResolved(config) {
+      isSsr = Boolean(config.build.ssr);
+    },
+    async transformIndexHtml(html) {
+      if (isSsr) return html;
+      const file = new URL('./node_modules/.prerender/prerender.js', import.meta.url);
+      const { render } = (await import(file.href)) as { render: () => Promise<string> };
+      const content = await render();
+      // 바꿀 내용에 `$` 가 있어도 그대로 들어가도록 함수로 넘긴다
+      return html.replace(/<!--prerender-->[\s\S]*<!--\/prerender-->/, () => content);
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   // .env.[mode] 값을 읽는다 (VITE_ 로 시작하는 값만 브라우저 코드에 노출된다)
@@ -27,6 +50,7 @@ export default defineConfig(({ mode }) => {
         name: 'nova-app-id-html',
         transformIndexHtml: (html) => html.replaceAll('%APP_ID%', pkg.name),
       },
+      prerenderHtml(),
       react(),
       tailwindcss(),
       VitePWA({
@@ -59,7 +83,8 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           // env.js 는 실행할 때 바뀌는 값이라 미리 저장하지 않는다 (아래 runtimeCaching 으로 네트워크 우선)
-          globIgnores: ['env.js'],
+          // og-image.png 는 링크 미리보기 전용이라 방문자가 저장할 필요가 없다
+          globIgnores: ['env.js', 'og-image.png'],
           // API·헬스 체크는 화면(index.html)으로 바꾸지 않는다
           navigateFallbackDenylist: [/^\/api\//, /^\/healthz/],
           runtimeCaching: [

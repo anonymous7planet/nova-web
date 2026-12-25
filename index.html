@@ -10,15 +10,22 @@
     <title>%VITE_APP_NAME%</title>
     <!-- 검색 결과·링크 미리보기에 나오는 설명 (.env VITE_APP_DESCRIPTION) -->
     <meta name="description" content="%VITE_APP_DESCRIPTION%" />
+    <!-- 링크 미리보기(카카오톡·메신저·SNS). 그림은 npm run icons 로 만든다. 주소는 .env VITE_SITE_URL -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%VITE_APP_NAME%" />
+    <meta property="og:description" content="%VITE_APP_DESCRIPTION%" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
     <!-- 저장된 테마(밝게·어둡게)를 화면이 그려지기 전에 적용한다 (깜빡임 방지) -->
     <script src="/theme-init.js" data-storage-prefix="%APP_ID%:"></script>
   </head>
   <body>
     <!--
-      첫 화면 뼈대: JS 를 받는 동안 흰 화면 대신 상단 바를 먼저 그린다 (느린 휴대폰에서 첫 그림이 빨라진다).
-      앱이 뜨면 React 가 #root 안을 통째로 바꾼다. 모양은 src/app/RootLayout.tsx 상단 바와 같게 맞춘다.
+      첫 화면: 빌드하면 prerender 표시 사이가 소개 페이지 전체 HTML 로 바뀐다 (src/prerender.tsx, vite.config.ts).
+      개발 서버에서는 아래의 상단 바 뼈대가 보인다. 앱이 뜨면 React 가 #root 안을 통째로 바꾼다.
     -->
     <div id="root">
+      <!--prerender-->
       <div class="flex min-h-dvh flex-col">
         <header class="sticky top-0 z-10 border-b border-border bg-card/90">
           <div
@@ -29,6 +36,7 @@
           </div>
         </header>
       </div>
+      <!--/prerender-->
     </div>
     <!-- 실행할 때 넣는 환경 값 (Docker 컨테이너가 시작할 때 다시 만든다). 앱 코드보다 먼저 읽어야 한다 -->
     <script src="/env.js"></script>

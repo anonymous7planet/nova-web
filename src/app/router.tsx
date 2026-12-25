@@ -2,11 +2,12 @@
  * 화면 주소(라우트) 목록 — React Router
  *
  * 비유: Spring MVC 의 `@RequestMapping` 목록. 주소마다 보여 줄 화면(컴포넌트)을 정한다.
- * 화면 코드는 `lazy` 로 나눠 받는다 (처음 접속이 빨라진다).
+ * 홈을 뺀 화면 코드는 `lazy` 로 나눠 받는다 (처음 접속이 빨라진다).
  *
  * 새 화면 추가: `src/pages/XxxPage.tsx` 만들기 → 아래 목록에 한 줄 추가
  */
 import { createBrowserRouter, type RouteObject } from 'react-router';
+import HomePage from '@/pages/HomePage';
 import { PageLoading } from '@/shared/ui/PageLoading';
 import { RootLayout } from './RootLayout';
 
@@ -16,7 +17,8 @@ export const routes: RouteObject[] = [
     // 첫 화면 코드를 받아오는 동안 보여 줄 로딩 표시
     HydrateFallback: PageLoading,
     children: [
-      { index: true, lazy: () => import('@/pages/HomePage').then(toRoute) },
+      // 첫 화면은 바로 포함한다: 미리 만든 HTML(src/prerender.tsx)이 로딩 표시로 바뀌며 깜빡이지 않게
+      { index: true, Component: HomePage },
       { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
       { path: '*', lazy: () => import('@/pages/NotFoundPage').then(toRoute) },
     ],

@@ -82,7 +82,7 @@ docker run -d -p 3000:8080 -e NOVA_API_UPSTREAM=https://api.example.com nova-web
 | --------------------------------- | ---------------------------------------------- |
 | 실행 사용자                       | `nginx` (root 아님)                            |
 | `/healthz`                        | `ok`, HEALTHCHECK `healthy`                    |
-| `/login` 새로고침                 | 200, `index.html`                              |
+| `/error` 새로고침                 | 200, `index.html`                              |
 | `/assets/*.js`                    | 1년 캐시, gzip                                 |
 | 없는 `/assets/*`                  | 404 (index.html로 대신하지 않음)               |
 | `/env.js`                         | `no-store`, 실행 값 반영, 탭 제목 반영         |
