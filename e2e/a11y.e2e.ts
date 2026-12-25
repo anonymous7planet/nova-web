@@ -12,6 +12,8 @@ import { mockApi } from './support/mockApi';
 
 const pages = [
   '/',
+  '/how',
+  '/app',
   '/notices',
   '/notices/2',
   '/faq',

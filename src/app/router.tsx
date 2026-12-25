@@ -19,6 +19,8 @@ export const routes: RouteObject[] = [
     children: [
       // 첫 화면은 바로 포함한다: 미리 만든 HTML(src/prerender.tsx)이 로딩 표시로 바뀌며 깜빡이지 않게
       { index: true, Component: HomeRoute },
+      { path: 'how', lazy: () => import('@/pages/HowPage').then(toRoute) },
+      { path: 'app', lazy: () => import('@/pages/AppPage').then(toRoute) },
       { path: 'notices', lazy: () => import('@/pages/NoticeListPage').then(toRoute) },
       { path: 'notices/:noticeId', lazy: () => import('@/pages/NoticeDetailPage').then(toRoute) },
       { path: 'faq', lazy: () => import('@/pages/FaqPage').then(toRoute) },

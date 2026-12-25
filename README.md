@@ -107,6 +107,8 @@ JS를 실행하지 않는 검색 로봇·카카오톡 미리보기도 내용을 
 | 주소                          | 화면             | 코드                                      | nova-api                                   |
 | ----------------------------- | ---------------- | ----------------------------------------- | ------------------------------------------ |
 | `/`                           | 소개 + 팝업·배너 | `pages/HomeRoute.tsx`, `features/display` | `GET /api/system/v1/displays`              |
+| `/how`                        | 만남 방식        | `pages/HowPage.tsx`                       | 없음                                       |
+| `/app`                        | 앱 소개          | `pages/AppPage.tsx`                       | 없음                                       |
 | `/notices`, `/notices/{번호}` | 공지 목록·상세   | `features/notice`                         | `GET /api/system/v1/notices`               |
 | `/faq`                        | 자주 묻는 질문   | `features/faq`                            | `GET /api/system/v1/faqs`                  |
 | `/inquiry`                    | 1:1 문의하기     | `features/inquiry`                        | `POST /api/auth/v1/guest-inquiries`        |
@@ -399,6 +401,8 @@ GenderCode.options(t); // 셀렉트 옵션
 | 🌐 `LanguageSelect` | 언어 선택                                   |
 | 💬 `dialog`         | 경고창·확인창                               |
 | 🗂️ `Card`           | 흰 카드 상자+제목                           |
+| 🔢 `StepList`       | 번호가 붙은 순서 목록                       |
+| `StepList`          | 번호가 붙은 순서 목록                       |
 | 📭 `EmptyState`     | 빈 목록 안내                                |
 | 🏷️ `Badge`          | 작은 표시 딱지                              |
 | ▒ `Skeleton`        | 로딩 중 회색 자리 (`SkeletonArea`로 감싸기) |

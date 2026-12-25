@@ -21,7 +21,7 @@ export default function NoticeDetailPage() {
   const notFound = id === null || (isNovaApiError(error) && error.status === 404);
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       {notFound ? (
         <>
           <h1 className="sr-only">{t('title')}</h1>

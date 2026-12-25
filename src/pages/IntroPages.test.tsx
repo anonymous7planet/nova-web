@@ -1,0 +1,26 @@
+import { screen } from '@testing-library/react';
+import { renderWithProviders } from '@/test/render';
+import AppPage from './AppPage';
+import HowPage from './HowPage';
+
+describe('만남 방식', () => {
+  it('5단계 순서와 안전 장치, FAQ 링크를 보여 준다', () => {
+    renderWithProviders(<HowPage />);
+    expect(screen.getByRole('heading', { level: 1, name: '만남 방식' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
+    expect(screen.getByRole('heading', { name: '하루 최대 3명 소개' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '자주 묻는 질문 보기' })).toHaveAttribute(
+      'href',
+      '/faq',
+    );
+  });
+});
+
+describe('앱 소개', () => {
+  it('기능과 "출시 준비 중" 설치 안내를 보여 주고, 설치 링크는 없다', () => {
+    renderWithProviders(<AppPage />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Nova 앱' })).toBeInTheDocument();
+    expect(screen.getByText('설치는 출시 후에 할 수 있습니다')).toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+});

@@ -88,6 +88,10 @@
     "label": "主菜单",
     "notices": "公告",
     "faq": "FAQ",
-    "inquiry": "咨询"
+    "inquiry": "咨询",
+    "menu": "菜单",
+    "how": "交友方式",
+    "app": "应用介绍",
+    "footer": "页脚菜单"
   }
 }

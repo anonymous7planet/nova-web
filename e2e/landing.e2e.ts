@@ -11,3 +11,17 @@ test('소개 페이지를 보여 주고, 언어를 바꿀 수 있다', async ({ 
   await page.getByRole('combobox', { name: '언어' }).selectOption('en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Meeting people you can trust');
 });
+
+test('휴대폰에서는 ≡ 메뉴를 펼쳐 이동한다', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '메뉴' }).click();
+  await page
+    .getByRole('navigation', { name: '주 메뉴' })
+    .getByRole('link', { name: '만남 방식' })
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('만남 방식');
+  await expect(page.getByRole('button', { name: '메뉴' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+});

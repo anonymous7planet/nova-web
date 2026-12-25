@@ -22,7 +22,7 @@ export default function NoticeListPage() {
   const { data, isPending, isError, refetch } = useNotices(params.page);
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       {isPending ? (
         <PageLoading />

@@ -2,7 +2,8 @@
   "hero": {
     "badge": "Coming soon",
     "title": "Meeting people you can trust",
-    "description": "From making friends and blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept."
+    "description": "From making friends and blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept.",
+    "screen": "App screens coming soon"
   },
   "cta": {
     "signup": "Sign up",
@@ -40,7 +41,77 @@
     "meet": {
       "title": "Start chatting",
       "description": "Send a friend request to someone you like. Once they accept, you can chat."
-    }
+    },
+    "more": "See how it works",
+    "app": "About the app"
   },
-  "notice": "The service is in preparation. Features and terms may change at launch. No introductions are made for anyone under 19."
+  "notice": "The service is in preparation. Features and terms may change at launch. No introductions are made for anyone under 19.",
+  "how": {
+    "title": "How it works",
+    "description": "From sign-up to chat: how friends and partners connect on Nova.",
+    "steps": {
+      "profile": {
+        "title": "Sign up and create a profile",
+        "description": "Fill in your profile and upload 3–5 photos."
+      },
+      "preference": {
+        "title": "Set your preferences",
+        "description": "Choose what you are looking for. Age is always respected; the better the rest matches, the sooner you are introduced."
+      },
+      "daily": {
+        "title": "Up to 3 introductions a day",
+        "description": "We introduce up to 3 members of the opposite sex each day."
+      },
+      "request": {
+        "title": "Send and accept a friend request",
+        "description": "If you like someone, send a request. You become friends when they accept."
+      },
+      "chat": {
+        "title": "Start chatting",
+        "description": "A chat room opens and you can exchange messages and photos."
+      }
+    },
+    "safety": {
+      "title": "For your safety",
+      "private": "Only members you were introduced to, members you sent a request to, and friends can see your profile.",
+      "once": "You can send only one request to the same member, and it expires if unanswered for 7 days.",
+      "block": "Members you block or report are never introduced to you again, nor you to them.",
+      "age": "We do not introduce members to anyone under 19."
+    },
+    "faq": "Read the FAQ"
+  },
+  "app": {
+    "title": "The Nova app",
+    "description": "Get introductions, make friends and chat in the app.",
+    "features": {
+      "daily": {
+        "title": "Daily introductions",
+        "description": "See up to 3 profiles a day."
+      },
+      "preference": {
+        "title": "My preferences",
+        "description": "Set what you are looking for."
+      },
+      "friend": {
+        "title": "Friend requests",
+        "description": "Send requests and answer the ones you receive."
+      },
+      "chat": {
+        "title": "Chat",
+        "description": "Exchange messages and photos with friends."
+      },
+      "notification": {
+        "title": "Notifications",
+        "description": "See requests and acceptances in one place."
+      },
+      "safety": {
+        "title": "Block and report",
+        "description": "Block and report people you do not want to hear from."
+      }
+    },
+    "install": {
+      "title": "Installation opens after launch",
+      "description": "We will announce the launch in Announcements."
+    }
+  }
 }
