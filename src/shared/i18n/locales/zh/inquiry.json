@@ -1,0 +1,47 @@
+{
+  "title": "一对一咨询",
+  "inquiryNo": "受理编号",
+  "category": {
+    "SERVICE": "服务使用",
+    "SIGNUP": "注册",
+    "PARTNERSHIP": "合作与广告",
+    "OTHER": "其他"
+  },
+  "status": {
+    "RECEIVED": "待回复",
+    "ANSWERED": "已回复"
+  },
+  "form": {
+    "category": "咨询类型",
+    "name": "姓名",
+    "email": "邮箱",
+    "title": "标题",
+    "content": "内容",
+    "password": "查询密码（6~20位）",
+    "noMail": "回复不会发送邮件，请用受理编号和密码查看。",
+    "submit": "提交"
+  },
+  "privacy": {
+    "title": "个人信息收集与使用说明",
+    "items": "收集项目：姓名、邮箱、标题、内容、查询密码",
+    "purpose": "目的：受理并回复咨询",
+    "retention": "保存期限：回复后1年（到期自动删除）",
+    "refuse": "您可以不同意，但将无法提交咨询。",
+    "agree": "（必填）我同意收集和使用个人信息"
+  },
+  "done": {
+    "title": "咨询已受理",
+    "copy": "复制编号",
+    "copied": "已复制",
+    "keep": "查看回复需要受理编号和密码，丢失无法找回，请务必记下。"
+  },
+  "lookup": {
+    "title": "查看回复",
+    "submit": "查询",
+    "again": "查询其他咨询",
+    "answer": "回复",
+    "waiting": "正在准备回复。",
+    "notFound": "受理编号或密码不正确。",
+    "tooMany": "错误次数过多，请10分钟后重试。"
+  }
+}

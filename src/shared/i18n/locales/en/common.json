@@ -29,7 +29,9 @@
     "mobilePhone": "Please enter a valid mobile number.",
     "select": "Please make a selection.",
     "tooLong": "You have exceeded the maximum length.",
-    "verificationCode": "The code must be 6 digits."
+    "verificationCode": "The code must be 6 digits.",
+    "lookupPassword": "Enter 6–20 characters.",
+    "agree": "Agreement is required to send an inquiry."
   },
   "code": {
     "gender": {
@@ -81,5 +83,11 @@
   "pwa": {
     "updateReady": "A new version is available.",
     "reload": "Reload"
+  },
+  "nav": {
+    "label": "Main menu",
+    "notices": "News",
+    "faq": "FAQ",
+    "inquiry": "Contact"
   }
 }

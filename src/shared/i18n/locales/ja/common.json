@@ -29,7 +29,9 @@
     "mobilePhone": "携帯電話番号の形式が正しくありません。",
     "select": "選択してください。",
     "tooLong": "入力できる文字数を超えています。",
-    "verificationCode": "認証番号は数字6桁です。"
+    "verificationCode": "認証番号は数字6桁です。",
+    "lookupPassword": "6〜20文字で入力してください。",
+    "agree": "お問い合わせには同意が必要です。"
   },
   "code": {
     "gender": {
@@ -81,5 +83,11 @@
   "pwa": {
     "updateReady": "新しいバージョンがあります。",
     "reload": "再読み込み"
+  },
+  "nav": {
+    "label": "メインメニュー",
+    "notices": "お知らせ",
+    "faq": "FAQ",
+    "inquiry": "お問い合わせ"
   }
 }

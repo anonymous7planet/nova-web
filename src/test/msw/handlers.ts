@@ -7,10 +7,28 @@
 import { http, HttpResponse } from 'msw';
 import { ENUM_CODES, ENUM_CODES_EN, GROUP_CODES, localizeGroupCodes } from './codes';
 import { fail, ok } from './fixtures';
+import { FAQS, NOTICE_DETAIL, NOTICES } from './site';
 
 export const API = (path: string) => `http://localhost${path}`;
 
 export const handlers = [
+  // 공지·팝업·FAQ
+  http.get(API('/api/system/v1/notices'), ({ request }) => {
+    const page = Number(new URL(request.url).searchParams.get('page') ?? 0);
+    return HttpResponse.json(
+      ok({ content: NOTICES, page, size: 10, totalElements: 12, totalPages: 2 }),
+    );
+  }),
+  http.get(API('/api/system/v1/notices/:id'), ({ params }) =>
+    params.id === String(NOTICE_DETAIL.noticeId)
+      ? HttpResponse.json(ok(NOTICE_DETAIL))
+      : HttpResponse.json(fail({ code: 'SYSTEM-404-04' }), { status: 404 }),
+  ),
+  http.get(API('/api/system/v1/displays'), () =>
+    HttpResponse.json(ok({ popups: [], banners: [] })),
+  ),
+  http.get(API('/api/system/v1/faqs'), () => HttpResponse.json(ok(FAQS))),
+
   // 서버 코드 (shared/api/enumCodes.ts). 이름은 Accept-Language 언어로 준다
   http.get(API('/api/system/v1/codes/enums/:name'), ({ params, request }) => {
     const name = String(params.name);

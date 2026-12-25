@@ -1,0 +1,14 @@
+{
+  "title": "常见问题",
+  "categoryLabel": "问题分类",
+  "category": {
+    "ALL": "全部",
+    "SERVICE": "服务介绍",
+    "ACCOUNT": "注册与账号",
+    "MATCHING": "匹配",
+    "SAFETY": "安全与举报",
+    "OTHER": "其他"
+  },
+  "empty": "暂无问题。",
+  "askInquiry": "一对一咨询"
+}

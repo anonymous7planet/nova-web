@@ -29,7 +29,9 @@
     "mobilePhone": "휴대폰 번호 형식이 올바르지 않습니다.",
     "select": "항목을 선택해 주세요.",
     "tooLong": "입력할 수 있는 글자 수를 넘었습니다.",
-    "verificationCode": "인증번호는 숫자 6자리입니다."
+    "verificationCode": "인증번호는 숫자 6자리입니다.",
+    "lookupPassword": "6~20자로 입력해 주세요.",
+    "agree": "동의해야 문의할 수 있습니다."
   },
   "code": {
     "gender": {
@@ -81,5 +83,11 @@
   "pwa": {
     "updateReady": "새 버전이 있습니다.",
     "reload": "새로고침"
+  },
+  "nav": {
+    "label": "주 메뉴",
+    "notices": "공지",
+    "faq": "FAQ",
+    "inquiry": "문의"
   }
 }

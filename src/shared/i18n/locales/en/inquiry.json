@@ -1,0 +1,47 @@
+{
+  "title": "Contact us",
+  "inquiryNo": "Reference number",
+  "category": {
+    "SERVICE": "Using the service",
+    "SIGNUP": "Sign-up",
+    "PARTNERSHIP": "Partnership & ads",
+    "OTHER": "Other"
+  },
+  "status": {
+    "RECEIVED": "Waiting",
+    "ANSWERED": "Answered"
+  },
+  "form": {
+    "category": "Type",
+    "name": "Name",
+    "email": "Email",
+    "title": "Subject",
+    "content": "Message",
+    "password": "Lookup password (6–20 characters)",
+    "noMail": "We do not email replies. Check them with your reference number and password.",
+    "submit": "Send"
+  },
+  "privacy": {
+    "title": "Personal information collection",
+    "items": "Items: name, email, subject, message, lookup password",
+    "purpose": "Purpose: receiving and answering your inquiry",
+    "retention": "Retention: 1 year after the reply (then deleted automatically)",
+    "refuse": "You may refuse, but then you cannot send an inquiry.",
+    "agree": "(Required) I agree to the collection and use of my information"
+  },
+  "done": {
+    "title": "Your inquiry was received",
+    "copy": "Copy number",
+    "copied": "Copied",
+    "keep": "You need the reference number and password to see the reply. They cannot be recovered, so keep them safe."
+  },
+  "lookup": {
+    "title": "Check a reply",
+    "submit": "Check",
+    "again": "Check another",
+    "answer": "Reply",
+    "waiting": "We are preparing a reply.",
+    "notFound": "The reference number or password is incorrect.",
+    "tooMany": "Too many attempts. Try again in 10 minutes."
+  }
+}
