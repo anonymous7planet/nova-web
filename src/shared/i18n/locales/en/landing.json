@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Coming soon",
     "title": "Meeting people you can trust",
-    "description": "From blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept."
+    "description": "From making friends and blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept."
   },
   "cta": {
     "signup": "Sign up",
@@ -19,8 +19,8 @@
       "description": "Get to know each other through 3–5 photos, interests and self-introductions."
     },
     "modes": {
-      "title": "Blind dating and matchmaking",
-      "description": "You use blind dating or matchmaking depending on your age, and meet members of the same service."
+      "title": "Friends, blind dates and matchmaking",
+      "description": "Depending on your age you use friend-finding and blind dating, or matchmaking, and meet members of the same service."
     },
     "safety": {
       "title": "Block and report",
