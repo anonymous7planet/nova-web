@@ -15,29 +15,34 @@ export default function HowPage() {
   const { t } = useTranslation('landing');
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-8">
+    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[1fr_2fr] lg:items-start lg:gap-12 lg:py-8">
       <header>
         <h1 className="text-2xl font-bold">{t('how.title')}</h1>
         <p className="mt-2 break-keep text-muted-foreground">{t('how.description')}</p>
       </header>
-      <StepList
-        steps={STEPS.map((key) => ({
-          title: t(`how.steps.${key}.title`),
-          description: t(`how.steps.${key}.description`),
-        }))}
-      />
-      <Card title={t('how.safety.title')}>
-        <ul className="list-disc pl-5 text-sm break-keep">
-          {SAFETY.map((key) => (
-            <li key={key} className="mt-1">
-              {t(`how.safety.${key}`)}
-            </li>
-          ))}
-        </ul>
-      </Card>
-      <Link to="/faq" className={buttonVariants({ variant: 'outline', className: 'self-center' })}>
-        {t('how.faq')}
-      </Link>
+      <div className="flex flex-col gap-8">
+        <StepList
+          steps={STEPS.map((key) => ({
+            title: t(`how.steps.${key}.title`),
+            description: t(`how.steps.${key}.description`),
+          }))}
+        />
+        <Card title={t('how.safety.title')}>
+          <ul className="list-disc pl-5 text-sm break-keep">
+            {SAFETY.map((key) => (
+              <li key={key} className="mt-1">
+                {t(`how.safety.${key}`)}
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Link
+          to="/faq"
+          className={buttonVariants({ variant: 'outline', className: 'self-center' })}
+        >
+          {t('how.faq')}
+        </Link>
+      </div>
     </div>
   );
 }

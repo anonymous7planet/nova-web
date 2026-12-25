@@ -2,7 +2,7 @@
  * 모든 화면의 공통 틀
  *
  * - 상단 바: 로고·앱 이름 (누르면 홈), 메뉴 (좁은 화면에서는 ≡ 버튼으로 펼친다)
- * - 아래쪽: 언어 선택
+ * - 아래쪽: 이름, 메뉴, 언어 선택
  * - 전역 이벤트 처리: PAGE 오류 → 오류 화면
  *
  * 상단 바 모양을 바꾸면 index.html 의 첫 화면 뼈대도 같이 맞춘다.
@@ -49,7 +49,7 @@ export function RootLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
           <Link
             to="/"
             onClick={closeMenu}
@@ -92,11 +92,25 @@ export function RootLayout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <Outlet />
       </main>
-      <footer className="flex justify-center px-4 py-4">
-        <LanguageSelect className="h-9 border-transparent bg-transparent text-muted-foreground" />
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 text-sm sm:flex-row sm:justify-between">
+          <p className="font-bold text-primary">{env.appName}</p>
+          <nav aria-label={t('nav.footer')}>
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+              {NAV.map(([to, key]) => (
+                <li key={to}>
+                  <Link to={to} className="text-muted-foreground hover:text-foreground">
+                    {t(`nav.${key}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <LanguageSelect className="h-9 border-transparent bg-transparent text-muted-foreground" />
+        </div>
       </footer>
     </div>
   );

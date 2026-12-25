@@ -19,12 +19,12 @@ export default function AppPage() {
   const { t } = useTranslation('landing');
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 lg:py-8">
       <header className="text-center">
         <h1 className="text-2xl font-bold">{t('app.title')}</h1>
         <p className="mt-2 break-keep text-muted-foreground">{t('app.description')}</p>
       </header>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map(([key, icon]) => (
           <li key={key}>
             <Card className="h-full">

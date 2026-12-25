@@ -1,6 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import { StepList } from './StepList';
 
+it('가로 배치를 고를 수 있다', () => {
+  render(
+    <StepList direction="horizontal" steps={[{ title: '가입', description: '가입합니다.' }]} />,
+  );
+  expect(screen.getByRole('list')).toHaveClass('md:grid-cols-3');
+});
+
 it('순서대로 번호와 제목·설명을 보여 준다', () => {
   render(
     <StepList

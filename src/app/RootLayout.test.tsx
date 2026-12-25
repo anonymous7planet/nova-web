@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { env } from '@/shared/config/env';
@@ -33,6 +33,13 @@ describe('RootLayout', () => {
     await user.click(button);
     await user.click(screen.getByRole('link', { name: env.appName }));
     expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('아래쪽에도 메뉴가 있다', async () => {
+    renderHome();
+    const footer = await screen.findByRole('navigation', { name: '하단 메뉴' });
+    expect(within(footer).getByRole('link', { name: '만남 방식' })).toHaveAttribute('href', '/how');
+    expect(within(footer).getAllByRole('link')).toHaveLength(5);
   });
 
   it('아래쪽에서 언어를 바꿀 수 있다', async () => {

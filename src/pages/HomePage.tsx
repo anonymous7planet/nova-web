@@ -24,25 +24,42 @@ const FEATURES = [
 
 const STEPS = ['join', 'intro', 'meet'] as const;
 
+/** 화면 양 끝까지 색이 차는 띠 배경 (본문 폭은 그대로) */
+const BAND =
+  'bg-muted py-10 shadow-[0_0_0_100vmax_var(--color-muted)] [clip-path:inset(0_-100vmax)]';
+
 export default function HomePage() {
   const { t } = useTranslation('landing');
 
   return (
-    <div className="flex flex-col gap-12">
-      <section className="flex flex-col items-center gap-4 py-10 text-center">
-        <Badge variant="solid">{t('hero.badge')}</Badge>
-        <h1 className="text-3xl font-bold break-keep text-foreground sm:text-4xl">
-          {t('hero.title')}
-        </h1>
-        <p className="max-w-xl break-keep text-muted-foreground">{t('hero.description')}</p>
-        <SignupButton />
+    <div className="flex flex-col gap-12 lg:gap-20">
+      <section className="py-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-16">
+        <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
+          <Badge variant="solid">{t('hero.badge')}</Badge>
+          <h1 className="text-3xl font-bold break-keep text-foreground sm:text-4xl lg:text-5xl lg:leading-tight">
+            {t('hero.title')}
+          </h1>
+          <p className="max-w-xl break-keep text-muted-foreground lg:text-lg">
+            {t('hero.description')}
+          </p>
+          <SignupButton />
+        </div>
+        {/* 앱 화면 자리. 실제 화면 그림을 받으면 <img> 로 바꾼다. 좁은 화면에서는 숨긴다 */}
+        <div className="hidden justify-center lg:flex">
+          <div className="grid h-[30rem] w-60 place-items-center rounded-[2.5rem] border-8 border-border bg-muted p-6 text-center">
+            <div className="flex flex-col items-center gap-3">
+              <img src="/favicon.svg" alt="" width={64} height={64} />
+              <p className="text-sm font-medium text-foreground">{t('hero.screen')}</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="features-title">
+      <section aria-labelledby="features-title" className={BAND}>
         <h2 id="features-title" className="mb-4 text-center text-xl font-bold">
           {t('features.title')}
         </h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(([key, icon]) => (
             <li key={key}>
               <Card className="h-full">
@@ -64,6 +81,7 @@ export default function HomePage() {
           {t('steps.title')}
         </h2>
         <StepList
+          direction="horizontal"
           steps={STEPS.map((key) => ({
             title: t(`steps.${key}.title`),
             description: t(`steps.${key}.description`),
