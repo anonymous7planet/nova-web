@@ -2,7 +2,8 @@
  * 홈 화면 (`/`): Nova 서비스 소개(광고) 페이지
  *
  * 구성: 첫 화면(제목·가입 버튼) → 특징 4개 → 이용 순서 3단계 → 안내 문구
- * - 문구는 번역 파일 `shared/i18n/locales/{언어}/landing.json` (초안이며 출시 전에 확정한다)
+ * - 문구는 번역 파일 `shared/i18n/locales/{언어}/landing.json` (출시 전에 확정한다)
+ * - 문구는 nova-api 의 실제 동작만 쓴다 (예: 가입 승인제는 서버 설정이 꺼져 있어 넣지 않는다)
  * - 빌드할 때 완성된 HTML 로 미리 만든다 (`src/prerender.tsx`). 그래서 이 화면은 그릴 때
  *   `window` 같은 브라우저 전용 값을 쓰지 않는다.
  */
@@ -13,13 +14,13 @@ import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { Card } from '@/shared/ui/Card';
 
 const FEATURES = [
-  ['approval', '✅'],
+  ['private', '🔒'],
   ['profile', '📷'],
   ['modes', '🤝'],
   ['safety', '🛡️'],
 ] as const;
 
-const STEPS = ['join', 'review', 'meet'] as const;
+const STEPS = ['join', 'intro', 'meet'] as const;
 
 export default function HomePage() {
   const { t } = useTranslation('landing');

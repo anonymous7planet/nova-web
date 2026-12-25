@@ -19,7 +19,6 @@
     "network": "请检查网络连接。",
     "timeout": "响应时间过长，请稍后再试。",
     "unknown": "发生未知错误。",
-    "sessionExpired": "登录已过期，请重新登录。",
     "notFound": "找不到页面。",
     "traceId": "查询编号：{{traceId}}"
   },

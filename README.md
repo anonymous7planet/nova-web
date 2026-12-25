@@ -4,7 +4,7 @@
 
 **Nova 서비스 소개(광고) 사이트**
 
-친구 찾기·맞선 매칭 서비스 Nova를 알리는 웹 페이지
+소개팅·맞선 서비스 Nova를 알리는 웹 페이지
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
@@ -117,15 +117,15 @@ JS를 실행하지 않는 검색 로봇·카카오톡 미리보기도 내용을 
 
 ## 📁 폴더 구조
 
-| 폴더·파일           | 역할                                                                        |
-| ------------------- | --------------------------------------------------------------------------- |
-| `src/main.tsx`      | 시작점                                                                      |
-| `src/prerender.tsx` | 소개 페이지 HTML 미리 만들기                                                |
-| `src/app/`          | 라우터·공통 틀(상단 바·언어 선택)                                           |
-| `src/pages/`        | 화면 (홈 = 소개 페이지, 오류, 없는 주소)                                    |
-| `src/shared/`       | 공통 코드 (설정·다국어·UI·유틸. API 호출·토큰 코드는 지금 쓰는 화면이 없음) |
-| `public/`           | 로고·아이콘·`robots.txt`                                                    |
-| `e2e/`, `docker/`   | E2E 테스트, nginx 설정                                                      |
+| 폴더·파일           | 역할                                                                       |
+| ------------------- | -------------------------------------------------------------------------- |
+| `src/main.tsx`      | 시작점                                                                     |
+| `src/prerender.tsx` | 소개 페이지 HTML 미리 만들기                                               |
+| `src/app/`          | 라우터·공통 틀(상단 바·언어 선택)                                          |
+| `src/pages/`        | 화면 (홈 = 소개 페이지, 오류, 없는 주소)                                   |
+| `src/shared/`       | 공통 코드 (설정·다국어·UI·유틸. API 호출 코드는 공지사항 화면에서 쓸 예정) |
+| `public/`           | 로고·아이콘·`robots.txt`                                                   |
+| `e2e/`, `docker/`   | E2E 테스트, nginx 설정                                                     |
 
 의존 방향: `app → pages → shared` (반대 방향 금지)
 

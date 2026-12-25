@@ -19,18 +19,11 @@ import { env } from '@/shared/config/env';
 import i18n from '@/shared/i18n';
 import { eventBus } from '@/shared/lib/eventBus';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
-import { isSessionEndedCode } from './errorCodes';
 import { NovaApiError } from './NovaApiError';
 import { DisplayType } from './types';
 
 export function handleApiError(rawError: unknown): void {
   const error = NovaApiError.from(rawError);
-
-  // 세션 만료는 인터셉터가 로그인 화면으로 보내므로 안내만 한다
-  if (isSessionEndedCode(error.code)) {
-    toast.error(error.message || i18n.t('error.sessionExpired'), { id: 'session-expired' });
-    return;
-  }
 
   const description = error.traceId
     ? i18n.t('error.traceId', { traceId: error.traceId })

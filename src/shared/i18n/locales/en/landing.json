@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Coming soon",
     "title": "Meeting people you can trust",
-    "description": "From making friends to serious dating. Nova checks members from the moment they sign up."
+    "description": "From blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept."
   },
   "cta": {
     "signup": "Sign up",
@@ -10,37 +10,37 @@
   },
   "features": {
     "title": "What we care about",
-    "approval": {
-      "title": "Operator-approved sign-up",
-      "description": "You can use the service after an operator reviews your application."
+    "private": {
+      "title": "Profiles not open to everyone",
+      "description": "Only members you were introduced to, members you sent a friend request to, and friends can see your profile."
     },
     "profile": {
       "title": "Photos and detailed profiles",
-      "description": "Get to know each other through 3–5 photos, interests and lifestyle."
+      "description": "Get to know each other through 3–5 photos, interests and self-introductions."
     },
     "modes": {
-      "title": "Friend mode and matchmaking mode",
-      "description": "We are preparing ways to find friends casually or apply for matchmaking."
+      "title": "Blind dating and matchmaking",
+      "description": "You use blind dating or matchmaking depending on your age, and meet members of the same service."
     },
     "safety": {
-      "title": "Reports and penalties",
-      "description": "You can report problems, and operators review them and act."
+      "title": "Block and report",
+      "description": "Block people you do not want, and report problems with evidence. Operators review reports."
     }
   },
   "steps": {
     "title": "How it works",
     "join": {
-      "title": "Apply",
-      "description": "Enter your basic details, photos and profile."
+      "title": "Sign up",
+      "description": "Fill in your profile and upload photos."
     },
-    "review": {
-      "title": "Review",
-      "description": "An operator checks and approves your application."
+    "intro": {
+      "title": "Get introductions",
+      "description": "Each day, members of the opposite sex are introduced based on interests, age, location and more."
     },
     "meet": {
-      "title": "Start meeting",
-      "description": "Browse profiles and talk with people you click with."
+      "title": "Start chatting",
+      "description": "Send a friend request to someone you like. Once they accept, you can chat."
     }
   },
-  "notice": "The service is in preparation. Features and terms may change at launch. Not available to anyone under 19."
+  "notice": "The service is in preparation. Features and terms may change at launch. No introductions are made for anyone under 19."
 }

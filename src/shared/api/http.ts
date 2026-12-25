@@ -11,8 +11,8 @@
  * // GET /api/system/v1/notices?page=1
  * const notices = await http.get<Notice[]>('/api/system/v1/notices', { params: { page: 1 } });
  *
- * // POST /api/auth/v1/login  본문: { "body": { "email": ..., "password": ... } }
- * const result = await http.post<LoginResponse>('/api/auth/v1/login', form, { skipAuth: true });
+ * // POST  본문: { "body": { "title": ... } }
+ * await http.post('/api/system/v1/examples', { title: '제목' });
  *
  * ⚠️ nova-api 게이트웨이 CORS 설정은 현재 GET·POST·PUT·DELETE 만 허용한다.
  *    `http.patch` 를 쓰려면 게이트웨이 CORS 에 PATCH 를 추가해야 한다.

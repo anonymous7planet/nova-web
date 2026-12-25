@@ -27,7 +27,7 @@ describe('HomePage (소개 페이지)', () => {
       '믿을 수 있는 만남을 준비합니다',
     );
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(7);
-    expect(screen.getByText(/만 19세 미만은 이용할 수 없습니다/)).toBeInTheDocument();
+    expect(screen.getByText(/만 19세 미만에게는 회원을 소개하지 않습니다/)).toBeInTheDocument();
   });
 
   it('가입 주소가 없으면 링크 대신 "곧 만나요" 를 보여 준다', () => {

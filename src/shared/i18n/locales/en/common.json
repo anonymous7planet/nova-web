@@ -19,7 +19,6 @@
     "network": "Please check your network connection.",
     "timeout": "The response is taking too long. Please try again later.",
     "unknown": "An unknown error occurred.",
-    "sessionExpired": "Your session has expired. Please log in again.",
     "notFound": "Page not found.",
     "traceId": "Reference: {{traceId}}"
   },

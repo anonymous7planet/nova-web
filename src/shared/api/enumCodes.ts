@@ -42,7 +42,7 @@ export const CODE_API = {
 
 /** 서버 코드 한 종류를 받는다 */
 export function fetchEnumCodes<T = string>(enumName: string): Promise<EnumCodeGroup<T>> {
-  return http.get<EnumCodeGroup<T>>(CODE_API.ENUM(enumName), { skipAuth: true });
+  return http.get<EnumCodeGroup<T>>(CODE_API.ENUM(enumName));
 }
 
 /**
@@ -70,5 +70,5 @@ export interface CommonCode {
  * hobbies[0]; // { codeId: 'HOBBY_01', codeName: '등산', children: [] }
  */
 export function fetchGroupCodes(groupCode: string): Promise<CommonCode[]> {
-  return http.get<CommonCode[]>(CODE_API.GROUP(groupCode), { skipAuth: true });
+  return http.get<CommonCode[]>(CODE_API.GROUP(groupCode));
 }
