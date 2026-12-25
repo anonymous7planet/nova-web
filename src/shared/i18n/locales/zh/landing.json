@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "badge": "即将上线",
+    "title": "为您准备值得信赖的相遇",
+    "description": "从交朋友到相亲。Nova从注册阶段起就进行审核。"
+  },
+  "cta": {
+    "signup": "注册",
+    "comingSoon": "敬请期待"
+  },
+  "features": {
+    "title": "我们重视这些",
+    "approval": {
+      "title": "运营审核注册",
+      "description": "注册申请经运营人员审核后即可使用。"
+    },
+    "profile": {
+      "title": "照片与详细资料",
+      "description": "通过3~5张照片、兴趣和生活方式互相了解。"
+    },
+    "modes": {
+      "title": "交友模式与相亲模式",
+      "description": "我们正在准备轻松交友和认真相亲两种方式。"
+    },
+    "safety": {
+      "title": "举报与处罚",
+      "description": "发现问题可以举报，运营人员审核后处理。"
+    }
+  },
+  "steps": {
+    "title": "使用流程",
+    "join": {
+      "title": "提交申请",
+      "description": "填写基本信息、照片和个人资料。"
+    },
+    "review": {
+      "title": "运营审核",
+      "description": "审核并批准您的申请。"
+    },
+    "meet": {
+      "title": "开始相遇",
+      "description": "浏览资料，与合得来的人交流。"
+    }
+  },
+  "notice": "服务正在筹备中。功能和使用条件可能在上线时有所变化。未满19岁者不可使用。"
+}

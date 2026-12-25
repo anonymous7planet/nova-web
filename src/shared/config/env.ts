@@ -18,7 +18,9 @@ import { z } from 'zod';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@/shared/i18n/languages';
 
 const envSchema = z.object({
-  VITE_APP_NAME: z.string().default('Nova Web'),
+  VITE_APP_NAME: z.string().default('Nova'),
+  // 가입 버튼이 여는 주소. 비우면 '곧 만나요' 만 보인다. http(s) 주소만 허용 (javascript: 같은 값 차단)
+  VITE_SIGNUP_URL: z.union([z.literal(''), z.url({ protocol: /^https?$/ })]).default(''),
   VITE_API_BASE_URL: z.string().default(''),
   VITE_NOVA_SECRET: z.string().default(''),
   VITE_API_TIMEOUT: z.coerce.number().int().positive().default(15_000),
@@ -56,6 +58,7 @@ export function createEnv(buildEnv: EnvSource, runtimeEnv: EnvSource = {}) {
 
   return Object.freeze({
     appName: parsed.VITE_APP_NAME,
+    signupUrl: parsed.VITE_SIGNUP_URL,
     apiBaseUrl: parsed.VITE_API_BASE_URL,
     novaSecret: parsed.VITE_NOVA_SECRET,
     apiTimeout: parsed.VITE_API_TIMEOUT,

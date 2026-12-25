@@ -27,7 +27,7 @@ import { STORAGE_PREFIX } from '@/shared/utils/storage';
 import { SUPPORTED_LANGUAGES, toSupportedLanguage, type Language } from './languages';
 
 /** 네임스페이스 목록 (번역 파일 이름). 새 기능의 번역 파일을 만들면 여기에 추가한다 */
-export const NAMESPACES = ['common'] as const;
+export const NAMESPACES = ['common', 'landing'] as const;
 
 /**
  * 앱에 포함하는 기준 언어. 사용자 대부분이 쓰는 언어로 둔다 (그 사용자는 번역 파일을 따로 받지 않아 첫 화면이 빠르다).

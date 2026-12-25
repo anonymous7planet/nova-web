@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "badge": "Coming soon",
+    "title": "Meeting people you can trust",
+    "description": "From making friends to serious dating. Nova checks members from the moment they sign up."
+  },
+  "cta": {
+    "signup": "Sign up",
+    "comingSoon": "See you soon"
+  },
+  "features": {
+    "title": "What we care about",
+    "approval": {
+      "title": "Operator-approved sign-up",
+      "description": "You can use the service after an operator reviews your application."
+    },
+    "profile": {
+      "title": "Photos and detailed profiles",
+      "description": "Get to know each other through 3–5 photos, interests and lifestyle."
+    },
+    "modes": {
+      "title": "Friend mode and matchmaking mode",
+      "description": "We are preparing ways to find friends casually or apply for matchmaking."
+    },
+    "safety": {
+      "title": "Reports and penalties",
+      "description": "You can report problems, and operators review them and act."
+    }
+  },
+  "steps": {
+    "title": "How it works",
+    "join": {
+      "title": "Apply",
+      "description": "Enter your basic details, photos and profile."
+    },
+    "review": {
+      "title": "Review",
+      "description": "An operator checks and approves your application."
+    },
+    "meet": {
+      "title": "Start meeting",
+      "description": "Browse profiles and talk with people you click with."
+    }
+  },
+  "notice": "The service is in preparation. Features and terms may change at launch. Not available to anyone under 19."
+}

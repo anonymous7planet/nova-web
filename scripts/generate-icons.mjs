@@ -1,7 +1,7 @@
 /**
  * 앱 아이콘 PNG 만들기 (PWA·iPhone 홈 화면)
  *
- * `public/favicon.svg`(로고) 하나로 아래 4개 파일을 만든다. 로고를 바꾼 뒤 한 번 실행하면 된다.
+ * `public/favicon.svg`(로고) 하나로 아래 4개 아이콘과 링크 미리보기 그림(`og-image.png`)을 만든다. 로고를 바꾼 뒤 한 번 실행하면 된다.
  *
  * | 파일                              | 용도                                   |
  * | --------------------------------- | -------------------------------------- |
@@ -23,6 +23,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import { loadEnv } from 'vite';
 import { shapeSvg } from './iconShape.mjs';
 
 const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
@@ -55,6 +56,18 @@ try {
     await page.close();
     process.stdout.write(`✔ public/${name} (${size}x${size})\n`);
   }
+
+  // 링크 미리보기 그림 (카카오톡 등): 브랜드 색 바탕에 로고와 앱 이름
+  const env = loadEnv('production', fileURLToPath(new URL('..', import.meta.url)), 'VITE_');
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const logo = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+  await page.setContent(
+    `<body style="margin:0;height:630px;display:flex;align-items:center;justify-content:center;gap:48px;background:${env.VITE_THEME_COLOR || '#6d5bd0'};color:#fff;font:700 150px system-ui,sans-serif"><img src="${logo}" width="240" height="240" style="border:8px solid #fff;border-radius:60px"><span>${env.VITE_APP_NAME || 'Nova'}</span></body>`,
+  );
+  await page.locator('img').evaluate((img) => img.decode());
+  await page.screenshot({ path: `${PUBLIC_DIR}og-image.png` });
+  await page.close();
+  process.stdout.write('✔ public/og-image.png (1200x630)\n');
 } finally {
   await browser.close();
 }
