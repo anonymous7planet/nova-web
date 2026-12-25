@@ -8,10 +8,12 @@
  *   `window` 같은 브라우저 전용 값을 쓰지 않는다.
  */
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { env } from '@/shared/config/env';
 import { Badge } from '@/shared/ui/Badge';
 import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { Card } from '@/shared/ui/Card';
+import { StepList } from '@/shared/ui/StepList';
 
 const FEATURES = [
   ['private', '🔒'],
@@ -61,26 +63,20 @@ export default function HomePage() {
         <h2 id="steps-title" className="mb-4 text-center text-xl font-bold">
           {t('steps.title')}
         </h2>
-        <ol className="flex flex-col gap-3">
-          {STEPS.map((key, index) => (
-            <li key={key}>
-              <Card className="flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-bold text-primary-foreground"
-                >
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="font-semibold">{t(`steps.${key}.title`)}</h3>
-                  <p className="text-sm break-keep text-muted-foreground">
-                    {t(`steps.${key}.description`)}
-                  </p>
-                </div>
-              </Card>
-            </li>
-          ))}
-        </ol>
+        <StepList
+          steps={STEPS.map((key) => ({
+            title: t(`steps.${key}.title`),
+            description: t(`steps.${key}.description`),
+          }))}
+        />
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <Link to="/how" className={buttonVariants({ variant: 'outline' })}>
+            {t('steps.more')}
+          </Link>
+          <Link to="/app" className={buttonVariants({ variant: 'outline' })}>
+            {t('steps.app')}
+          </Link>
+        </div>
       </section>
 
       <p className="text-center text-sm break-keep text-muted-foreground">{t('notice')}</p>

@@ -88,6 +88,9 @@
     "label": "Main menu",
     "notices": "News",
     "faq": "FAQ",
-    "inquiry": "Contact"
+    "inquiry": "Contact",
+    "menu": "Menu",
+    "how": "How it works",
+    "app": "App"
   }
 }

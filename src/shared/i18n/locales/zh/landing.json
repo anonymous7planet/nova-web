@@ -40,7 +40,77 @@
     "meet": {
       "title": "开始聊天",
       "description": "向喜欢的人发送好友请求，对方接受后即可聊天。"
-    }
+    },
+    "more": "查看详细交友方式",
+    "app": "了解应用"
   },
-  "notice": "服务正在筹备中。功能和使用条件可能在上线时有所变化。不向未满19岁者推荐会员。"
+  "notice": "服务正在筹备中。功能和使用条件可能在上线时有所变化。不向未满19岁者推荐会员。",
+  "how": {
+    "title": "交友方式",
+    "description": "从注册到聊天，在 Nova 结识朋友与缘分的流程。",
+    "steps": {
+      "profile": {
+        "title": "注册并填写资料",
+        "description": "填写资料并上传3~5张照片。"
+      },
+      "preference": {
+        "title": "设置理想对象",
+        "description": "设定想认识的对象条件。年龄条件一定遵守，其他条件匹配越多越优先推荐。"
+      },
+      "daily": {
+        "title": "每天最多推荐3人",
+        "description": "每天最多推荐3位异性会员。"
+      },
+      "request": {
+        "title": "发送并接受好友请求",
+        "description": "看中对方就发送好友请求，对方接受后即成为好友。"
+      },
+      "chat": {
+        "title": "开始聊天",
+        "description": "成为好友后会生成聊天室，可收发文字和照片。"
+      }
+    },
+    "safety": {
+      "title": "安心交友",
+      "private": "只有被推荐到您的会员、您发过请求的会员和好友能查看您的资料。",
+      "once": "对同一会员只能发送一次请求，7天内未回复即失效。",
+      "block": "拉黑或举报后，双方不会再互相推荐。",
+      "age": "不向未满19周岁者推荐会员。"
+    },
+    "faq": "查看常见问题"
+  },
+  "app": {
+    "title": "Nova 应用",
+    "description": "推荐、交友、聊天，都在应用里完成。",
+    "features": {
+      "daily": {
+        "title": "今日推荐",
+        "description": "每天最多查看3位会员资料。"
+      },
+      "preference": {
+        "title": "我的理想型",
+        "description": "设定希望推荐的条件。"
+      },
+      "friend": {
+        "title": "好友请求",
+        "description": "发送请求并回复收到的请求。"
+      },
+      "chat": {
+        "title": "聊天",
+        "description": "与好友收发文字和照片。"
+      },
+      "notification": {
+        "title": "消息通知",
+        "description": "集中查看好友请求和接受通知。"
+      },
+      "safety": {
+        "title": "拉黑与举报",
+        "description": "拉黑并举报不想接触的人。"
+      }
+    },
+    "install": {
+      "title": "上线后即可安装",
+      "description": "上线消息将在公告中发布。"
+    }
+  }
 }
