@@ -22,3 +22,8 @@ it('순서대로 번호와 제목·설명을 보여 준다', () => {
   expect(items[0]).toHaveTextContent('1가입가입합니다.');
   expect(items[1]).toHaveTextContent('2대화');
 });
+
+it('badge 를 주면 제목 옆에 표시한다', () => {
+  render(<StepList steps={[{ title: '모임', description: '설명', badge: '준비 중' }]} />);
+  expect(screen.getByRole('heading')).toHaveTextContent('모임준비 중');
+});

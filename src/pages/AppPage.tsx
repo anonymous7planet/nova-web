@@ -31,7 +31,10 @@ export default function AppPage() {
               <span aria-hidden="true" className="text-3xl">
                 {icon}
               </span>
-              <h2 className="mt-2 font-semibold">{t(`app.features.${key}.title`)}</h2>
+              <div className="mt-2 flex items-center gap-2">
+                <h2 className="font-semibold">{t(`app.features.${key}.title`)}</h2>
+                {key === 'meeting' && <Badge variant="solid">{t('soon')}</Badge>}
+              </div>
               <p className="mt-1 text-sm break-keep text-muted-foreground">
                 {t(`app.features.${key}.description`)}
               </p>

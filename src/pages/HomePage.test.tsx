@@ -31,6 +31,12 @@ describe('HomePage (소개 페이지)', () => {
     expect(screen.getByText(/만 19세 미만에게는 회원을 소개하지 않습니다/)).toBeInTheDocument();
   });
 
+  it('아직 출시 전인 친구찾기에는 "준비 중" 을 표시한다', () => {
+    render(<HomePage />, { wrapper: MemoryRouter });
+    expect(screen.getAllByText('친구찾기 준비 중')).toHaveLength(2);
+    expect(screen.getByText(/가입이 확인되면 친구찾기를 쓸 수 있습니다/)).toBeInTheDocument();
+  });
+
   it('앱 화면 예시를 설명과 함께 보여 준다', () => {
     render(<HomePage />, { wrapper: MemoryRouter });
     expect(screen.getByRole('img', { name: 'Nova 앱의 오늘의 소개 화면' })).toHaveAttribute(

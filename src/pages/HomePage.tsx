@@ -69,6 +69,12 @@ export default function HomePage() {
                   {icon}
                 </span>
                 <h3 className="mt-2 font-semibold">{t(`features.${key}.title`)}</h3>
+                {/* 친구찾기(모임)는 아직 출시 전 기능 */}
+                {key === 'modes' && (
+                  <Badge variant="solid" className="mt-1">
+                    {t('soonFriend')}
+                  </Badge>
+                )}
                 <p className="mt-1 text-sm break-keep text-muted-foreground">
                   {t(`features.${key}.description`)}
                 </p>
@@ -87,6 +93,7 @@ export default function HomePage() {
           steps={STEPS.map((key) => ({
             title: t(`steps.${key}.title`),
             description: t(`steps.${key}.description`),
+            badge: key === 'intro' ? t('soonFriend') : undefined,
           }))}
         />
         <div className="mt-4 flex flex-wrap justify-center gap-2">
