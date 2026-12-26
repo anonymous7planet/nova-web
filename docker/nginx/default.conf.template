@@ -73,10 +73,10 @@ server {
         try_files $uri =404;
     }
 
-    # 화면 주소(/login 등): 파일이 없으면 index.html 을 돌려준다 → 새로고침해도 404 가 나지 않는다
+    # 화면 주소(/login 등): 미리 만든 화면(/how, /app)은 {주소}.html, 나머지는 shell.html 을 돌려준다 → 새로고침해도 404 가 나지 않는다
     location / {
         add_header Cache-Control "no-cache" always;
         include /etc/nginx/snippets/security-headers.conf;
-        try_files $uri $uri/ /app.html;
+        try_files $uri $uri.html $uri/ /shell.html;
     }
 }
