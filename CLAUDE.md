@@ -69,3 +69,11 @@ docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
 - 다국어: 4개 언어(ko·en·ja·zh) 번역 키가 모두 같아야 합니다 (`i18n.test.ts`가 검사).
   화면 문구는 직접 쓰지 않고 번역 키를 씁니다.
 - 새 유틸·훅·컴포넌트를 추가하면 TSDoc 주석(`@example` 포함)과 테스트를 작성하고, README "공통 유틸·훅·UI" 표에도 추가합니다.
+
+## 기획서
+
+- 화면기획서와 기획 문서는 nova-api 저장소 `docs/planning/`에 있습니다. 화면을 만들거나 바꾸기 전에 먼저 확인합니다.
+  - 화면기획서: `nova-screen-spec-app.pdf`(앱), `nova-screen-spec-admin.pdf`(관리자), `nova-screen-spec-web.pdf`(광고 사이트)
+  - 규칙: `friend-mode.md`, 화면 흐름: `friend-mode-screens.md`
+- 최신본은 nova-api `main`에 있습니다. 아직 합치지 않은 수정은 nova-api의 열린 PR에서 확인합니다.
+- "신규·제안", "변경 예정" 표시는 아직 구현하지 않은 내용입니다.
