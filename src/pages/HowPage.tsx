@@ -5,6 +5,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Badge } from '@/shared/ui/Badge';
 import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { Card } from '@/shared/ui/Card';
 import { StepList } from '@/shared/ui/StepList';
@@ -30,9 +31,13 @@ export default function HowPage() {
         </Card>
         {FLOWS.map(([flow, steps]) => (
           <section key={flow} aria-labelledby={`flow-${flow}`}>
-            <h2 id={`flow-${flow}`} className="mb-3 text-lg font-bold">
-              {t(`how.${flow}.title`)}
-            </h2>
+            <div className="mb-3 flex items-center gap-2">
+              <h2 id={`flow-${flow}`} className="text-lg font-bold">
+                {t(`how.${flow}.title`)}
+              </h2>
+              {/* 친구찾기(모임)는 아직 출시 전 기능 */}
+              {flow === 'friend' && <Badge variant="solid">{t('soon')}</Badge>}
+            </div>
             <StepList
               steps={steps.map((key) => ({
                 title: t(`how.${flow}.${key}.title` as 'how.title'),

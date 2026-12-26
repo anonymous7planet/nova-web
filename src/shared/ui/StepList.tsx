@@ -1,8 +1,10 @@
 import { cn } from '@/shared/utils/cn';
+import { Badge } from './Badge';
 import { Card } from './Card';
 
 export interface StepListProps {
-  steps: readonly { title: string; description: string }[];
+  /** `badge` 는 제목 옆 작은 표시 (예: 준비 중) */
+  steps: readonly { title: string; description: string; badge?: string }[];
   /** `horizontal` 은 넓은 화면(md 이상)에서 가로로 늘어놓는다. 좁은 화면은 항상 세로 */
   direction?: 'vertical' | 'horizontal';
 }
@@ -27,7 +29,10 @@ export function StepList({ steps, direction = 'vertical' }: StepListProps) {
               {index + 1}
             </span>
             <div>
-              <h3 className="font-semibold">{step.title}</h3>
+              <h3 className="flex flex-wrap items-center gap-2 font-semibold">
+                {step.title}
+                {step.badge && <Badge variant="solid">{step.badge}</Badge>}
+              </h3>
               <p className="text-sm break-keep text-muted-foreground">{step.description}</p>
             </div>
           </Card>
