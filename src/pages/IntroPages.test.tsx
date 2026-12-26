@@ -4,10 +4,14 @@ import AppPage from './AppPage';
 import HowPage from './HowPage';
 
 describe('만남 방식', () => {
-  it('5단계 순서와 안전 장치, FAQ 링크를 보여 준다', () => {
+  it('친구찾기·소개팅/맞선 순서와 안전 장치, FAQ 링크를 보여 준다', () => {
     renderWithProviders(<HowPage />);
     expect(screen.getByRole('heading', { level: 1, name: '만남 방식' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
+    // 번역 키가 빠지면 화면에 키 이름이 그대로 나온다
+    expect(screen.queryByText(/how\./)).not.toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(8);
+    expect(screen.getByRole('heading', { level: 2, name: '친구찾기' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: '소개팅·맞선' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '하루 최대 3명 소개' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '자주 묻는 질문 보기' })).toHaveAttribute(
       'href',

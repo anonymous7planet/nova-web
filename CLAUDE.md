@@ -35,8 +35,10 @@ Claude Code가 이 저장소에서 작업할 때 따르는 안내서입니다.
 ## 2. 프로젝트 개요
 
 - **Nova 서비스(친구 찾기·맞선 매칭)를 알리는 광고(소개) 사이트**입니다.
-  - 지금 화면: 소개 페이지(`/`), 오류, 없는 주소
-  - 앞으로: 공지사항처럼 **nova-api(Spring Cloud MSA)를 호출하는 화면**이 추가됩니다. `shared/api` 연동 코드는 남겨 둡니다.
+  - 화면: 소개(`/`), 만남 방식(`/how`), 앱 소개(`/app`), 공지(`/notices`), FAQ(`/faq`), 1:1 문의·답변 확인(`/inquiry`), 오류, 없는 주소 (목록: README "화면 목록")
+  - 공지·팝업·FAQ·문의는 로그인 없이 **nova-api(Spring Cloud MSA)**를 호출합니다.
+  - 기획: nova-api `docs/planning/` (`friend-mode.md`, `nova-screen-spec-web.pdf`)
+  - **PC 웹을 기준**으로 만들고, 휴대폰에서도 보이게 반응형으로 합니다.
   - 로그인·회원가입 같은 회원 기능은 없습니다. 회원 기능이 있는 표준 템플릿은 `anonymous7planet/react-web-template` 저장소에 있습니다.
 - 광고 문구는 **확인된 사실만** 씁니다. 없는 기능·수치·후기를 지어내지 않고, "100% 보장" 같은 과장 표현은 쓰지 않습니다.
 - 소개 페이지는 빌드할 때 HTML로 미리 만듭니다(`src/prerender.tsx`). 홈 화면은 그릴 때 `window` 같은 브라우저 전용 값을 쓰지 않습니다.
@@ -58,7 +60,7 @@ docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
 ## 4. 구조와 규칙
 
 - 폴더 구조·의존 방향: README "폴더 구조" (`app → pages → features → shared`, 역방향·순환 금지)
-  - `features/`는 지금 비어 있어 폴더가 없습니다. 공지사항처럼 기능이 생기면 `features/{기능}`에 만듭니다.
+  - 기능은 `features/{기능}`에 둡니다 (지금: `notice`, `display`, `faq`, `inquiry`).
 - 코드 규칙: `docs/conventions.md`
 - 배포(Docker + nginx): `docs/deployment.md`. 환경 값은 실행할 때 `env.js`로 넣습니다 (`src/shared/config/env.ts`)
 - nova-api 연동 규칙: `docs/api-integration.md`

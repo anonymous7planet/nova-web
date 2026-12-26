@@ -44,15 +44,17 @@ export default function HomePage() {
           </p>
           <SignupButton />
         </div>
-        {/* 앱 화면 자리. 실제 화면 그림을 받으면 <img> 로 바꾼다. 좁은 화면에서는 숨긴다 */}
-        <div className="hidden justify-center lg:flex">
-          <div className="grid h-[30rem] w-60 place-items-center rounded-[2.5rem] border-8 border-border bg-muted p-6 text-center">
-            <div className="flex flex-col items-center gap-3">
-              <img src="/favicon.svg" alt="" width={64} height={64} />
-              <p className="text-sm font-medium text-foreground">{t('hero.screen')}</p>
-            </div>
-          </div>
-        </div>
+        {/* 앱 화면기획서의 캡처(예시 데이터). 실제 기기 화면을 받으면 public/app-home.webp 를 바꾼다 */}
+        <figure className="mt-10 flex flex-col items-center gap-2 lg:mt-0">
+          <img
+            src="/app-home.webp"
+            alt={t('hero.screenAlt')}
+            width={480}
+            height={1039}
+            className="h-auto w-52 rounded-[2rem] border-8 border-border lg:w-60"
+          />
+          <figcaption className="text-xs text-muted-foreground">{t('hero.screenNote')}</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="features-title" className={BAND}>

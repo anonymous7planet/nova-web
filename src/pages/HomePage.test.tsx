@@ -31,6 +31,15 @@ describe('HomePage (소개 페이지)', () => {
     expect(screen.getByText(/만 19세 미만에게는 회원을 소개하지 않습니다/)).toBeInTheDocument();
   });
 
+  it('앱 화면 예시를 설명과 함께 보여 준다', () => {
+    render(<HomePage />, { wrapper: MemoryRouter });
+    expect(screen.getByRole('img', { name: 'Nova 앱의 오늘의 소개 화면' })).toHaveAttribute(
+      'src',
+      '/app-home.webp',
+    );
+    expect(screen.getByText(/예시 화면입니다/)).toBeInTheDocument();
+  });
+
   it('가입 주소가 없으면 링크 대신 "곧 만나요" 를 보여 준다', () => {
     render(<HomePage />, { wrapper: MemoryRouter });
     expect(screen.getByText('곧 만나요')).toBeInTheDocument();

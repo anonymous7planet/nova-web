@@ -2,8 +2,9 @@
   "hero": {
     "badge": "Coming soon",
     "title": "Meeting people you can trust",
-    "description": "From making friends and blind dates to matchmaking. With Nova you receive introductions and start chatting once you both accept.",
-    "screen": "App screens coming soon"
+    "description": "Friend-finding, blind dates and matchmaking. With Nova you make friends at meetups, or get introductions and start chatting once you both accept.",
+    "screenAlt": "The daily introduction screen of the Nova app",
+    "screenNote": "Sample screen. The actual app may differ."
   },
   "cta": {
     "signup": "Sign up",
@@ -13,15 +14,15 @@
     "title": "What we care about",
     "private": {
       "title": "Profiles not open to everyone",
-      "description": "Only members you were introduced to, members you sent a friend request to, and friends can see your profile."
+      "description": "Only members you were introduced to, members you sent a request to, and friends can see your profile. At meetups only your nickname, photo and interests are shown."
     },
     "profile": {
       "title": "Photos and detailed profiles",
-      "description": "Get to know each other through 3–5 photos, interests and self-introductions."
+      "description": "Friend-finding starts with one photo. Turning on dating or matchmaking adds at least three photos and a detailed profile."
     },
     "modes": {
-      "title": "Friends, blind dates and matchmaking",
-      "description": "Depending on your age you use friend-finding and blind dating, or matchmaking, and meet members of the same service."
+      "title": "Friends, dating and matchmaking",
+      "description": "In friend-finding you look for friends at meetups yourself; dating and matchmaking introduce members to you. You can use both."
     },
     "safety": {
       "title": "Block and report",
@@ -32,31 +33,51 @@
     "title": "How it works",
     "join": {
       "title": "Sign up",
-      "description": "Fill in your profile and upload photos."
+      "description": "Friend-finding is available as soon as you sign up."
     },
     "intro": {
-      "title": "Get introductions",
-      "description": "Each day, members of the opposite sex are introduced based on interests, age, location and more."
+      "title": "Join a meetup or get introductions",
+      "description": "In friend-finding, join clubs, drinks or spontaneous meetups. With dating or matchmaking on, we introduce members of the opposite sex daily based on interests, age, area and more."
     },
     "meet": {
       "title": "Start chatting",
-      "description": "Send a friend request to someone you like. Once they accept, you can chat."
+      "description": "Send a friend request and chat once it is accepted."
     },
     "more": "See how it works",
     "app": "About the app"
   },
-  "notice": "The service is in preparation. Features and terms may change at launch. No introductions are made for anyone under 19.",
+  "notice": "The service is in preparation. Features and terms may change at launch. We do not introduce members to anyone under 19. Meetups are for ages 19 and over.",
   "how": {
     "title": "How it works",
     "description": "From sign-up to chat: how friends and partners connect on Nova.",
-    "steps": {
-      "profile": {
-        "title": "Sign up and create a profile",
-        "description": "Fill in your profile and upload 3–5 photos."
+    "join": {
+      "title": "Both: sign up",
+      "description": "After verifying your email and identity, add a nickname, birth date, gender, area and one photo. Interests are optional."
+    },
+    "friend": {
+      "title": "Friend-finding",
+      "find": {
+        "title": "Find or open a meetup",
+        "description": "Find a club, drinks or spontaneous meetup, or open your own."
+      },
+      "join": {
+        "title": "Join",
+        "description": "Join as the host set it (approval or first come). Only confirmed members see the exact place and comments."
+      },
+      "request": {
+        "title": "Friend request and chat",
+        "description": "Confirmed members of the same meetup can send friend requests and chat once accepted."
+      }
+    },
+    "dating": {
+      "title": "Dating and matchmaking",
+      "on": {
+        "title": "Turn it on",
+        "description": "Add at least three photos, interests, an introduction, height, job and more. Matchmaking also asks for education, income and so on."
       },
       "preference": {
         "title": "Set your preferences",
-        "description": "Choose what you are looking for. Age is always respected; the better the rest matches, the sooner you are introduced."
+        "description": "Choose what you are looking for; any item can be \"no preference\". Age is always respected; the better the rest matches, the sooner you are introduced."
       },
       "daily": {
         "title": "Up to 3 introductions a day",
@@ -73,28 +94,25 @@
     },
     "safety": {
       "title": "For your safety",
-      "private": "Only members you were introduced to, members you sent a request to, and friends can see your profile.",
-      "once": "You can send only one request to the same member, and it expires if unanswered for 7 days.",
-      "block": "Members you block or report are never introduced to you again, nor you to them.",
-      "age": "We do not introduce members to anyone under 19."
+      "private": "Only members you were introduced to, members you sent a request to, and friends can see your profile. At meetups only your nickname, photo and interests are shown.",
+      "once": "You can send only one request to an introduced member, and it expires if unanswered for 7 days.",
+      "meeting": "Meetups hold up to 8 (spontaneous, drinks) or 50 (clubs) and can be limited to the same gender. There is no feature for collecting money or paying.",
+      "block": "Members you block or report are never introduced to you again. Blocking and reporting apply to both friend-finding and dating.",
+      "age": "We do not introduce members to anyone under 19, and meetups are for ages 19 and over."
     },
     "faq": "Read the FAQ"
   },
   "app": {
     "title": "The Nova app",
-    "description": "Get introductions, make friends and chat in the app.",
+    "description": "Meet friends at meetups, get introductions and chat, all in the app.",
     "features": {
       "daily": {
         "title": "Daily introductions",
-        "description": "See up to 3 profiles a day."
-      },
-      "preference": {
-        "title": "My preferences",
-        "description": "Set what you are looking for."
+        "description": "Set your preferences and see up to 3 profiles a day."
       },
       "friend": {
         "title": "Friend requests",
-        "description": "Send requests and answer the ones you receive."
+        "description": "Send and answer requests with confirmed meetup members or introduced members."
       },
       "chat": {
         "title": "Chat",
@@ -102,11 +120,15 @@
       },
       "notification": {
         "title": "Notifications",
-        "description": "See requests and acceptances in one place."
+        "description": "See meetup applications and friend requests in one place."
       },
       "safety": {
         "title": "Block and report",
         "description": "Block and report people you do not want to hear from."
+      },
+      "meeting": {
+        "title": "Meetups",
+        "description": "Find, open and join clubs, drinks and spontaneous meetups."
       }
     },
     "install": {

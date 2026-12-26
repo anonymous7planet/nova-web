@@ -7,8 +7,8 @@ import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
 
 const FEATURES = [
+  ['meeting', '🎉'],
   ['daily', '💌'],
-  ['preference', '🎯'],
   ['friend', '🤝'],
   ['chat', '💬'],
   ['notification', '🔔'],
