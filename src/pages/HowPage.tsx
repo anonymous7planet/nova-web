@@ -1,6 +1,7 @@
 /**
- * 만남 방식 (`/how`): 가입부터 대화까지의 순서와 안전 장치.
- * 문구는 nova-api 의 실제 동작만 쓴다 (하루 최대 3명 소개, 요청은 한 번·7일 등).
+ * 만남 방식 (`/how`): 가입, 친구찾기(모임)·소개팅/맞선 순서, 안전 장치.
+ * 문구의 근거: nova-api 코드와 `docs/planning/friend-mode.md` 의 결정 사항((제안) 표시는 쓰지 않는다).
+ * ⚠️ 친구찾기(모임)는 아직 구현 전이다. 기획이 바뀌면 여기 문구도 고친다.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -8,8 +9,11 @@ import { buttonVariants } from '@/shared/ui/buttonVariants';
 import { Card } from '@/shared/ui/Card';
 import { StepList } from '@/shared/ui/StepList';
 
-const STEPS = ['profile', 'preference', 'daily', 'request', 'chat'] as const;
-const SAFETY = ['private', 'once', 'block', 'age'] as const;
+const FLOWS = [
+  ['friend', ['find', 'join', 'request']],
+  ['dating', ['on', 'preference', 'daily', 'request', 'chat']],
+] as const;
+const SAFETY = ['private', 'once', 'meeting', 'block', 'age'] as const;
 
 export default function HowPage() {
   const { t } = useTranslation('landing');
@@ -21,12 +25,22 @@ export default function HowPage() {
         <p className="mt-2 break-keep text-muted-foreground">{t('how.description')}</p>
       </header>
       <div className="flex flex-col gap-8">
-        <StepList
-          steps={STEPS.map((key) => ({
-            title: t(`how.steps.${key}.title`),
-            description: t(`how.steps.${key}.description`),
-          }))}
-        />
+        <Card title={t('how.join.title')}>
+          <p className="text-sm break-keep">{t('how.join.description')}</p>
+        </Card>
+        {FLOWS.map(([flow, steps]) => (
+          <section key={flow} aria-labelledby={`flow-${flow}`}>
+            <h2 id={`flow-${flow}`} className="mb-3 text-lg font-bold">
+              {t(`how.${flow}.title`)}
+            </h2>
+            <StepList
+              steps={steps.map((key) => ({
+                title: t(`how.${flow}.${key}.title` as 'how.title'),
+                description: t(`how.${flow}.${key}.description` as 'how.title'),
+              }))}
+            />
+          </section>
+        ))}
         <Card title={t('how.safety.title')}>
           <ul className="list-disc pl-5 text-sm break-keep">
             {SAFETY.map((key) => (
