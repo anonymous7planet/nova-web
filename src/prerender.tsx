@@ -13,22 +13,34 @@
 import { renderToString } from 'react-dom/server';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/app/RootLayout';
+import AppPage from '@/pages/AppPage';
 import HomePage from '@/pages/HomePage';
+import HowPage from '@/pages/HowPage';
 import { env } from '@/shared/config/env';
 import i18n, { i18nReady } from '@/shared/i18n';
 
 /**
- * 첫 화면의 HTML 을 만든다.
+ * 미리 만드는 화면. 여기에 더하면 빌드 결과에 `{주소}.html` 이 생긴다.
+ * 서버에서 받는 내용이 없는 소개 화면만 넣는다. 라우터(app/router.tsx)에서도 `lazy` 없이 바로 넣어야 깜빡이지 않는다.
+ */
+export const PRERENDER_PAGES = [
+  { path: '/', Component: HomePage },
+  { path: '/how', Component: HowPage },
+  { path: '/app', Component: AppPage },
+];
+
+/**
+ * 소개 화면 하나의 HTML 을 만든다.
  *
  * @example
- * await render(); // '<div class="flex min-h-dvh flex-col"><header …'
+ * await render('/how'); // '<div class="flex min-h-dvh flex-col"><header …'
  */
-export async function render(): Promise<string> {
+export async function render(path = '/'): Promise<string> {
   await i18nReady;
   // Node 에도 navigator.language 가 있어서, 만드는 컴퓨터 언어가 아니라 기본 언어로 고정한다
   await i18n.changeLanguage(env.defaultLanguage);
-  const router = createMemoryRouter([
-    { element: <RootLayout />, children: [{ path: '/', Component: HomePage }] },
-  ]);
+  const router = createMemoryRouter([{ element: <RootLayout />, children: PRERENDER_PAGES }], {
+    initialEntries: [path],
+  });
   return renderToString(<RouterProvider router={router} />);
 }
