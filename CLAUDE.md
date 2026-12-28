@@ -37,7 +37,7 @@ Claude Code가 이 저장소에서 작업할 때 따르는 안내서입니다.
 - **Nova 서비스(친구 찾기·맞선 매칭)를 알리는 광고(소개) 사이트**입니다.
   - 화면: 소개(`/`), 만남 방식(`/how`), 앱 소개(`/app`), 공지(`/notices`), FAQ(`/faq`), 1:1 문의·답변 확인(`/inquiry`), 오류, 없는 주소 (목록: README "화면 목록")
   - 공지·팝업·FAQ·문의는 로그인 없이 **nova-api(Spring Cloud MSA)**를 호출합니다.
-  - 기획: nova-api `docs/planning/` (`friend-mode.md`, `nova-screen-spec-web.pdf`)
+  - 기획: 아래 "기획서"
   - **PC 웹을 기준**으로 만들고, 휴대폰에서도 보이게 반응형으로 합니다.
   - 로그인·회원가입 같은 회원 기능은 없습니다. 회원 기능이 있는 표준 템플릿은 `anonymous7planet/react-web-template` 저장소에 있습니다.
 - 광고 문구는 **확인된 사실만** 씁니다. 없는 기능·수치·후기를 지어내지 않고, "100% 보장" 같은 과장 표현은 쓰지 않습니다.
@@ -72,8 +72,8 @@ docker compose up -d --build   # Docker로 실행 (nova-api 먼저 실행)
 
 ## 기획서
 
-- 화면기획서와 기획 문서는 nova-api 저장소 `docs/planning/`에 있습니다. 화면을 만들거나 바꾸기 전에 먼저 확인합니다.
-  - 화면기획서: `nova-screen-spec-app.pdf`(앱), `nova-screen-spec-admin.pdf`(관리자), `nova-screen-spec-web.pdf`(광고 사이트)
-  - 규칙: `friend-mode.md`, 화면 흐름: `friend-mode-screens.md`
-- 최신본은 nova-api `main`에 있습니다. 아직 합치지 않은 수정은 nova-api의 열린 PR에서 확인합니다.
-- "신규·제안", "변경 예정" 표시는 아직 구현하지 않은 내용입니다.
+- 기획서는 비공개 저장소 `anonymous7planet/jollyo-rules`의 `docs/nova/plans/`에 있습니다. 화면을 만들거나 바꾸기 전에 먼저 확인합니다.
+  - 화면: `md/4-화면기획서.md`, 그림은 `pdf/4-화면기획서-광고사이트_v*.pdf`
+  - 규칙: `md/2-기능정의서.md`(F-번호), 메뉴와 이동 흐름: `md/3-메뉴구조도.md`, 알림: `md/5-알림목록.md`
+- 화면의 구분이 "신규"나 "변경"이면 아직 구현하지 않은 내용이 있을 수 있습니다.
+- 기획서 내용을 이 공개 저장소에 옮겨 적지 않습니다.
