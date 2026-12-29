@@ -1,6 +1,6 @@
 /**
  * 만남 방식 (`/how`): 가입, 친구찾기(모임)·소개팅/맞선 순서, 안전 장치.
- * 문구의 근거: nova-api 코드와 `docs/planning/friend-mode.md` 의 결정 사항((제안) 표시는 쓰지 않는다).
+ * 문구의 근거: nova-api 코드와 기획서 `2-기능정의서.md` 의 정해진 내용(미정은 쓰지 않는다).
  * ⚠️ 친구찾기(모임)는 아직 구현 전이다. 기획이 바뀌면 여기 문구도 고친다.
  */
 import { useTranslation } from 'react-i18next';
