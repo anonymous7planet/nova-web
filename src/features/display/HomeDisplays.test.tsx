@@ -54,6 +54,16 @@ describe('HomeDisplays', () => {
     expect(screen.queryByRole('link', { name: '보기' })).not.toBeInTheDocument();
   });
 
+  it('긴 주소는 화면 밖으로 넘치지 않게 줄을 바꾼다', async () => {
+    respond(
+      [item(1, { content: 'https://example.com/popup' })],
+      [item(2, { shape: 'TOP_BANNER', content: 'https://example.com/banner' })],
+    );
+    renderWithProviders(<HomeDisplays />);
+    expect(await screen.findByText('https://example.com/banner')).toHaveClass('wrap-anywhere');
+    expect(screen.getByText('https://example.com/popup')).toHaveClass('wrap-anywhere');
+  });
+
   it('조회에 실패하면 아무것도 보이지 않는다', async () => {
     let called = false;
     server.use(

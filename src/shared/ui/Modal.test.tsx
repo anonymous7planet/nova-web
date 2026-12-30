@@ -63,4 +63,10 @@ describe('Modal', () => {
     await userEvent.click(screen.getByText('약관 내용'));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
+
+  it('긴 제목에도 닫기 버튼이 눌리지 않는다', async () => {
+    render(<Example />);
+    await userEvent.click(screen.getByRole('button', { name: '약관 보기' }));
+    expect(screen.getByRole('button', { name: '닫기' })).toHaveClass('shrink-0');
+  });
 });
