@@ -41,7 +41,7 @@ export interface InquiryDetail {
 
 export const inquiryApi = {
   create: (body: CreateInquiryRequest) =>
-    http.post<CreatedInquiry>('/api/auth/v1/guest-inquiries', body),
+    http.post<CreatedInquiry>('/api/member/v1/guest-inquiries', body),
   lookup: (body: LookupRequest) =>
-    http.post<InquiryDetail>('/api/auth/v1/guest-inquiries/lookup', body),
+    http.post<InquiryDetail>('/api/member/v1/guest-inquiries/lookup', body),
 };
