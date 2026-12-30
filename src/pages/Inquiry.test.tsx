@@ -27,7 +27,7 @@ describe('1:1 문의하기', () => {
   it('접수하면 접수 번호를 보여 주고, 아무것도 저장하지 않는다', async () => {
     let body: unknown;
     server.use(
-      http.post(API('/api/auth/v1/guest-inquiries'), async ({ request }) => {
+      http.post(API('/api/member/v1/guest-inquiries'), async ({ request }) => {
         body = await request.json();
         return HttpResponse.json(
           ok({ inquiryNo: '7KQ2-M9XD-R4TA', inquiredAt: '2026-12-25 10:00:00' }),
@@ -65,7 +65,7 @@ describe('답변 확인', () => {
 
   it('답변 전이면 준비 중이라고 알려 준다', async () => {
     server.use(
-      http.post(API('/api/auth/v1/guest-inquiries/lookup'), () =>
+      http.post(API('/api/member/v1/guest-inquiries/lookup'), () =>
         HttpResponse.json(
           ok({
             category: 'SERVICE',
@@ -84,11 +84,11 @@ describe('답변 확인', () => {
   });
 
   it.each([
-    ['AUTH-404-11', 404, '접수 번호 또는 비밀번호가 맞지 않습니다.'],
-    ['AUTH-429-03', 429, '여러 번 틀렸습니다. 10분 뒤에 다시 시도해 주세요.'],
+    ['MEMBER-404-11', 404, '접수 번호 또는 비밀번호가 맞지 않습니다.'],
+    ['MEMBER-429-02', 429, '여러 번 틀렸습니다. 10분 뒤에 다시 시도해 주세요.'],
   ])('%s 오류를 화면에 안내한다', async (code, status, text) => {
     server.use(
-      http.post(API('/api/auth/v1/guest-inquiries/lookup'), () =>
+      http.post(API('/api/member/v1/guest-inquiries/lookup'), () =>
         HttpResponse.json(fail({ code }), { status }),
       ),
     );

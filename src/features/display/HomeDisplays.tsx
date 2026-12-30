@@ -54,8 +54,8 @@ function Banner({ item, onClose }: { item: DisplayItem; onClose: () => void }) {
   const { t } = useTranslation('display');
   return (
     <Card padding="sm">
-      <p className="font-semibold break-keep">{item.title}</p>
-      {item.content && <p className="text-sm whitespace-pre-wrap">{item.content}</p>}
+      <p className="font-semibold wrap-anywhere break-keep">{item.title}</p>
+      {item.content && <p className="text-sm wrap-anywhere whitespace-pre-wrap">{item.content}</p>}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
         <LinkButton item={item} />
         <Button
@@ -98,7 +98,7 @@ function Popup({ item, onClose }: { item: DisplayItem; onClose: () => void }) {
         </>
       }
     >
-      <p className="break-words whitespace-pre-wrap">{item.content}</p>
+      <p className="wrap-anywhere whitespace-pre-wrap">{item.content}</p>
     </Modal>
   );
 }

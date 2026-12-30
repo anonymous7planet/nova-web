@@ -89,14 +89,14 @@ export function Modal({
       {open && (
         <>
           <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
-            <h2 id={titleId} className="text-lg font-semibold">
+            <h2 id={titleId} className="min-w-0 text-lg font-semibold wrap-anywhere">
               {title}
             </h2>
             <button
               type="button"
               aria-label={t('button.close')}
               onClick={onClose}
-              className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+              className="grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span aria-hidden="true" className="text-xl leading-none">
                 ×
@@ -105,7 +105,9 @@ export function Modal({
           </div>
           <div className="overflow-y-auto px-5 py-4">{children}</div>
           {footer && (
-            <div className="flex justify-end gap-2 border-t border-border px-5 py-3">{footer}</div>
+            <div className="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3 *:whitespace-nowrap">
+              {footer}
+            </div>
           )}
         </>
       )}
