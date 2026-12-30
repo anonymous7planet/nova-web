@@ -35,6 +35,13 @@ describe('Pagination', () => {
     expect(screen.getByRole('button', { name: /다음/ })).toBeDisabled();
   });
 
+  it('화살표와 "이전"·"다음" 글자를 한 줄에 놓는다', () => {
+    render(<Pagination page={1} totalPages={3} onChange={() => {}} />);
+    for (const name of [/이전/, /다음/]) {
+      expect(screen.getByRole('button', { name })).toHaveClass('flex', 'whitespace-nowrap');
+    }
+  });
+
   it('페이지가 1개 이하면 그리지 않는다', () => {
     const { container } = render(<Pagination page={0} totalPages={1} onChange={() => {}} />);
     expect(container).toBeEmptyDOMElement();
