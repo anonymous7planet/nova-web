@@ -16,8 +16,8 @@ import { lookupSchema, type LookupFormValues } from './schema';
 
 /** 서버 오류 코드 → 화면 안내 문구 키 */
 const ERROR_KEYS: Record<string, 'notFound' | 'tooMany'> = {
-  'AUTH-404-11': 'notFound',
-  'AUTH-429-03': 'tooMany',
+  'MEMBER-404-11': 'notFound',
+  'MEMBER-429-02': 'tooMany',
 };
 
 /**

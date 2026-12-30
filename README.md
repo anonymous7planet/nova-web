@@ -105,15 +105,15 @@ JS를 실행하지 않는 검색 로봇·카카오톡 미리보기도 내용을 
 
 ## 📄 화면 목록
 
-| 주소                          | 화면             | 코드                                      | nova-api                                   |
-| ----------------------------- | ---------------- | ----------------------------------------- | ------------------------------------------ |
-| `/`                           | 소개 + 팝업·배너 | `pages/HomeRoute.tsx`, `features/display` | `GET /api/system/v1/displays`              |
-| `/how`                        | 만남 방식        | `pages/HowPage.tsx`                       | 없음                                       |
-| `/app`                        | 앱 소개          | `pages/AppPage.tsx`                       | 없음                                       |
-| `/notices`, `/notices/{번호}` | 공지 목록·상세   | `features/notice`                         | `GET /api/system/v1/notices`               |
-| `/faq`                        | 자주 묻는 질문   | `features/faq`                            | `GET /api/system/v1/faqs`                  |
-| `/inquiry`                    | 1:1 문의하기     | `features/inquiry`                        | `POST /api/auth/v1/guest-inquiries`        |
-| `/inquiry/lookup`             | 답변 확인        | `features/inquiry`                        | `POST /api/auth/v1/guest-inquiries/lookup` |
+| 주소                          | 화면             | 코드                                      | nova-api                                     |
+| ----------------------------- | ---------------- | ----------------------------------------- | -------------------------------------------- |
+| `/`                           | 소개 + 팝업·배너 | `pages/HomeRoute.tsx`, `features/display` | `GET /api/system/v1/displays`                |
+| `/how`                        | 만남 방식        | `pages/HowPage.tsx`                       | 없음                                         |
+| `/app`                        | 앱 소개          | `pages/AppPage.tsx`                       | 없음                                         |
+| `/notices`, `/notices/{번호}` | 공지 목록·상세   | `features/notice`                         | `GET /api/system/v1/notices`                 |
+| `/faq`                        | 자주 묻는 질문   | `features/faq`                            | `GET /api/system/v1/faqs`                    |
+| `/inquiry`                    | 1:1 문의하기     | `features/inquiry`                        | `POST /api/member/v1/guest-inquiries`        |
+| `/inquiry/lookup`             | 답변 확인        | `features/inquiry`                        | `POST /api/member/v1/guest-inquiries/lookup` |
 
 - 모두 로그인 없이 부릅니다. 사이트 구분 값은 `NOVA_WEB` (`shared/api/site.ts`)
 - 백엔드 없이 `npm run dev`로 보면 소개 페이지만 정상이고, 나머지는 "불러오지 못했습니다"가 나옵니다.

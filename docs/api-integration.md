@@ -141,13 +141,13 @@ onError: (e) => {
 
 ## 7. 화면에서 쓰는 API
 
-| 기능      | 주소                                                                  | 알아 둘 것                                                          |
-| --------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| 공지      | `GET /api/system/v1/notices?site=NOVA_WEB&page=&size=`, `/{noticeId}` | 없는 공지 404 `SYSTEM-404-04`                                       |
-| 팝업·배너 | `GET /api/system/v1/displays?site=NOVA_WEB`                           | 실패해도 소개 화면은 보임. 링크는 `/...`·https 만                   |
-| FAQ       | `GET /api/system/v1/faqs?site=NOVA_WEB`                               | 전체를 받아 화면에서 분류                                           |
-| 문의      | `POST /api/auth/v1/guest-inquiries`                                   | 하루 5건 초과 429 `AUTH-429-02`                                     |
-| 답변 확인 | `POST /api/auth/v1/guest-inquiries/lookup`                            | 404 `AUTH-404-11`, 429 `AUTH-429-03`. 번호·비밀번호를 저장하지 않음 |
+| 기능      | 주소                                                                  | 알아 둘 것                                                              |
+| --------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 공지      | `GET /api/system/v1/notices?site=NOVA_WEB&page=&size=`, `/{noticeId}` | 없는 공지 404 `SYSTEM-404-04`                                           |
+| 팝업·배너 | `GET /api/system/v1/displays?site=NOVA_WEB`                           | 실패해도 소개 화면은 보임. 링크는 `/...`·https 만                       |
+| FAQ       | `GET /api/system/v1/faqs?site=NOVA_WEB`                               | 전체를 받아 화면에서 분류                                               |
+| 문의      | `POST /api/member/v1/guest-inquiries`                                 | 하루 5건 초과 429 `MEMBER-429-01`                                       |
+| 답변 확인 | `POST /api/member/v1/guest-inquiries/lookup`                          | 404 `MEMBER-404-11`, 429 `MEMBER-429-02`. 번호·비밀번호를 저장하지 않음 |
 
 ## 8. 보안
 
