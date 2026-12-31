@@ -14,6 +14,9 @@ describe('만남 방식', () => {
     expect(screen.getByText('준비 중')).toBeInTheDocument();
     expect(screen.getByText(/신청하면 확인을 거쳐 시작합니다/)).toBeInTheDocument();
     expect(screen.queryByText(/술모임|보증금/)).not.toBeInTheDocument();
+    // 이상형에는 "상관없음" 선택지가 없다 (F-09)
+    expect(screen.queryByText(/상관없음/)).not.toBeInTheDocument();
+    expect(screen.getByText(/묶음별로 모두 정합니다/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: '소개팅·맞선' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '하루 3명까지 자동 소개' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '자주 묻는 질문 보기' })).toHaveAttribute(

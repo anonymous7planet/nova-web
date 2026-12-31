@@ -77,7 +77,7 @@
       },
       "preference": {
         "title": "Set your preferences",
-        "description": "Choose what you are looking for; any item can be \"no preference\". Age is always respected; the better the rest matches, the sooner you are introduced."
+        "description": "Choose what you are looking for, filling in every item in each group. Age is always respected; the better the rest matches, the sooner you are introduced."
       },
       "daily": {
         "title": "Up to 3 automatic introductions a day",

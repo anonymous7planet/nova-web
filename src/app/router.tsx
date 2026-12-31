@@ -8,6 +8,7 @@
  */
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import AppPage from '@/pages/AppPage';
+import ErrorPage from '@/pages/ErrorPage';
 import HomeRoute from '@/pages/HomeRoute';
 import HowPage from '@/pages/HowPage';
 import { PageLoading } from '@/shared/ui/PageLoading';
@@ -19,17 +20,26 @@ export const routes: RouteObject[] = [
     // 첫 화면 코드를 받아오는 동안 보여 줄 로딩 표시
     HydrateFallback: PageLoading,
     children: [
-      // 소개 화면은 바로 포함한다: 미리 만든 HTML(src/prerender.tsx)이 로딩 표시로 바뀌며 깜빡이지 않게
-      { index: true, Component: HomeRoute },
-      { path: 'how', Component: HowPage },
-      { path: 'app', Component: AppPage },
-      { path: 'notices', lazy: () => import('@/pages/NoticeListPage').then(toRoute) },
-      { path: 'notices/:noticeId', lazy: () => import('@/pages/NoticeDetailPage').then(toRoute) },
-      { path: 'faq', lazy: () => import('@/pages/FaqPage').then(toRoute) },
-      { path: 'inquiry', lazy: () => import('@/pages/InquiryPage').then(toRoute) },
-      { path: 'inquiry/lookup', lazy: () => import('@/pages/InquiryLookupPage').then(toRoute) },
-      { path: '/error', lazy: () => import('@/pages/ErrorPage').then(toRoute) },
-      { path: '*', lazy: () => import('@/pages/NotFoundPage').then(toRoute) },
+      {
+        // 화면 코드를 못 받았거나 그리다 실패하면 상·하단은 두고 오류 화면을 보여 준다
+        errorElement: <ErrorPage onRetry={() => window.location.reload()} />,
+        children: [
+          // 소개 화면은 바로 포함한다: 미리 만든 HTML(src/prerender.tsx)이 로딩 표시로 바뀌며 깜빡이지 않게
+          { index: true, Component: HomeRoute },
+          { path: 'how', Component: HowPage },
+          { path: 'app', Component: AppPage },
+          { path: 'notices', lazy: () => import('@/pages/NoticeListPage').then(toRoute) },
+          {
+            path: 'notices/:noticeId',
+            lazy: () => import('@/pages/NoticeDetailPage').then(toRoute),
+          },
+          { path: 'faq', lazy: () => import('@/pages/FaqPage').then(toRoute) },
+          { path: 'inquiry', lazy: () => import('@/pages/InquiryPage').then(toRoute) },
+          { path: 'inquiry/lookup', lazy: () => import('@/pages/InquiryLookupPage').then(toRoute) },
+          { path: '/error', Component: ErrorPage },
+          { path: '*', lazy: () => import('@/pages/NotFoundPage').then(toRoute) },
+        ],
+      },
     ],
   },
 ];
