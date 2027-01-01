@@ -112,7 +112,7 @@
       },
       "friend": {
         "title": "好友请求",
-        "description": "与同一聚会的参加者或推荐会员收发请求。"
+        "description": "向为你介绍的对象发送申请并回复。向同一聚会的已确认成员发送申请的功能正在准备中。"
       },
       "chat": {
         "title": "聊天",
@@ -120,7 +120,7 @@
       },
       "notification": {
         "title": "消息通知",
-        "description": "集中查看聚会报名和好友请求通知。"
+        "description": "集中查看好友申请的消息。"
       },
       "safety": {
         "title": "拉黑与举报",

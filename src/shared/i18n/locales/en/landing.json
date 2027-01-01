@@ -112,7 +112,7 @@
       },
       "friend": {
         "title": "Friend requests",
-        "description": "Send and answer requests with confirmed meetup members or introduced members."
+        "description": "Send requests to members you were introduced to and answer them. Requests to confirmed members of the same meetup are coming soon."
       },
       "chat": {
         "title": "Chat",
@@ -120,7 +120,7 @@
       },
       "notification": {
         "title": "Notifications",
-        "description": "See meetup applications and friend requests in one place."
+        "description": "See your friend request updates in one place."
       },
       "safety": {
         "title": "Block and report",

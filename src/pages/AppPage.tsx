@@ -35,12 +35,6 @@ export default function AppPage() {
                 <h2 className="font-semibold">{t(`app.features.${key}.title`)}</h2>
                 {key === 'meeting' && <Badge variant="solid">{t('soon')}</Badge>}
               </div>
-              {/* 설명 속 모임 부분(친구찾기)만 아직 출시 전 */}
-              {(key === 'friend' || key === 'notification') && (
-                <Badge variant="solid" className="mt-1">
-                  {t('soonFriend')}
-                </Badge>
-              )}
               <p className="mt-1 text-sm break-keep text-muted-foreground">
                 {t(`app.features.${key}.description`)}
               </p>
