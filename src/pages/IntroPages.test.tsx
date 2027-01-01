@@ -31,6 +31,12 @@ describe('앱 소개', () => {
     renderWithProviders(<AppPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Nova 앱' })).toBeInTheDocument();
     expect(screen.getByText('준비 중')).toBeInTheDocument();
+    // 모임을 말하는 '친구 요청'·'알림함' 카드에도 표시한다
+    for (const name of ['친구 요청', '알림함']) {
+      const card = screen.getByRole('heading', { name }).closest('li');
+      expect(card).toHaveTextContent('친구찾기 준비 중');
+    }
+    expect(screen.getAllByText('친구찾기 준비 중')).toHaveLength(2);
     expect(screen.getByText('설치는 출시 후에 할 수 있습니다')).toBeInTheDocument();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
